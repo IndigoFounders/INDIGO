@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Tokens de marca INDIGO 2.0: negro + dorado + vidrio. Valores iniciales; se afinan en la fase 2. */
+@theme {
+  --color-ink: #050505;
+  --color-ink-raised: #0e0e0c;
+  --color-gold: #d9a93f;
+  --color-gold-hot: #f2d28a;
+  --color-gold-deep: #6b4a12;
+  --color-text: #f4f1ea;
+  --color-text-dim: #8a877f;
+  --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: var(--color-ink);
+  --gold: var(--color-gold);
+  --text: var(--color-text);
+  --text-dim: var(--color-text-dim);
+  --line: rgb(244 241 234 / 0.12);
+  /* Pendiente de los planos del logo: 1:2 (≈26,6°). Firma del sistema visual. */
+  --brand-angle: 26.565deg;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}

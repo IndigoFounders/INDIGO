@@ -127,3 +127,15 @@ test('con movimiento reducido no corre ninguna animación en toda la página', a
   expect(running).toEqual([]);
   await context.close();
 });
+
+test('el anillo de foco dentro de un acordeón abierto no se recorta', async ({ page }) => {
+  await page.goto('/es/');
+  const margin = await page
+    .locator('#servicios details')
+    .first()
+    .evaluate(
+      (el) => parseFloat(getComputedStyle(el, '::details-content').overflowClipMargin) || 0,
+    );
+  // El anillo global es de 2 px con 3 px de separación.
+  expect(margin).toBeGreaterThanOrEqual(5);
+});

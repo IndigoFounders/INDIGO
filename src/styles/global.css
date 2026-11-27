@@ -92,6 +92,8 @@
   details::details-content {
     height: 0;
     overflow: clip;
+    /* Deja sitio al anillo de foco (2 px + 3 px) de lo que hay dentro. */
+    overflow-clip-margin: 0.5rem;
     transition:
       height 0.32s var(--ease-out),
       content-visibility 0.32s allow-discrete;

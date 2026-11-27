@@ -64,6 +64,8 @@
   /* Los anclas de sección no quedan bajo la barra flotante. */
   html {
     scroll-padding-top: 5.5rem;
+    /* Al bloquear el scroll con el menú abierto, la página no salta. */
+    scrollbar-gutter: stable;
   }
   /* Red de seguridad: con movimiento reducido no se anima ningún desplazamiento ni escala;
      los estados de hover y pulsación cambian al instante y solo se funden color y opacidad. */

@@ -60,6 +60,7 @@ test('el menú lleva a cada sección', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Principal' });
   for (const [name, hash] of [
     ['Servicios', '#servicios'],
+    ['Propósito', '#proposito'],
     ['Trabajo', '#trabajo'],
     ['Proceso', '#proceso'],
     ['Equipo', '#equipo'],

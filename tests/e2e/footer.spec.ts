@@ -44,3 +44,16 @@ test('el brillo del nombre no se anima con movimiento reducido', async ({ page }
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(name).toBe('none');
 });
+
+test('el pie ofrece los dos caminos: cotizar y seguir el proyecto', async ({ page }) => {
+  await page.goto('/es/');
+  const nav = page.getByRole('contentinfo').getByRole('navigation', { name: 'Pie de página' });
+  await expect(nav.getByRole('link', { name: 'Cotizar proyecto' })).toHaveAttribute(
+    'href',
+    '/es/cotizar',
+  );
+  await expect(nav.getByRole('link', { name: 'Seguir mi proyecto' })).toHaveAttribute(
+    'href',
+    '/es/seguimiento',
+  );
+});

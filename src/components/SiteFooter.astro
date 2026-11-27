@@ -57,6 +57,12 @@ const year = new Date().getFullYear();
           {t(locale, key)}
         </a>
       ))}
+      <a class="link-draw path" href={localizedPath(locale, '/cotizar')}>
+        {t(locale, 'nav.quote')}
+      </a>
+      <a class="link-draw path" href={localizedPath(locale, '/seguimiento')}>
+        {t(locale, 'nav.track')}
+      </a>
     </nav>
   </div>
 
@@ -167,6 +173,10 @@ const year = new Date().getFullYear();
       background-size 0.3s var(--ease-out);
   }
   .nav a:hover {
+    color: var(--color-text);
+  }
+  /* Los dos caminos del sitio se distinguen de los enlaces de sección. */
+  .nav .path {
     color: var(--color-text);
   }
   .legal {

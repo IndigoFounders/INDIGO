@@ -1,20 +1,26 @@
 /**
- * Marca INDIGO 2.0: el "i" isométrico de tres planos, ahora en dorado sobre negro.
- * La geometría es la del logo original; solo cambian los colores.
+ * Marca INDIGO 2.0: el "i" isométrico de tres planos sobre negro.
+ * La geometría es la del logo original; los colores salen de la paleta activa.
  */
 
 /** Pendiente de los planos del logo (sube 1 por cada 2): la firma del sistema visual. */
 export const brandAngleDeg = (Math.atan(1 / 2) * 180) / Math.PI;
 
-export const gold = {
-  ink: '#050505',
-  highlight: '#f6dc9a',
-  light: '#e8bf62',
-  base: '#d4a447',
-  mid: '#a8792a',
-  deep: '#4a3410',
-  shadow: '#1c1406',
+/** Paletas candidatas, de la más clara a la más oscura. La activa es `brandPaletteName`. */
+export const palettes = {
+  signal: ['#ffb08a', '#ff7a45', '#ff5a1f', '#c23f0e', '#5a1c05', '#200a02'],
+  mint: ['#b6ffe0', '#6ff7c1', '#3cf2a8', '#1fa874', '#0b4a33', '#04190f'],
+  ice: ['#c9f4ff', '#8eebff', '#5ce1ff', '#2a9cc0', '#0e4357', '#04161d'],
+  silver: ['#ffffff', '#e6e8ec', '#c4c8cf', '#8d939c', '#3f434a', '#15171a'],
 } as const;
+
+export type PaletteName = keyof typeof palettes;
+export const brandPaletteName: PaletteName = 'signal';
+
+const [highlight, light, base, mid, deep, shadow] = palettes[brandPaletteName];
+export const brand = { ink: '#050505', highlight, light, base, mid, deep, shadow } as const;
+/** Color de acento de la interfaz (debe coincidir con --color-accent en global.css). */
+export const accent = base;
 
 const DOT =
   'M50 67Q50 54 61.63 48.19L136.53 10.74Q141 8.5 141 13.5L141 58.5Q141 71.5 129.37 77.31L54.47 114.76Q50 117 50 112Z';
@@ -29,9 +35,9 @@ interface MarkOptions {
 function markInner(p: string): string {
   return [
     '<defs>',
-    `<linearGradient id="${p}-dot" x1="0" y1="8" x2="0" y2="117" gradientUnits="userSpaceOnUse"><stop stop-color="${gold.highlight}"/><stop offset="1" stop-color="${gold.light}"/></linearGradient>`,
-    `<linearGradient id="${p}-right" x1="0" y1="106" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="${gold.light}"/><stop offset="1" stop-color="${gold.base}"/></linearGradient>`,
-    `<linearGradient id="${p}-left" x1="0" y1="140" x2="0" y2="359" gradientUnits="userSpaceOnUse"><stop stop-color="${gold.mid}"/><stop offset=".55" stop-color="${gold.deep}"/><stop offset="1" stop-color="${gold.shadow}"/></linearGradient>`,
+    `<linearGradient id="${p}-dot" x1="0" y1="8" x2="0" y2="117" gradientUnits="userSpaceOnUse"><stop stop-color="${brand.highlight}"/><stop offset="1" stop-color="${brand.light}"/></linearGradient>`,
+    `<linearGradient id="${p}-right" x1="0" y1="106" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="${brand.light}"/><stop offset="1" stop-color="${brand.base}"/></linearGradient>`,
+    `<linearGradient id="${p}-left" x1="0" y1="140" x2="0" y2="359" gradientUnits="userSpaceOnUse"><stop stop-color="${brand.mid}"/><stop offset=".55" stop-color="${brand.deep}"/><stop offset="1" stop-color="${brand.shadow}"/></linearGradient>`,
     `<clipPath id="${p}-body"><path d="${BODY}"/></clipPath>`,
     '</defs>',
     `<path d="${DOT}" fill="url(#${p}-dot)"/>`,
@@ -47,5 +53,5 @@ export function markSvg({ idPrefix = 'i', title }: MarkOptions = {}): string {
 
 /** Ícono de app y favicon: el logo centrado en un cuadrado negro de esquinas redondeadas. */
 export function iconSvg({ idPrefix = 'icon' }: Pick<MarkOptions, 'idPrefix'> = {}): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none"><rect width="512" height="512" rx="112" fill="${gold.ink}"/><g transform="translate(256 256) scale(1.02) translate(-87 -184)">${markInner(idPrefix)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none"><rect width="512" height="512" rx="112" fill="${brand.ink}"/><g transform="translate(256 256) scale(1.02) translate(-87 -184)">${markInner(idPrefix)}</g></svg>`;
 }

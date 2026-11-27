@@ -24,6 +24,7 @@ const es = {
     title: 'Software con propósito.',
     subtitle: 'Ingeniería con criterio · La Paz, Bolivia',
     scroll: 'Descubre más',
+    posterAlt: 'Interfaz de INDIGO armándose en capas',
   },
 } as const;
 
@@ -56,6 +57,7 @@ const en: Dictionary = {
     title: 'Software with purpose.',
     subtitle: 'Engineering with judgment · La Paz, Bolivia',
     scroll: 'Discover more',
+    posterAlt: 'INDIGO interface assembling in layers',
   },
 };
 

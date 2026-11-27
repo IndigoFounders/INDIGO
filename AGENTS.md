@@ -33,15 +33,18 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Bilingüe:** todo texto visible vive en `src/i18n/dictionaries.ts`, en `es` y `en`. Una prueba
   falla si las claves no coinciden. Rutas siempre con prefijo (`/es/...`, `/en/...`); usa
   `localizedPath`.
-- **Marca:** el dorado vive **solo en el logo** y en su escena 3D del hero; la interfaz (botones,
-  textos, acentos, foco) es blanco y negro con vidrio neutro. Una prueba
-  (`src/lib/brand-usage.test.ts`) falla si aparece dorado fuera de esos archivos. La firma visual
-  es el ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
-- **Hero cinemático:** `src/components/hero/` — el "i" en 3D (Three.js) a pantalla completa con una
-  sola línea de texto. La lógica de movimiento está en `motion.ts` (pura, con pruebas); sin WebGL
-  se ve el logo fijo y con `prefers-reduced-motion` la escena no se anima.
+- **Marca:** color de acento **naranja señal `#FF5A1F`** (logo, botón principal y la pieza que
+  se enciende en el hero) sobre negro, texto blanco cálido y vidrio neutro. Los colores viven solo
+  en `src/lib/brand.ts` y en los tokens de `src/styles/global.css`; una prueba
+  (`src/lib/brand-usage.test.ts`) falla si aparece un hex en otro archivo. La firma visual es el
+  ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
+- **Hero «construcción en vivo»:** `src/components/hero/` — una interfaz de INDIGO se arma pieza
+  por pieza en 3D (Three.js) con cámara dimétrica al ángulo de la marca; el cursor la inclina y el
+  scroll la separa en capas. El guion está en `buildPlan.ts` y el modo en `motion.ts` (puros, con
+  pruebas). Sin WebGL se ve `public/brand/hero-poster.png`; con `prefers-reduced-motion` aparece ya
+  construida y quieta.
   Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
-  códigos. El logo y sus dorados salen de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
+  códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo
   público pasa por endpoints/Actions de Astro con `service_role`; el admin usa Supabase Auth y la
   tabla `admins`. Cambios de esquema solo como migración nueva en `supabase/migrations/`.

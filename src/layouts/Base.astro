@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { locales, localizedPath, t, type Locale } from '../i18n';
+import { brand } from '../lib/brand';
 
 interface Props {
   locale: Locale;
@@ -21,7 +22,7 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content={brand.ink} />
     <title>{pageTitle}</title>
     <meta name="description" content={t(locale, 'site.description')} />
     {noindex && <meta name="robots" content="noindex" />}

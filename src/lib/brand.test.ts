@@ -1,15 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { brandAngleDeg, gold, iconSvg, markSvg } from './brand';
+import { accent, brand, brandAngleDeg, iconSvg, markSvg, palettes } from './brand';
 
 const hexes = (svg: string) => [...svg.matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0].toLowerCase());
-
-const isPurple = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [
-    number,
-    number,
-    number,
-  ];
-  return b > r && b > g;
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 };
 
 describe('marca', () => {
@@ -17,17 +14,26 @@ describe('marca', () => {
     expect(brandAngleDeg).toBeCloseTo(26.565, 3);
   });
 
-  it('la paleta dorada no tiene tonos fríos', () => {
-    for (const hex of Object.values(gold)) expect(isPurple(hex), hex).toBe(false);
+  it.each(Object.entries(palettes))(
+    'la paleta %s va de la más clara a la más oscura',
+    (_, shades) => {
+      const values = shades.map(luminance);
+      expect(values).toEqual([...values].sort((a, b) => b - a));
+    },
+  );
+
+  it('el acento de la interfaz coincide con el token --color-accent', () => {
+    const css = readFileSync(join(import.meta.dirname, '../styles/global.css'), 'utf8');
+    expect(css).toContain(`--color-accent: ${accent};`);
   });
 });
 
 describe('markSvg', () => {
-  it('dibuja el "i" de tres planos solo con colores de la paleta dorada', () => {
+  it('dibuja el "i" de tres planos solo con colores de la paleta activa', () => {
     const svg = markSvg();
     expect(svg).toMatch(/^<svg [^>]*viewBox="8 4 158 359"/);
     expect(svg.match(/<path /g)).toHaveLength(2);
-    const palette = Object.values(gold);
+    const palette = Object.values(brand);
     for (const hex of hexes(svg)) expect(palette).toContain(hex);
   });
 
@@ -46,7 +52,7 @@ describe('iconSvg', () => {
   it('pone el logo sobre un cuadrado redondeado negro', () => {
     const svg = iconSvg();
     expect(svg).toMatch(/viewBox="0 0 512 512"/);
-    expect(svg).toContain(`fill="${gold.ink}"`);
+    expect(svg).toContain(`fill="${brand.ink}"`);
     expect(svg).toContain('rx="112"');
   });
 });

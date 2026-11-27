@@ -3,17 +3,20 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
- * Tokens de interfaz INDIGO 2.0: blanco y negro con vidrio neutro.
- * El dorado vive solo en el logo y su escena 3D (src/lib/brand.ts); la interfaz no lo usa.
+ * Tokens de interfaz INDIGO 2.0: negro, blanco cálido y un solo acento (naranja señal).
+ * El acento sale de la paleta activa en src/lib/brand.ts y se usa poco: un elemento fuerte por
+ * pantalla. Componentes y páginas usan estos tokens, nunca colores en hex.
  */
 @theme {
   --color-ink: #050505;
-  --color-ink-raised: #0d0c0a;
+  --color-ink-raised: #0c0c0d;
   --color-ink-line: #1c1a16;
   --color-text: #f4f1ea;
   --color-text-dim: #9a968c;
   --color-text-faint: #5e5b55;
-  --color-danger: #ff7a66;
+  --color-accent: #ff5a1f;
+  --color-accent-light: #ff7a45;
+  --color-danger: #ff4d6a;
 
   --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;

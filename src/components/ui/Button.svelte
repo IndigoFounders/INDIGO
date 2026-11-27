@@ -55,12 +55,12 @@
   }
   [data-variant='primary'] {
     border: 0;
-    background: var(--color-text);
+    background: var(--color-accent);
     color: var(--color-ink);
   }
   [data-variant='primary']:hover:not(:disabled) {
-    background: #fff;
-    box-shadow: 0 10px 30px -12px rgb(255 255 255 / 0.45);
+    background: var(--color-accent-light);
+    box-shadow: 0 12px 34px -12px color-mix(in srgb, var(--color-accent) 70%, transparent);
   }
   [data-variant='ghost'] {
     border: 1px solid var(--line-strong);

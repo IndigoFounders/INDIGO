@@ -2,7 +2,7 @@
 // Uso: npm run brand
 import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { gold, iconSvg, markSvg } from '../src/lib/brand.ts';
+import { brand, iconSvg, markSvg } from '../src/lib/brand.ts';
 
 const out = new URL('../public/', import.meta.url);
 const wordmark = new URL('../brand/legacy/indigo-wordmark.png', import.meta.url);
@@ -21,7 +21,7 @@ await sharp(icon)
 // Imagen para redes (1200×630): negro, un halo dorado tenue, el "i" y el wordmark blanco.
 const [W, H] = [1200, 630];
 const background = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="${gold.deep}" stop-opacity=".55"/><stop offset="1" stop-color="${gold.ink}" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="${gold.ink}"/><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="${brand.deep}" stop-opacity=".55"/><stop offset="1" stop-color="${brand.ink}" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="${brand.ink}"/><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
 );
 const mark = await sharp(Buffer.from(markSvg())).resize({ height: 300 }).png().toBuffer();
 const markMeta = await sharp(mark).metadata();

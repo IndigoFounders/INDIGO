@@ -14,22 +14,26 @@ test('el hero muestra una sola línea de titular y los dos caminos', async ({ pa
   );
 });
 
-test('la escena 3D se anima cuando hay WebGL', async ({ page }) => {
+test('la interfaz se construye en vivo en 3D cuando hay WebGL', async ({ page }) => {
   await page.goto('/es/');
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'animated');
   await expect(scene).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
+  await expect(scene).toHaveAttribute('data-built', 'true', { timeout: 15_000 });
 });
 
 test('con movimiento reducido la escena se dibuja quieta', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/es/');
-  await expect(page.locator('.scene')).toHaveAttribute('data-mode', 'still');
+  const scene = page.locator('.scene');
+  await expect(scene).toHaveAttribute('data-mode', 'still');
+  // Sin animación, la interfaz aparece ya construida.
+  await expect(scene).toHaveAttribute('data-built', 'true', { timeout: 15_000 });
   await context.close();
 });
 
-test('sin WebGL queda el logo como imagen fija', async ({ page }) => {
+test('sin WebGL queda una imagen fija de la construcción', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (
@@ -44,15 +48,17 @@ test('sin WebGL queda el logo como imagen fija', async ({ page }) => {
   await page.goto('/es/');
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'poster');
-  await expect(scene.locator('.poster svg')).toBeVisible();
+  await expect(
+    scene.getByRole('img', { name: 'Interfaz de INDIGO armándose en capas' }),
+  ).toBeVisible();
 });
 
-test('la interfaz encima del logo no usa dorado', async ({ page }) => {
+test('el botón principal usa el naranja señal de la marca', async ({ page }) => {
   await page.goto('/es/');
   const colors = await page
     .getByRole('region', { name: 'Software con propósito.' })
     .getByRole('link', { name: 'Cotizar proyecto' })
     .evaluate((el) => getComputedStyle(el).backgroundColor);
-  // Blanco cálido de la interfaz, no un dorado.
-  expect(colors).toBe('rgb(244, 241, 234)');
+  // Naranja señal #FF5A1F.
+  expect(colors).toBe('rgb(255, 90, 31)');
 });

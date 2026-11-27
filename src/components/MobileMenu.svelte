@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+
   type Link = { label: string; href: string };
   let {
     links,
@@ -13,17 +15,33 @@
   } = $props();
 
   let open = $state(false);
+  let toggle: HTMLButtonElement;
+  let panel: HTMLElement;
+
+  // Cierra el menú; con Escape el foco vuelve al botón que lo abrió.
+  function close(returnFocus = false) {
+    open = false;
+    if (returnFocus) toggle?.focus();
+  }
 
   $effect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : '';
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (open = false);
+    const root = document.documentElement;
+    // Mientras está abierto, el resto de la página no recibe foco ni scroll.
+    const behind = [...document.querySelectorAll<HTMLElement>('main, footer')];
+    root.style.overflow = 'hidden';
+    behind.forEach((el) => (el.inert = true));
+    tick().then(() => panel?.querySelector('a')?.focus());
+
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close(true);
     // A 960 px el menú se oculta por CSS: si sigue abierto, la página queda sin scroll.
     const desktop = matchMedia('(min-width: 960px)');
-    const onWide = (e: { matches: boolean }) => e.matches && (open = false);
+    const onWide = (e: { matches: boolean }) => e.matches && close();
     addEventListener('keydown', onKey);
     desktop.addEventListener('change', onWide);
     return () => {
+      root.style.overflow = '';
+      behind.forEach((el) => (el.inert = false));
       removeEventListener('keydown', onKey);
       desktop.removeEventListener('change', onWide);
     };
@@ -31,6 +49,7 @@
 </script>
 
 <button
+  bind:this={toggle}
   class="toggle"
   type="button"
   aria-expanded={open}
@@ -41,17 +60,17 @@
   <span class:open></span>
 </button>
 
-<nav id="mobile-menu" class="panel" aria-label={labels.menu} hidden={!open}>
+<nav bind:this={panel} id="mobile-menu" class="panel" aria-label={labels.menu} hidden={!open}>
   <ul>
     {#each links as link, i (link.href)}
       <li style={`--i:${i}`}>
-        <a href={link.href} onclick={() => (open = false)}>{link.label}</a>
+        <a href={link.href} onclick={() => close()}>{link.label}</a>
       </li>
     {/each}
   </ul>
   <div class="ctas">
-    <a class="primary" href={quote.href} onclick={() => (open = false)}>{quote.label}</a>
-    <a class="ghost" href={track.href} onclick={() => (open = false)}>{track.label}</a>
+    <a class="primary" href={quote.href} onclick={() => close()}>{quote.label}</a>
+    <a class="ghost" href={track.href} onclick={() => close()}>{track.label}</a>
   </div>
 </nav>
 

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import MobileMenu from './MobileMenu.svelte';
@@ -55,6 +55,37 @@ describe('MobileMenu', () => {
       'aria-expanded',
       'false',
     );
+    expect(document.documentElement.style.overflow).toBe('');
+  });
+
+  it('lleva el foco al primer enlace y lo devuelve al botón al cerrar con Escape', async () => {
+    stubViewport();
+    render(MobileMenu, props);
+    const toggle = screen.getByRole('button', { name: 'Abrir menú' });
+    await fireEvent.click(toggle);
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Servicios' })).toHaveFocus());
+
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(toggle).toHaveFocus());
+  });
+
+  it('vuelve inerte el resto de la página mientras está abierto', async () => {
+    stubViewport();
+    const main = document.body.appendChild(document.createElement('main'));
+    render(MobileMenu, props);
+    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    expect(main.inert).toBe(true);
+
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    expect(main.inert).toBe(false);
+    main.remove();
+  });
+
+  it('libera el scroll si se desmonta abierto', async () => {
+    stubViewport();
+    const { unmount } = render(MobileMenu, props);
+    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    unmount();
     expect(document.documentElement.style.overflow).toBe('');
   });
 });

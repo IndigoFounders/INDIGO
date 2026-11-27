@@ -1,0 +1,196 @@
+---
+// Variante B · Transparencia: el titular a la izquierda y, a la derecha, cómo se ve un proyecto
+// seguido con su código. Vende el proceso, que es lo que nos diferencia.
+import { localizedPath, t, type Locale } from '../../i18n';
+import Button from '../ui/Button.svelte';
+import GlassPanel from '../ui/GlassPanel.svelte';
+
+const { locale } = Astro.props as { locale: Locale };
+const phases = [
+  { key: 'hero.phaseDesign', state: 'done' },
+  { key: 'hero.phaseDev', state: 'active' },
+  { key: 'hero.phaseQa', state: 'pending' },
+] as const;
+---
+
+<section class="hero wrap" aria-labelledby="hero-b-title">
+  <div class="copy">
+    <h1 id="hero-b-title" class="font-display title">
+      <span>{t(locale, 'hero.title')}</span>
+      <span class="text-gold-gradient">{t(locale, 'hero.titleAccent')}</span>
+    </h1>
+    <p class="lead">{t(locale, 'hero.lead')}</p>
+    <div class="ctas">
+      <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'nav.quote')}</Button>
+      <Button href={localizedPath(locale, '/seguimiento')} variant="ghost">
+        {t(locale, 'nav.track')}
+      </Button>
+    </div>
+  </div>
+
+  <div class="preview" aria-hidden="true">
+    <GlassPanel slant="right">
+      <p class="label">{t(locale, 'hero.trackLabel')}</p>
+      <p class="code">
+        <span class="dim">{t(locale, 'hero.codeExample')}</span> IND-7K2M-Q9XD
+      </p>
+      <ol class="phases">
+        {phases.map((phase) => (
+          <li data-state={phase.state}>
+            <span class="dot" />
+            <span>{t(locale, phase.key)}</span>
+            {phase.state === 'active' && <span class="now">{t(locale, 'hero.phaseNow')}</span>}
+          </li>
+        ))}
+      </ol>
+      <div class="progress">
+        <div class="bar">
+          <span style="--p: 62%"></span>
+        </div>
+        <p>
+          <strong>62%</strong> {t(locale, 'hero.progress')}
+        </p>
+      </div>
+      <p class="update">{t(locale, 'hero.lastUpdate')}</p>
+    </GlassPanel>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    align-items: center;
+    overflow-x: clip;
+    gap: 3rem;
+    padding-block: clamp(3rem, 10vh, 7rem);
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .title {
+    display: grid;
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    font-weight: 600;
+    line-height: 0.98;
+  }
+  .lead {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.55;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .preview {
+    position: relative;
+  }
+  .preview::before {
+    content: '';
+    position: absolute;
+    inset: 10% -10% -10% 10%;
+    background: radial-gradient(closest-side, rgb(212 164 71 / 0.22), transparent);
+    filter: blur(30px);
+  }
+  .label {
+    margin: 0 0 0.25rem;
+    color: var(--color-text-dim);
+    font-size: 0.8rem;
+  }
+  .code {
+    margin: 0 0 1.75rem;
+    font: 500 clamp(1.1rem, 2.4vw, 1.5rem) / 1.2 var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+  .code .dim {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-text-dim);
+    font: 400 0.7rem/1 var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .phases {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .phases li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-dim);
+  }
+  .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+  }
+  [data-state='done'] .dot {
+    border-color: var(--color-gold-mid);
+    background: var(--color-gold-mid);
+  }
+  [data-state='active'] {
+    color: var(--color-text);
+  }
+  [data-state='active'] .dot {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(212 164 71 / 0.2);
+  }
+  .now {
+    margin-left: auto;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgb(212 164 71 / 0.14);
+    color: var(--color-gold-highlight);
+    font: 500 0.7rem/1 var(--font-mono);
+  }
+  .progress {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .progress p {
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+  }
+  .progress strong {
+    color: var(--color-text);
+  }
+  .bar {
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    width: var(--p);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-gold-mid), var(--color-gold-light));
+  }
+  .update {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+  }
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: 1.15fr 1fr;
+      min-height: calc(100dvh - 4rem);
+    }
+  }
+</style>

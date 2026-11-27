@@ -1,16 +1,19 @@
 ---
 import '../styles/global.css';
-import LanguageSwitch from '../components/LanguageSwitch.svelte';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { locales, localizedPath, t, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
   path: string;
   title?: string;
+  noindex?: boolean;
 }
 
-const { locale, path, title } = Astro.props;
+const { locale, path, title, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · INDIGO` : `INDIGO · ${t(locale, 'site.tagline')}`;
+const ogImage = new URL('/brand/og-image.png', Astro.site);
 ---
 
 <!doctype html>
@@ -21,23 +24,20 @@ const pageTitle = title ? `${title} · INDIGO` : `INDIGO · ${t(locale, 'site.ta
     <meta name="theme-color" content="#050505" />
     <title>{pageTitle}</title>
     <meta name="description" content={t(locale, 'site.description')} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={t(locale, 'site.description')} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     {locales.map((alt) => (
       <link rel="alternate" hreflang={alt} href={new URL(localizedPath(alt, path), Astro.site)} />
     ))}
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link
-      rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap"
-    />
   </head>
   <body class="min-h-dvh">
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
-      <a href={localizedPath(locale, '/')} class="font-display text-lg tracking-[0.4em]">
-        INDIGO
-      </a>
-      <LanguageSwitch locale={locale} path={path} />
-    </header>
+    <SiteHeader locale={locale} path={path} />
     <slot />
+    <SiteFooter locale={locale} />
   </body>
 </html>

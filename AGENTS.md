@@ -36,6 +36,8 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Marca:** negro + dorado + vidrio. Tokens en `src/styles/global.css` (`@theme`). El dorado es
   escaso: un elemento dorado fuerte por pantalla. La firma visual es el ángulo del logo
   (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter (era la versión anterior).
+  Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
+  códigos. El logo y sus dorados salen de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo
   público pasa por endpoints/Actions de Astro con `service_role`; el admin usa Supabase Auth y la
   tabla `admins`. Cambios de esquema solo como migración nueva en `supabase/migrations/`.

@@ -1,38 +1,83 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
 
-/* Tokens de marca INDIGO 2.0: negro + dorado + vidrio. Valores iniciales; se afinan en la fase 2. */
+/*
+ * Tokens de marca INDIGO 2.0: negro + dorado + vidrio.
+ * Los dorados son los del logo (src/lib/brand.ts). El dorado es escaso: un elemento fuerte por pantalla.
+ */
 @theme {
   --color-ink: #050505;
-  --color-ink-raised: #0e0e0c;
-  --color-gold: #d9a93f;
-  --color-gold-hot: #f2d28a;
-  --color-gold-deep: #6b4a12;
+  --color-ink-raised: #0d0c0a;
+  --color-ink-line: #1c1a16;
+  --color-gold-highlight: #f6dc9a;
+  --color-gold-light: #e8bf62;
+  --color-gold: #d4a447;
+  --color-gold-mid: #a8792a;
+  --color-gold-deep: #4a3410;
   --color-text: #f4f1ea;
-  --color-text-dim: #8a877f;
-  --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-text-dim: #9a968c;
+  --color-danger: #ff7a66;
+
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 :root {
   color-scheme: dark;
-  --ink: var(--color-ink);
-  --gold: var(--color-gold);
-  --text: var(--color-text);
-  --text-dim: var(--color-text-dim);
-  --line: rgb(244 241 234 / 0.12);
-  /* Pendiente de los planos del logo: 1:2 (≈26,6°). Firma del sistema visual. */
+  --line: rgb(244 241 234 / 0.1);
+  --line-strong: rgb(244 241 234 / 0.18);
+  /* Pendiente de los planos del logo: 1:2 (≈26,57°). Firma del sistema visual. */
   --brand-angle: 26.565deg;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
 }
 
-html {
-  background: var(--color-ink);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' 100;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+@layer utilities {
+  /* Titulares: Archivo expandido, como el wordmark. */
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 125;
+    letter-spacing: -0.02em;
+  }
+  .text-gold-gradient {
+    background: linear-gradient(
+      180deg,
+      var(--color-gold-highlight),
+      var(--color-gold) 55%,
+      var(--color-gold-mid)
+    );
+    background-clip: text;
+    color: transparent;
+    /* Margen para que el degradado no corte los descendentes (g, p). */
+    padding-bottom: 0.1em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 }

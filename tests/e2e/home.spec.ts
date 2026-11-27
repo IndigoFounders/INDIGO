@@ -1,19 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const [locale, tagline, quote] of [
-  ['es', 'Ingeniería con criterio. Software con propósito.', 'Cotizar proyecto'],
-  ['en', 'Engineering with judgment. Software with purpose.', 'Get a quote'],
+for (const [locale, title, quote] of [
+  ['es', /Software con propósito\.\s*Ingeniería con criterio\./, 'Cotizar proyecto'],
+  ['en', /Software with purpose\.\s*Engineering with judgment\./, 'Get a quote'],
 ] as const) {
   test(`la home responde en /${locale}`, async ({ page }) => {
     const response = await page.goto(`/${locale}/`);
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(tagline);
-    await expect(page.getByRole('link', { name: quote })).toHaveAttribute(
-      'href',
-      `/${locale}/cotizar`,
-    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    const quoteLinks = page.getByRole('link', { name: quote });
+    await expect(quoteLinks.first()).toHaveAttribute('href', `/${locale}/cotizar`);
   });
 
   test(`/${locale} cumple WCAG A/AA`, async ({ page }) => {

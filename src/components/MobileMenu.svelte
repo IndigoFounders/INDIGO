@@ -56,7 +56,7 @@
   type="button"
   aria-expanded={open}
   aria-controls="mobile-menu"
-  aria-label={open ? labels.close : labels.open}
+  aria-label={labels.menu}
   onclick={() => (open = !open)}
 >
   <span class:open></span>

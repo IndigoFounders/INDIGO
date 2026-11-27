@@ -29,11 +29,11 @@ test('el menú móvil abierto cubre la pantalla bajo la barra', async ({ page, i
   test.skip(!isMobile, 'solo móvil');
   await page.goto('/es/');
   await page.locator('.menu astro-island:not([ssr])').waitFor();
-  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.getByRole('button', { name: 'Menú', exact: true }).click();
   const panel = (await page.locator('#mobile-menu').boundingBox())!;
   const viewport = page.viewportSize()!;
   expect(panel.width).toBeGreaterThanOrEqual(viewport.width - 1);
-  await expect(page.getByRole('button', { name: 'Cerrar menú' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Menú', exact: true })).toBeInViewport();
 });
 
 test('un enlace del menú móvil cierra el panel, libera el scroll y llega a la sección', async ({
@@ -43,7 +43,7 @@ test('un enlace del menú móvil cierra el panel, libera el scroll y llega a la 
   test.skip(!isMobile, 'solo móvil');
   await page.goto('/es/');
   await page.locator('.menu astro-island:not([ssr])').waitFor();
-  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.getByRole('button', { name: 'Menú', exact: true }).click();
   await page.locator('#mobile-menu').getByRole('link', { name: 'Equipo' }).click();
 
   await expect(page.locator('#mobile-menu')).toBeHidden();

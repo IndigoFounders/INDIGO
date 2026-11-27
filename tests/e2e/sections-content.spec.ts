@@ -9,7 +9,7 @@ test.describe('menú móvil', () => {
   });
 
   test('se abre, lleva a una sección y se cierra', async ({ page }) => {
-    const toggle = page.getByRole('button', { name: /(Abrir|Cerrar) menú/ });
+    const toggle = page.getByRole('button', { name: 'Menú', exact: true });
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -22,7 +22,7 @@ test.describe('menú móvil', () => {
   });
 
   test('Escape cierra el menú', async ({ page }) => {
-    await page.getByRole('button', { name: 'Abrir menú' }).click();
+    await page.getByRole('button', { name: 'Menú', exact: true }).click();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('navigation', { name: 'Menú' })).toBeHidden();
   });

@@ -39,29 +39,26 @@ describe('MobileMenu', () => {
   it('bloquea el scroll mientras está abierto', async () => {
     stubViewport();
     render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
     expect(document.documentElement.style.overflow).toBe('hidden');
   });
 
   it('se cierra y libera el scroll al pasar a ancho de escritorio', async () => {
     const viewport = stubViewport();
     render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
 
     viewport.widen();
     flushSync();
 
-    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(screen.getByRole('button', { name: 'Menú' })).toHaveAttribute('aria-expanded', 'false');
     expect(document.documentElement.style.overflow).toBe('');
   });
 
   it('lleva el foco al primer enlace y lo devuelve al botón al cerrar con Escape', async () => {
     stubViewport();
     render(MobileMenu, props);
-    const toggle = screen.getByRole('button', { name: 'Abrir menú' });
+    const toggle = screen.getByRole('button', { name: 'Menú' });
     await fireEvent.click(toggle);
     await waitFor(() => expect(screen.getByRole('link', { name: 'Servicios' })).toHaveFocus());
 
@@ -73,7 +70,7 @@ describe('MobileMenu', () => {
     stubViewport();
     const main = document.body.appendChild(document.createElement('main'));
     render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
     expect(main.inert).toBe(true);
 
     await fireEvent.keyDown(window, { key: 'Escape' });
@@ -84,7 +81,7 @@ describe('MobileMenu', () => {
   it('libera el scroll si se desmonta abierto', async () => {
     stubViewport();
     const { unmount } = render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
     unmount();
     expect(document.documentElement.style.overflow).toBe('');
   });
@@ -93,7 +90,7 @@ describe('MobileMenu', () => {
     stubViewport();
     document.documentElement.style.overflow = 'clip';
     render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
     await fireEvent.keyDown(window, { key: 'Escape' });
     expect(document.documentElement.style.overflow).toBe('clip');
   });
@@ -101,12 +98,18 @@ describe('MobileMenu', () => {
   it('al elegir un enlace se cierra y sincroniza aria-expanded y hidden', async () => {
     stubViewport();
     render(MobileMenu, props);
-    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
     await fireEvent.click(screen.getByRole('link', { name: 'Servicios' }));
-    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(screen.getByRole('button', { name: 'Menú' })).toHaveAttribute('aria-expanded', 'false');
     expect(document.getElementById('mobile-menu')).toHaveAttribute('hidden');
+  });
+
+  it('mantiene un nombre fijo y anuncia el estado solo con aria-expanded', async () => {
+    stubViewport();
+    render(MobileMenu, props);
+    const toggle = screen.getByRole('button', { name: 'Menú' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await fireEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'Menú' })).toHaveAttribute('aria-expanded', 'true');
   });
 });

@@ -18,8 +18,15 @@
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (open = false);
+    // A 960 px el menú se oculta por CSS: si sigue abierto, la página queda sin scroll.
+    const desktop = matchMedia('(min-width: 960px)');
+    const onWide = (e: { matches: boolean }) => e.matches && (open = false);
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    desktop.addEventListener('change', onWide);
+    return () => {
+      removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onWide);
+    };
   });
 </script>
 

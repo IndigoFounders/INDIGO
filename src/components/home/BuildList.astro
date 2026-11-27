@@ -18,13 +18,8 @@ const stack = [
 ---
 
 <section class="build wrap" aria-labelledby="build-title">
-  <div class="intro" data-reveal>
-    <SectionTitle
-      id="build-title"
-      eyebrow={t(locale, 'build.eyebrow')}
-      title={t(locale, 'build.title')}
-      size="xl"
-    />
+  <div class="intro">
+    <SectionTitle id="build-title" title={t(locale, 'build.title')} size="xl" />
     <p class="lede">{t(locale, 'build.lede')}</p>
   </div>
 
@@ -46,12 +41,8 @@ const stack = [
 </section>
 
 <section id="proceso" class="process wrap" aria-labelledby="process-title">
-  <div data-reveal>
-    <SectionTitle
-      id="process-title"
-      eyebrow={t(locale, 'process.eyebrow')}
-      title={t(locale, 'process.title')}
-    />
+  <div>
+    <SectionTitle id="process-title" title={t(locale, 'process.title')} />
   </div>
   <ol class="steps" aria-label={t(locale, 'process.label')} data-fill>
     {steps.map((id, i) => (
@@ -68,7 +59,7 @@ const stack = [
     ))}
   </ol>
 
-  <div class="stack" data-reveal>
+  <div class="stack">
     <p class="stack-title">{t(locale, 'stack.eyebrow')}</p>
     <dl>
       {stack.map(([key, tools]) => (

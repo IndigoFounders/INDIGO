@@ -1,0 +1,62 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Opacidad efectiva de un elemento: el producto de la suya y la de sus ancestros.
+const effectiveOpacity = (page: Page, selector: string) =>
+  page.$$eval(selector, (els) =>
+    els.map((el) => {
+      let o = 1;
+      for (let n: Element | null = el; n; n = n.parentElement)
+        o *= Number(getComputedStyle(n).opacity);
+      return o;
+    }),
+  );
+
+test('el hero entra una sola vez al cargar y queda quieto', async ({ page }) => {
+  await page.goto('/es/');
+  const items = page.locator('.hero [data-enter]');
+  expect(await items.count()).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('html')).toHaveAttribute('data-entered', 'true', { timeout: 4000 });
+  for (const o of await effectiveOpacity(page, '.hero [data-enter]')) expect(o).toBe(1);
+});
+
+test('con movimiento reducido el hero ya está a la vista', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/es/');
+  for (const o of await effectiveOpacity(page, '.hero [data-enter]')) expect(o).toBe(1);
+  await context.close();
+});
+
+test('ninguna sección espera al scroll para mostrarse', async ({ page }) => {
+  await page.goto('/es/');
+  await page.waitForTimeout(300);
+  const opacities = await effectiveOpacity(page, 'main h2');
+  expect(opacities.length).toBeGreaterThan(5);
+  for (const o of opacities) expect(o).toBe(1);
+});
+
+test('la tarjeta de cotizar sigue al cursor con un foco de luz (solo con mouse)', async ({
+  page,
+  hasTouch,
+}) => {
+  await page.goto('/es/');
+  const card = page
+    .getByRole('region', { name: '¿Empezamos?' })
+    .getByRole('link', { name: /Crear un proyecto/ });
+  await card.scrollIntoViewIfNeeded();
+  const box = (await card.boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 30);
+  const x = () => card.evaluate((el) => el.style.getPropertyValue('--x'));
+  // En pantallas táctiles no hay hover: el foco no se activa.
+  if (hasTouch) expect(await x()).toBe('');
+  else await expect.poll(x).toBe('40px');
+});
+
+test('el texto seleccionado usa el naranja de la marca', async ({ page }) => {
+  await page.goto('/es/');
+  const bg = await page
+    .locator('main p')
+    .first()
+    .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
+  expect(bg).toBe('rgb(255, 90, 31)');
+});

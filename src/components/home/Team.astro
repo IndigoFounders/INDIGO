@@ -12,14 +12,10 @@ const people = [
 ---
 
 <section id="equipo" class="team wrap" aria-labelledby="team-title">
-  <div data-reveal>
-    <SectionTitle
-      id="team-title"
-      eyebrow={t(locale, 'team.eyebrow')}
-      title={t(locale, 'team.title')}
-    />
+  <div>
+    <SectionTitle id="team-title" title={t(locale, 'team.title')} />
   </div>
-  <ul class="people" data-reveal>
+  <ul class="people">
     {people.map(([id, initials]) => (
       <li>
         <span class="avatar font-display" aria-hidden="true">

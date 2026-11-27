@@ -1,6 +1,7 @@
 ---
-// Cierre: los dos caminos del sitio, cotizar o seguir un proyecto.
+// Cierre: los dos caminos del sitio, cotizar o seguir un proyecto. Un foco de luz sigue al cursor.
 import { localizedPath, t, type Locale } from '../../i18n';
+import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -11,22 +12,37 @@ const paths = [
 ---
 
 <section class="hub wrap" aria-labelledby="hub-title">
-  <div class="intro" data-reveal>
-    <SectionTitle id="hub-title" eyebrow="INDIGO" title={t(locale, 'hub.title')} size="xl" />
+  <div class="intro">
+    <SectionTitle id="hub-title" title={t(locale, 'hub.title')} size="xl" />
     <p>{t(locale, 'hub.lede')}</p>
   </div>
-  <div class="paths" data-reveal>
+  <div class="paths">
     {paths.map(([href, title, text, primary]) => (
-      <a href={localizedPath(locale, href)} class:list={['path', { primary }]}>
-        <span class="title font-display">{t(locale, title)}</span>
-        <span class="text">{t(locale, text)}</span>
-        <span class="arrow" aria-hidden="true">
-          →
+      <a href={localizedPath(locale, href)} class:list={['path', { primary }]} data-spotlight>
+        <span class="surface">
+          <span class="title font-display">{t(locale, title)}</span>
+          <span class="text">{t(locale, text)}</span>
+          <span class="go">
+            <Arrow diagonal />
+          </span>
         </span>
       </a>
     ))}
   </div>
 </section>
+
+<script>
+  // Foco de luz: la posición del cursor dentro de la tarjeta, en px, como variables CSS.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-spotlight]')) {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--x', `${Math.round(e.clientX - r.left)}px`);
+        el.style.setProperty('--y', `${Math.round(e.clientY - r.top)}px`);
+      });
+    }
+  }
+</script>
 
 <style>
   .hub {
@@ -54,54 +70,111 @@ const paths = [
     }
   }
   .path {
+    --x: 50%;
+    --y: 50%;
+    display: block;
+    border-radius: 1.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .surface {
     position: relative;
     display: grid;
     gap: 0.75rem;
     min-height: 16rem;
     align-content: end;
     padding: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 1.5rem;
+    border-radius: inherit;
     background: var(--color-ink-raised);
-    color: var(--color-text);
-    text-decoration: none;
     transition:
+      translate 0.3s var(--ease-out),
       border-color 0.3s var(--ease-out),
-      translate 0.4s var(--ease-out);
+      box-shadow 0.3s var(--ease-out);
   }
-  .path:hover {
-    border-color: var(--line-strong);
-    translate: 0 -4px;
+  /* El foco hereda --x/--y del enlace (lo escribe el script). */
+  .surface::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      28rem circle at var(--x) var(--y),
+      rgb(255 255 255 / 0.07),
+      transparent 60%
+    );
+    content: '';
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
   }
-  .path.primary {
+  .primary .surface {
     border-color: transparent;
     background: var(--color-accent);
     color: var(--color-ink);
   }
+  .primary .surface::before {
+    background: radial-gradient(
+      26rem circle at var(--x) var(--y),
+      rgb(255 255 255 / 0.28),
+      transparent 60%
+    );
+  }
   .title {
+    position: relative;
     font-size: clamp(1.6rem, 3vw, 2.4rem);
     font-weight: 600;
   }
   .text {
+    position: relative;
     max-width: 24rem;
     color: var(--color-text-dim);
   }
   .primary .text {
     color: var(--color-ink);
   }
-  .arrow {
+  .go {
     position: absolute;
     top: clamp(1.5rem, 3vw, 2.5rem);
     right: clamp(1.5rem, 3vw, 2.5rem);
-    font-size: 1.5rem;
-    transition: translate 0.4s var(--ease-out);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    transition:
+      translate 0.3s var(--ease-out),
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
-  .path:hover .arrow {
-    translate: 4px -4px;
+  .path:active .surface {
+    scale: 0.99;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .path:hover .surface {
+      translate: 0 -2px;
+      border-color: var(--line-strong);
+      box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+    }
+    .path:hover .surface::before {
+      opacity: 1;
+    }
+    .path:hover .go {
+      translate: 3px -3px;
+      background: var(--color-text);
+      color: var(--color-ink);
+      opacity: 1;
+    }
+    .primary:hover .go {
+      background: var(--color-ink);
+      color: var(--color-accent);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .path,
-    .arrow {
+    .surface,
+    .go {
       transition: none;
     }
   }

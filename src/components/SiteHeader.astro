@@ -28,7 +28,9 @@ const links = [
     </a>
     <nav aria-label={t(locale, 'nav.main')} class="links">
       {links.map(([key, hash]) => (
-        <a href={`${home}${hash}`}>{t(locale, key)}</a>
+        <a class="link-draw" href={`${home}${hash}`}>
+          {t(locale, key)}
+        </a>
       ))}
     </nav>
     <div class="actions">
@@ -91,7 +93,9 @@ const links = [
   .links a {
     color: var(--color-text-dim);
     text-decoration: none;
-    transition: color 0.2s var(--ease-out);
+    transition:
+      color 0.2s ease,
+      background-size 0.3s var(--ease-out);
   }
   .links a:hover {
     color: var(--color-text);
@@ -110,6 +114,17 @@ const links = [
     font-size: 0.85rem;
     font-weight: 500;
     text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      scale 0.16s var(--ease-out);
+  }
+  .cta:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      background: var(--color-accent-light);
+    }
   }
   @media (min-width: 640px) {
     .cta {

@@ -31,7 +31,7 @@ test.describe('menú móvil', () => {
 test('cada disciplina explica qué incluye y lleva a cotizar ese servicio', async ({ page }) => {
   await page.goto('/es/');
   const web = page
-    .getByRole('region', { name: 'Seis disciplinas. Un equipo.' })
+    .getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' })
     .getByRole('group')
     .filter({ hasText: 'Desarrollo web' });
   await expect(web.getByText('Sitios, tiendas y plataformas')).toBeVisible();
@@ -69,7 +69,7 @@ test('el estándar se explica con compromisos verificables', async ({ page }) =>
 
 test('cada fundador muestra su enfoque', async ({ page }) => {
   await page.goto('/es/');
-  const team = page.getByRole('region', { name: 'Cuatro fundadores. Un mismo criterio.' });
+  const team = page.getByRole('region', { name: 'Cuatro fundadores con un mismo criterio.' });
   await expect(
     team.getByText('Arquitectura, infraestructura y supervisión técnica.'),
   ).toBeVisible();

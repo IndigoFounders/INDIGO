@@ -6,10 +6,15 @@ import Button from '../ui/Button.svelte';
 
 const { locale } = Astro.props as { locale: Locale };
 const title = t(locale, 'hero.title');
+// El titular entra palabra por palabra a través de una máscara; el punto naranja cae al final.
+const words = title.slice(0, -1).split(' ');
+const mark = title.slice(-1);
+const step = 70;
+const wordsEnd = 120 + words.length * step;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="field">
+  <div class="field" data-enter style="--d:300">
     <ParticleField
       client:load
       poster="/brand/hero-poster.png"
@@ -17,26 +22,50 @@ const title = t(locale, 'hero.title');
     />
   </div>
   <div class="copy wrap">
-    <p class="eyebrow">
+    <p class="eyebrow" data-enter style="--d:0">
       <span class="dot" aria-hidden="true"></span>
       {t(locale, 'hero.subtitle')}
     </p>
-    <h1 id="hero-title" class="font-display title">
-      {title.slice(0, -1)}
-      <span class="mark">{title.slice(-1)}</span>
+    <h1 id="hero-title" class="font-display title" aria-label={title}>
+      {words.map((word, i) => (
+        <>
+          <span class="line">
+            <span class="word" data-enter style={`--d:${120 + i * step}`}>
+              {word}
+              {i === words.length - 1 && (
+                <span class="mark" data-enter style={`--d:${wordsEnd + 140}`}>
+                  {mark}
+                </span>
+              )}
+            </span>
+          </span>{' '}
+        </>
+      ))}
     </h1>
-    <p class="lede">{t(locale, 'hero.lede')}</p>
-    <div class="ctas">
+    <p class="lede" data-enter style={`--d:${wordsEnd + 80}`}>
+      {t(locale, 'hero.lede')}
+    </p>
+    <div class="ctas" data-enter style={`--d:${wordsEnd + 180}`}>
       <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'nav.quote')}</Button>
       <Button href={localizedPath(locale, '/seguimiento')} variant="ghost">
         {t(locale, 'nav.track')}
       </Button>
     </div>
   </div>
-  <a href="#servicios" class="scroll">
+  <a href="#servicios" class="scroll link-draw" data-enter style={`--d:${wordsEnd + 400}`}>
     {t(locale, 'hero.scroll')}
   </a>
 </section>
+
+<script>
+  // Marca el fin de la entrada (una sola vez por carga) para que el resto pueda reaccionar.
+  const root = document.documentElement;
+  const items = [...document.querySelectorAll<HTMLElement>('.hero [data-enter]')];
+  const done = () => root.setAttribute('data-entered', 'true');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !items.length) done();
+  else
+    Promise.all(items.flatMap((el) => el.getAnimations().map((a) => a.finished))).then(done, done);
+</script>
 
 <style>
   .hero {
@@ -86,7 +115,65 @@ const title = t(locale, 'hero.title');
     text-wrap: balance;
   }
   .mark {
+    display: inline-block;
     color: var(--color-accent);
+  }
+  /* Entrada única al cargar, en CSS puro: también corre sin JavaScript. */
+  .line {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.06em;
+    vertical-align: bottom;
+  }
+  [data-enter] {
+    animation: enter 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--d) * 1ms);
+  }
+  .word[data-enter] {
+    display: inline-block;
+    animation-name: rise;
+    animation-duration: 1.05s;
+  }
+  .mark[data-enter] {
+    animation-name: drop;
+    animation-duration: 0.7s;
+  }
+  .field[data-enter] {
+    animation-name: fade;
+    animation-duration: 1.6s;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+      filter: blur(6px);
+    }
+  }
+  @keyframes rise {
+    from {
+      translate: 0 105%;
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      translate: 0 -0.6em;
+      scale: 0.6;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-enter],
+    .word[data-enter],
+    .mark[data-enter],
+    .field[data-enter] {
+      animation: none;
+    }
   }
   .lede {
     max-width: 34rem;
@@ -105,9 +192,10 @@ const title = t(locale, 'hero.title');
   .scroll {
     position: absolute;
     bottom: clamp(1.25rem, 4vh, 2.5rem);
-    left: 50%;
+    inset-inline: 0;
     z-index: 1;
-    translate: -50% 0;
+    width: fit-content;
+    margin-inline: auto;
     color: var(--color-text-dim);
     font: 500 0.7rem/1 var(--font-mono);
     letter-spacing: 0.18em;

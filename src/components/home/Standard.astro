@@ -4,6 +4,7 @@ import { localizedPath, t, type Locale } from '../../i18n';
 import Dashboard from './mock/Dashboard.astro';
 import Phone from './mock/Phone.astro';
 import Portal from './mock/Portal.astro';
+import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -11,7 +12,7 @@ const { locale } = Astro.props as { locale: Locale };
 
 <section class="standard on-accent" aria-labelledby="standard-title">
   <div class="wrap inner">
-    <div class="copy" data-reveal>
+    <div class="copy">
       <SectionTitle
         id="standard-title"
         eyebrow={t(locale, 'standard.eyebrow')}
@@ -28,7 +29,7 @@ const { locale } = Astro.props as { locale: Locale };
       </ul>
       <a class="cta" href={localizedPath(locale, '/cotizar')}>
         {t(locale, 'nav.quote')}
-        <span aria-hidden="true">→</span>
+        <Arrow class="nudge" />
       </a>
     </div>
     <div class="wall" aria-hidden="true">
@@ -112,10 +113,17 @@ const { locale } = Astro.props as { locale: Locale };
     color: var(--color-text);
     font-weight: 500;
     text-decoration: none;
-    transition: translate 0.3s var(--ease-out);
+    transition:
+      scale 0.16s var(--ease-out),
+      box-shadow 0.3s ease;
   }
-  .cta:hover {
-    translate: 0 -2px;
+  .cta:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      box-shadow: 0 14px 30px -14px rgb(5 5 5 / 0.7);
+    }
   }
   .wall {
     position: relative;
@@ -131,6 +139,28 @@ const { locale } = Astro.props as { locale: Locale };
     gap: 1.25rem;
     align-content: center;
     transform: rotate(calc(var(--brand-angle) * -1)) skewX(12deg);
+  }
+  /* Momento de la sección: el muro se desliza por la diagonal de la marca (1:2) mientras la
+     sección cruza la pantalla. Solo donde el navegador tiene scroll-driven animations. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wall {
+        view-timeline: --wall block;
+      }
+      .tiles {
+        animation: drift linear both;
+        animation-timeline: --wall;
+        animation-range: cover;
+      }
+    }
+  }
+  @keyframes drift {
+    from {
+      translate: 4rem 2rem;
+    }
+    to {
+      translate: -4rem -2rem;
+    }
   }
   .tile {
     display: grid;

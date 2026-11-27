@@ -19,16 +19,11 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
       </svg>
     </figure>
 
-    <div class="center" data-reveal>
-      <SectionTitle
-        id="why-title"
-        eyebrow={t(locale, 'why.eyebrow')}
-        title={t(locale, 'why.title')}
-      />
+    <div class="center">
+      <SectionTitle id="why-title" title={t(locale, 'why.title')} />
       <ol class="reasons">
-        {reasons.map((id, i) => (
+        {reasons.map((id) => (
           <li>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{t(locale, `why.${id}.title`)}</h3>
             <p>{t(locale, `why.${id}.text`)}</p>
           </li>
@@ -72,10 +67,6 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
   .reasons li {
     display: grid;
     gap: 0.35rem;
-  }
-  .num {
-    color: var(--color-accent-deep);
-    font: 500 0.75rem/1 var(--font-mono);
   }
   h3 {
     margin: 0;

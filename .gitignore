@@ -13,3 +13,5 @@ supabase/.temp/
 supabase/.branches/
 .claude/skills/
 .agents/
+.taste-skill/
+.impeccable/

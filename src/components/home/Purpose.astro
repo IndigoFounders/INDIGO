@@ -8,15 +8,11 @@ const stops = t(locale, 'purpose.route').split(' · ');
 ---
 
 <section id="proposito" class="purpose wrap" aria-labelledby="purpose-title">
-  <div data-reveal>
-    <SectionTitle
-      id="purpose-title"
-      eyebrow={t(locale, 'purpose.eyebrow')}
-      title={t(locale, 'purpose.title')}
-    />
+  <div>
+    <SectionTitle id="purpose-title" title={t(locale, 'purpose.title')} />
   </div>
 
-  <div class="pillars" data-reveal>
+  <div class="pillars">
     <article>
       <h3 class="label">{t(locale, 'purpose.mission')}</h3>
       <p>{t(locale, 'purpose.missionText')}</p>
@@ -27,7 +23,7 @@ const stops = t(locale, 'purpose.route').split(' · ');
     </article>
   </div>
 
-  <figure class="route" data-reveal>
+  <figure class="route">
     <figcaption>
       <span>{t(locale, 'purpose.routeLabel')}</span>
       <span class="dim">{t(locale, 'purpose.routeNote')}</span>

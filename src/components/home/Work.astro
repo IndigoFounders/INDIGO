@@ -11,12 +11,8 @@ const { locale } = Astro.props as { locale: Locale };
 ---
 
 <section id="trabajo" class="work on-paper" aria-labelledby="work-title">
-  <div class="wrap inner" data-reveal>
-    <SectionTitle
-      id="work-title"
-      eyebrow={t(locale, 'work.eyebrow')}
-      title={t(locale, 'work.title')}
-    />
+  <div class="wrap inner">
+    <SectionTitle id="work-title" title={t(locale, 'work.title')} />
     <div class="grid">
       <article class="card big">
         <div class="stage">
@@ -92,12 +88,23 @@ const { locale } = Astro.props as { locale: Locale };
     background: var(--color-paper-line);
     overflow: hidden;
   }
+  .stage {
+    transition:
+      translate 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out);
+  }
   .stage > :global(*) {
     width: 100%;
-    transition: translate 0.6s var(--ease-out);
+    transition: scale 0.6s var(--ease-out);
   }
-  .card:hover .stage > :global(*) {
-    translate: 0 -0.5rem;
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .stage {
+      translate: 0 -2px;
+      box-shadow: 0 28px 50px -34px rgb(11 11 11 / 0.45);
+    }
+    .card:hover .stage > :global(*) {
+      scale: 1.025;
+    }
   }
   .portal {
     max-width: 28rem;
@@ -145,6 +152,7 @@ const { locale } = Astro.props as { locale: Locale };
     font-size: 0.9rem;
   }
   @media (prefers-reduced-motion: reduce) {
+    .stage,
     .stage > :global(*) {
       transition: none;
     }

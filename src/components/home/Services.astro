@@ -1,6 +1,7 @@
 ---
 // Cifras honestas + las seis disciplinas como lista grande que se despliega (<details>).
 import { localizedPath, t, type Locale } from '../../i18n';
+import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -12,13 +13,13 @@ const stats = [
 ] as const;
 ---
 
-<section id="servicios" class="services wrap" aria-labelledby="services-title" data-reveal>
+<section id="servicios" class="services wrap" aria-labelledby="services-title">
   <div class="stats">
     <dl aria-label={t(locale, 'stats.label')}>
       {stats.map(([value, key]) => (
         <div>
           <dt>{t(locale, key)}</dt>
-          <dd class="font-display">{value}</dd>
+          <dd class="font-display tabular">{value}</dd>
         </div>
       ))}
     </dl>
@@ -26,19 +27,14 @@ const stats = [
   </div>
 
   <div class="intro">
-    <SectionTitle
-      id="services-title"
-      eyebrow={t(locale, 'services.eyebrow')}
-      title={t(locale, 'services.title')}
-    />
+    <SectionTitle id="services-title" title={t(locale, 'services.title')} />
     <p class="lede">{t(locale, 'services.lede')}</p>
   </div>
 
   <div class="list">
-    {ids.map((id, i) => (
+    {ids.map((id) => (
       <details name="disciplines">
         <summary>
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
           <span class="title-block">
             <span class="name font-display">{t(locale, `services.${id}.title`)}</span>
             <span class="sub">{t(locale, `services.${id}.sub`)}</span>
@@ -58,7 +54,7 @@ const stats = [
           <p class="mtags">{t(locale, `services.${id}.tags`)}</p>
           <a class="quote" href={`${localizedPath(locale, '/cotizar')}?servicio=${id}`}>
             {t(locale, 'services.cta')} {t(locale, `services.${id}.title`)}
-            <span aria-hidden="true">→</span>
+            <Arrow class="nudge" />
           </a>
         </div>
       </details>
@@ -132,7 +128,7 @@ const stats = [
   }
   summary {
     display: grid;
-    grid-template-columns: 3rem 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
     padding-block: clamp(1.25rem, 3vw, 2rem);
@@ -142,18 +138,19 @@ const stats = [
   summary::-webkit-details-marker {
     display: none;
   }
-  .num {
-    color: var(--color-text-dim);
-    font: 500 0.8rem/1 var(--font-mono);
-  }
   .name {
     font-size: clamp(1.6rem, 3.6vw, 3rem);
     font-weight: 500;
     line-height: 1.05;
     transition: translate 0.4s var(--ease-out);
   }
-  summary:hover .name {
-    translate: 0.5rem 0;
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover .name {
+      translate: 0.5rem 0;
+    }
+    summary:hover .toggle {
+      border-color: var(--color-text);
+    }
   }
   .tags {
     display: none;
@@ -205,8 +202,7 @@ const stats = [
   .detail {
     display: grid;
     gap: 1.5rem;
-    padding: 0 0 2.25rem 4rem;
-    animation: open 0.5s var(--ease-out);
+    padding: 0 0 2.25rem;
   }
   .text {
     max-width: 36rem;
@@ -251,23 +247,23 @@ const stats = [
     font-weight: 500;
     text-decoration: none;
     transition:
-      background-color 0.3s var(--ease-out),
-      color 0.3s var(--ease-out);
+      background-color 0.25s ease,
+      color 0.25s ease,
+      scale 0.16s var(--ease-out);
   }
-  .quote:hover {
-    border-color: transparent;
-    background: var(--color-accent);
-    color: var(--color-ink);
+  .quote:active {
+    scale: 0.97;
   }
-  @keyframes open {
-    from {
-      opacity: 0;
-      translate: 0 -0.5rem;
+  @media (hover: hover) and (pointer: fine) {
+    .quote:hover {
+      border-color: transparent;
+      background: var(--color-accent);
+      color: var(--color-ink);
     }
   }
   @media (min-width: 900px) {
     summary {
-      grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 26rem) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) auto;
       gap: 2rem;
     }
     .tags {
@@ -277,7 +273,6 @@ const stats = [
       grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
       align-items: start;
       gap: 1.5rem 2rem;
-      padding-left: 6rem;
       padding-right: 4.5rem;
     }
     .includes {
@@ -296,9 +291,6 @@ const stats = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .detail {
-      animation: none;
-    }
     .name,
     .toggle {
       transition: none;

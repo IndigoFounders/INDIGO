@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test';
 test('la home cuenta la historia completa, sección por sección', async ({ page }) => {
   await page.goto('/es/');
   for (const name of [
-    'Seis disciplinas. Un equipo.',
+    'Seis disciplinas bajo un mismo techo.',
     'Ideas que ya se pueden ver.',
     'De la idea al lanzamiento.',
     'Un proceso sin cajas negras.',
     'Por qué nos eligen.',
     'Un equipo. Un estándar.',
-    'Cuatro fundadores. Un mismo criterio.',
+    'Cuatro fundadores con un mismo criterio.',
     '¿Empezamos?',
   ]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
@@ -18,7 +18,7 @@ test('la home cuenta la historia completa, sección por sección', async ({ page
 
 test('las disciplinas se abren para ver el detalle', async ({ page }) => {
   await page.goto('/es/');
-  const services = page.getByRole('region', { name: 'Seis disciplinas. Un equipo.' });
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
   const web = services.getByRole('group').filter({ hasText: 'Desarrollo web' });
   await expect(services.getByRole('group')).toHaveCount(6);
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeHidden();

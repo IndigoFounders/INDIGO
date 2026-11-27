@@ -14,8 +14,12 @@ const year = new Date().getFullYear();
       <p class="dim">{t(locale, 'footer.location')}</p>
     </div>
     <nav aria-label="INDIGO" class="dim nav">
-      <a href={localizedPath(locale, '/cotizar')}>{t(locale, 'nav.quote')}</a>
-      <a href={localizedPath(locale, '/seguimiento')}>{t(locale, 'nav.track')}</a>
+      <a class="link-draw" href={localizedPath(locale, '/cotizar')}>
+        {t(locale, 'nav.quote')}
+      </a>
+      <a class="link-draw" href={localizedPath(locale, '/seguimiento')}>
+        {t(locale, 'nav.track')}
+      </a>
     </nav>
   </div>
   <div class="wrap legal dim">

@@ -39,8 +39,7 @@ const es = {
     team: 'Equipo, del diseño al soporte',
   },
   services: {
-    eyebrow: 'Lo que hacemos',
-    title: 'Seis disciplinas. Un equipo.',
+    title: 'Seis disciplinas bajo un mismo techo.',
     lede: 'Cada proyecto se arma con lo que realmente necesita. Nada más, nada menos.',
     includesLabel: 'Qué incluye',
     cta: 'Cotizar',
@@ -94,7 +93,6 @@ const es = {
     },
   },
   work: {
-    eyebrow: 'Trabajo seleccionado',
     title: 'Ideas que ya se pueden ver.',
     concept: 'Concepto',
     note: 'Exploraciones de diseño propias. No representan clientes ni encargos.',
@@ -104,14 +102,12 @@ const es = {
     portal: { kind: 'Portal de clientes', title: 'El avance de un proyecto, con un código' },
   },
   build: {
-    eyebrow: 'Qué construimos',
     title: 'De la idea al lanzamiento.',
     lede: 'Lo que construimos, cómo llegamos ahí y las herramientas en las que confiamos.',
     items:
       'Landing pages · Sitios corporativos · Tiendas online · Sistemas de gestión · Paneles y reportes · Apps para iOS y Android · Automatizaciones · Asistentes con IA · Plataformas a medida',
   },
   process: {
-    eyebrow: 'Cómo trabajamos',
     title: 'Un proceso sin cajas negras.',
     label: 'Etapas del proceso',
     deliverable: 'Entregable',
@@ -151,7 +147,6 @@ const es = {
     ops: 'Entrega y calidad',
   },
   why: {
-    eyebrow: 'Por qué INDIGO',
     title: 'Por qué nos eligen.',
     before: 'Una idea suelta',
     after: 'Software con criterio',
@@ -185,8 +180,7 @@ const es = {
     },
   },
   team: {
-    eyebrow: 'Equipo',
-    title: 'Cuatro fundadores. Un mismo criterio.',
+    title: 'Cuatro fundadores con un mismo criterio.',
     lede: 'Quienes lideran INDIGO y acompañan cada proyecto de principio a fin.',
     cz: {
       name: 'Camilo Zuleta',
@@ -210,7 +204,6 @@ const es = {
     },
   },
   purpose: {
-    eyebrow: 'Propósito',
     title: 'Software que responde a una necesidad real.',
     mission: 'Misión',
     missionText:
@@ -223,7 +216,6 @@ const es = {
     routeNote: 'Una aspiración progresiva, no presencia actual.',
   },
   faq: {
-    eyebrow: 'Antes de empezar',
     title: 'Preguntas frecuentes.',
     cost: {
       q: '¿Cuánto cuesta un proyecto?',
@@ -300,8 +292,7 @@ const en: Dictionary = {
     team: 'Team, from design to support',
   },
   services: {
-    eyebrow: 'What we do',
-    title: 'Six disciplines. One team.',
+    title: 'Six disciplines under one roof.',
     lede: 'Every project is built with exactly what it needs. Nothing more, nothing less.',
     includesLabel: "What's included",
     cta: 'Quote',
@@ -355,7 +346,6 @@ const en: Dictionary = {
     },
   },
   work: {
-    eyebrow: 'Selected work',
     title: 'Ideas you can already see.',
     concept: 'Concept',
     note: 'Our own design explorations. They do not represent clients or commissions.',
@@ -365,14 +355,12 @@ const en: Dictionary = {
     portal: { kind: 'Client portal', title: "A project's progress, with one code" },
   },
   build: {
-    eyebrow: 'What we build',
     title: 'From idea to launch.',
     lede: 'What we build, how we get there and the tools we trust along the way.',
     items:
       'Landing pages · Corporate websites · Online stores · Management systems · Dashboards and reports · iOS and Android apps · Automations · AI assistants · Custom platforms',
   },
   process: {
-    eyebrow: 'How we work',
     title: 'A process with no black boxes.',
     label: 'Process stages',
     deliverable: 'Deliverable',
@@ -412,7 +400,6 @@ const en: Dictionary = {
     ops: 'Delivery and quality',
   },
   why: {
-    eyebrow: 'Why INDIGO',
     title: 'Why clients choose us.',
     before: 'A loose idea',
     after: 'Software with judgment',
@@ -446,8 +433,7 @@ const en: Dictionary = {
     },
   },
   team: {
-    eyebrow: 'Team',
-    title: 'Four founders. One way of thinking.',
+    title: 'Four founders with one way of thinking.',
     lede: 'The people who lead INDIGO and stay with every project from start to finish.',
     cz: {
       name: 'Camilo Zuleta',
@@ -471,7 +457,6 @@ const en: Dictionary = {
     },
   },
   purpose: {
-    eyebrow: 'Purpose',
     title: 'Software that answers a real need.',
     mission: 'Mission',
     missionText:
@@ -484,7 +469,6 @@ const en: Dictionary = {
     routeNote: 'A step-by-step aspiration, not current presence.',
   },
   faq: {
-    eyebrow: 'Before we start',
     title: 'Frequently asked questions.',
     cost: {
       q: 'How much does a project cost?',

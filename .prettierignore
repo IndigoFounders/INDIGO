@@ -6,3 +6,7 @@ playwright-report
 test-results
 package-lock.json
 supabase/.temp
+.claude
+.agents
+.taste-skill
+.impeccable

@@ -8,6 +8,10 @@ export default ts.config(
   {
     ignores: [
       'dist/',
+      '.claude/',
+      '.agents/',
+      '.taste-skill/',
+      '.impeccable/',
       '.astro/',
       '.vercel/',
       'coverage/',

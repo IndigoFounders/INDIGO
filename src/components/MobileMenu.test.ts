@@ -97,4 +97,16 @@ describe('MobileMenu', () => {
     await fireEvent.keyDown(window, { key: 'Escape' });
     expect(document.documentElement.style.overflow).toBe('clip');
   });
+
+  it('al elegir un enlace se cierra y sincroniza aria-expanded y hidden', async () => {
+    stubViewport();
+    render(MobileMenu, props);
+    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.click(screen.getByRole('link', { name: 'Servicios' }));
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(document.getElementById('mobile-menu')).toHaveAttribute('hidden');
+  });
 });

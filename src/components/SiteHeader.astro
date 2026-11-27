@@ -11,8 +11,8 @@ interface Props {
 const { locale, path } = Astro.props;
 const home = localizedPath(locale, '/');
 const links = [
-  ['nav.purpose', '#proposito'],
   ['nav.services', '#servicios'],
+  ['nav.work', '#trabajo'],
   ['nav.process', '#proceso'],
   ['nav.team', '#equipo'],
 ] as const;
@@ -44,7 +44,7 @@ const links = [
     top: 0;
     z-index: 50;
     border-bottom: 1px solid var(--line);
-    background: rgb(5 5 5 / 0.62);
+    background: rgb(5 5 5 / 0.86);
     backdrop-filter: blur(20px) saturate(150%);
   }
   .bar {

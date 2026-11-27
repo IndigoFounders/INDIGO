@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('el hero muestra una sola línea de titular y los dos caminos', async ({ page }) => {
+test('el hero muestra el titular y los dos caminos', async ({ page }) => {
   await page.goto('/es/');
   const hero = page.getByRole('region', { name: 'Software con propósito.' });
   await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Software con propósito.');
@@ -14,12 +14,11 @@ test('el hero muestra una sola línea de titular y los dos caminos', async ({ pa
   );
 });
 
-test('la interfaz se construye en vivo en 3D cuando hay WebGL', async ({ page }) => {
+test('el campo de partículas se anima cuando hay WebGL', async ({ page }) => {
   await page.goto('/es/');
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'animated');
   await expect(scene).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
-  await expect(scene).toHaveAttribute('data-built', 'true', { timeout: 15_000 });
 });
 
 test('con movimiento reducido la escena se dibuja quieta', async ({ browser }) => {
@@ -28,12 +27,11 @@ test('con movimiento reducido la escena se dibuja quieta', async ({ browser }) =
   await page.goto('/es/');
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'still');
-  // Sin animación, la interfaz aparece ya construida.
-  await expect(scene).toHaveAttribute('data-built', 'true', { timeout: 15_000 });
+  await expect(scene).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
   await context.close();
 });
 
-test('sin WebGL queda una imagen fija de la construcción', async ({ page }) => {
+test('sin WebGL queda una imagen fija del campo de puntos', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (
@@ -49,7 +47,9 @@ test('sin WebGL queda una imagen fija de la construcción', async ({ page }) => 
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'poster');
   await expect(
-    scene.getByRole('img', { name: 'Interfaz de INDIGO armándose en capas' }),
+    scene.getByRole('img', {
+      name: 'Superficie de puntos que ondula en la diagonal de la marca INDIGO',
+    }),
   ).toBeVisible();
 });
 

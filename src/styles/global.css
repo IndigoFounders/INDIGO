@@ -16,6 +16,14 @@
   --color-text-faint: #5e5b55;
   --color-accent: #ff5a1f;
   --color-accent-light: #ff7a45;
+  /* Naranja oscuro para texto pequeño sobre fondo claro (contraste AA). */
+  --color-accent-deep: #b23a0d;
+  /* Secciones claras («papel»): el ritmo oscuro / claro / color de la página. */
+  --color-paper: #f1efea;
+  --color-paper-raised: #fbfaf7;
+  --color-paper-line: #dedad2;
+  --color-paper-ink: #0b0b0b;
+  --color-paper-dim: #57544e;
   --color-danger: #ff4d6a;
 
   --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
@@ -60,6 +68,30 @@
     font-family: var(--font-display);
     font-variation-settings: 'wdth' 125;
     letter-spacing: -0.02em;
+  }
+  /* Sección clara: invierte texto, líneas y foco. */
+  .on-paper {
+    background: var(--color-paper);
+    color: var(--color-paper-ink);
+    --line: rgb(11 11 11 / 0.1);
+    --line-strong: rgb(11 11 11 / 0.2);
+  }
+  .on-paper :focus-visible,
+  .on-accent :focus-visible {
+    outline-color: var(--color-paper-ink);
+  }
+  .on-accent {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .js-reveal [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease-out),
+      translate 0.9s var(--ease-out);
+  }
+  .js-reveal [data-reveal]:not(.is-in) {
+    opacity: 0;
+    translate: 0 2rem;
   }
   .wrap {
     width: 100%;

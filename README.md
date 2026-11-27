@@ -30,7 +30,7 @@ npm run dev            # http://localhost:4321 (redirige a /es/ o /en/)
 src/
   i18n/         Diccionarios ES/EN y utilidades de idioma
   lib/          Lógica pura (marca: colores y SVG del logo)
-  components/hero/  Hero «construcción en vivo»: la interfaz se arma en 3D
+  components/hero/  Campo de partículas del hero (Three.js)
   components/   Componentes Astro y Svelte (con sus pruebas al lado)
   layouts/      Layout base
   pages/        /es, /en y la raíz que elige idioma

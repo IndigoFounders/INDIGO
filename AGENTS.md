@@ -38,11 +38,14 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   en `src/lib/brand.ts` y en los tokens de `src/styles/global.css`; una prueba
   (`src/lib/brand-usage.test.ts`) falla si aparece un hex en otro archivo. La firma visual es el
   ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
-- **Hero «construcción en vivo»:** `src/components/hero/` — una interfaz de INDIGO se arma pieza
-  por pieza en 3D (Three.js) con cámara dimétrica al ángulo de la marca; el cursor la inclina y el
-  scroll la separa en capas. El guion está en `buildPlan.ts` y el modo en `motion.ts` (puros, con
-  pruebas). Sin WebGL se ve `public/brand/hero-poster.png`; con `prefers-reduced-motion` aparece ya
-  construida y quieta.
+- **Home:** estructura de estudio premium en `src/components/home/`, con ritmo oscuro → claro →
+  naranja: hero (titular gigante con el signo final en naranja sobre un campo de partículas en
+  Three.js, `src/components/hero/`), cifras y disciplinas, trabajo seleccionado en claro, «De la
+  idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
+  eligen», bloque naranja, equipo y cierre con los dos caminos. La lógica pura vive en
+  `hero/particles.ts` y `lib/scrollLight.ts`, con pruebas. Sin WebGL se ve
+  `public/brand/hero-poster.png`; con `prefers-reduced-motion` nada se anima. Sin cifras ni
+  testimonios inventados: los trabajos que no son de clientes se marcan «Concepto».
   Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
   códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo

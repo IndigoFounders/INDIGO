@@ -1,0 +1,123 @@
+---
+// «Por qué nos eligen», en claro: a la izquierda el logo en contorno y desarmado (la idea suelta),
+// a la derecha el logo armado (el software con criterio). Las razones, al centro.
+import { t, type Locale } from '../../i18n';
+import { markPaths, markSvg } from '../../lib/brand';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
+---
+
+<section id="proposito" class="why on-paper" aria-labelledby="why-title">
+  <div class="wrap inner">
+    <figure class="side before" aria-hidden="true">
+      <figcaption>{t(locale, 'why.before')}</figcaption>
+      <svg viewBox="-20 -30 210 420" fill="none">
+        <path d={markPaths.dot} transform="translate(14 -22)" />
+        <path d={markPaths.body} transform="translate(-6 12)" />
+      </svg>
+    </figure>
+
+    <div class="center" data-reveal>
+      <SectionTitle
+        id="why-title"
+        eyebrow={t(locale, 'why.eyebrow')}
+        title={t(locale, 'why.title')}
+      />
+      <ol class="reasons">
+        {reasons.map((id, i) => (
+          <li>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t(locale, `why.${id}.title`)}</h3>
+            <p>{t(locale, `why.${id}.text`)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="side after" aria-hidden="true">
+      <figcaption>{t(locale, 'why.after')}</figcaption>
+      <Fragment set:html={markSvg({ idPrefix: 'why' })} />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .why {
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .center {
+    display: grid;
+    justify-items: center;
+    gap: 3rem;
+    text-align: center;
+  }
+  .center :global(.head) {
+    justify-items: center;
+  }
+  .reasons {
+    display: grid;
+    gap: 2rem;
+    max-width: 26rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reasons li {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .num {
+    color: var(--color-accent-deep);
+    font: 500 0.75rem/1 var(--font-mono);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .reasons p {
+    margin: 0;
+    color: var(--color-paper-dim);
+    line-height: 1.5;
+  }
+  .side {
+    display: none;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  figcaption {
+    color: var(--color-paper-dim);
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .side :global(svg) {
+    width: 100%;
+    max-height: 26rem;
+  }
+  .before path {
+    stroke: var(--color-paper-dim);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+  }
+  .after {
+    justify-items: end;
+    text-align: right;
+  }
+  @media (min-width: 1024px) {
+    .inner {
+      grid-template-columns: 1fr minmax(0, 30rem) 1fr;
+      gap: 4rem;
+    }
+    .side {
+      display: grid;
+    }
+  }
+</style>

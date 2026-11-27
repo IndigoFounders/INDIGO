@@ -27,6 +27,9 @@ const DOT =
 const BODY =
   'M12 196Q12 181 25.42 174.29L156.63 108.68Q162 106 162 112L162 269Q162 284 148.58 290.71L17.37 356.32Q12 359 12 353Z';
 
+/** Contornos del logo (punto y cuerpo) para dibujarlo en línea. */
+export const markPaths = { dot: DOT, body: BODY } as const;
+
 interface MarkOptions {
   idPrefix?: string;
   title?: string;

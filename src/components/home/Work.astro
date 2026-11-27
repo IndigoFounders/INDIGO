@@ -1,0 +1,152 @@
+---
+// Trabajo seleccionado, en fondo claro. Por ahora conceptos propios, marcados como tales.
+import { localizedPath, t, type Locale } from '../../i18n';
+import Button from '../ui/Button.svelte';
+import Dashboard from './mock/Dashboard.astro';
+import Phone from './mock/Phone.astro';
+import Portal from './mock/Portal.astro';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<section id="trabajo" class="work on-paper" aria-labelledby="work-title">
+  <div class="wrap inner" data-reveal>
+    <SectionTitle
+      id="work-title"
+      eyebrow={t(locale, 'work.eyebrow')}
+      title={t(locale, 'work.title')}
+    />
+    <div class="grid">
+      <article class="card big">
+        <div class="stage">
+          <Dashboard />
+        </div>
+        <footer>
+          <h3>{t(locale, 'work.workspace.title')}</h3>
+          <p>{t(locale, 'work.workspace.kind')}</p>
+          <span class="badge">{t(locale, 'work.concept')}</span>
+        </footer>
+      </article>
+      <article class="card">
+        <div class="stage tall">
+          <Phone />
+        </div>
+        <footer>
+          <h3>{t(locale, 'work.mobile.title')}</h3>
+          <p>{t(locale, 'work.mobile.kind')}</p>
+          <span class="badge">{t(locale, 'work.concept')}</span>
+        </footer>
+      </article>
+      <article class="card wide">
+        <div class="stage">
+          <div class="portal">
+            <Portal />
+          </div>
+        </div>
+        <footer>
+          <h3>{t(locale, 'work.portal.title')}</h3>
+          <p>{t(locale, 'work.portal.kind')}</p>
+          <span class="badge">{t(locale, 'work.concept')}</span>
+        </footer>
+      </article>
+    </div>
+    <div class="foot">
+      <p class="note">{t(locale, 'work.note')}</p>
+      <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'work.cta')}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-block: clamp(5rem, 12vw, 9rem);
+    border-radius: 2rem 2rem 0 0;
+  }
+  .inner {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .grid {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 1.55fr 1fr;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .card {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: 1.25rem;
+    background: var(--color-paper-line);
+    overflow: hidden;
+  }
+  .stage > :global(*) {
+    width: 100%;
+    transition: translate 0.6s var(--ease-out);
+  }
+  .card:hover .stage > :global(*) {
+    translate: 0 -0.5rem;
+  }
+  .portal {
+    max-width: 28rem;
+    rotate: calc(var(--brand-angle) * -0.25);
+  }
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  footer p {
+    grid-row: 2;
+    margin: 0;
+    color: var(--color-paper-dim);
+    font-size: 0.9rem;
+  }
+  .badge {
+    grid-row: 1 / span 2;
+    align-self: center;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    color: var(--color-paper-dim);
+    font: 500 0.68rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .note {
+    max-width: 28rem;
+    margin: 0;
+    color: var(--color-paper-dim);
+    font-size: 0.9rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage > :global(*) {
+      transition: none;
+    }
+  }
+</style>

@@ -16,6 +16,13 @@ for (const [locale, title, quote] of [
 
   test(`/${locale} cumple WCAG A/AA`, async ({ page }) => {
     await page.goto(`/${locale}/`);
+    // Recorre la página como un visitante para que cada sección termine de aparecer.
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y <= height; y += 500) await page.mouse.wheel(0, 500);
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('[data-reveal]')].every((el) => el.classList.contains('is-in')),
+    );
+    await page.waitForTimeout(1000);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(results.violations).toEqual([]);
   });

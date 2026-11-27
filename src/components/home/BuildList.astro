@@ -1,0 +1,288 @@
+---
+// «De la idea al lanzamiento»: lo que construimos en letras gigantes que se encienden al leer,
+// la línea de proceso que se llena con el scroll y el stack.
+import { t, type Locale } from '../../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const items = t(locale, 'build.items').split(' · ');
+const steps = ['discovery', 'design', 'build', 'validate', 'deliver'] as const;
+const stack = [
+  ['stack.design', 'Figma'],
+  ['stack.frontend', 'Astro · React · Svelte · Tailwind CSS · TypeScript'],
+  ['stack.backend', 'Node.js · NestJS · FastAPI · Python · Kotlin'],
+  ['stack.data', 'PostgreSQL · Supabase · MongoDB · Prisma'],
+  ['stack.ai', 'LLM · TensorFlow · RAG'],
+  ['stack.ops', 'Docker · GitHub Actions · Vercel · Vitest · Playwright'],
+] as const;
+---
+
+<section class="build wrap" aria-labelledby="build-title">
+  <div class="intro" data-reveal>
+    <SectionTitle
+      id="build-title"
+      eyebrow={t(locale, 'build.eyebrow')}
+      title={t(locale, 'build.title')}
+      size="xl"
+    />
+    <p class="lede">{t(locale, 'build.lede')}</p>
+  </div>
+
+  <p class="words font-display" data-light>
+    {items.map((item, i) => (
+      <>
+        <span class="word" style={`--i:${i}`}>
+          {item}
+        </span>
+        {i < items.length - 1 && (
+          <span class="sep" aria-hidden="true">
+            {' '}
+            ·{' '}
+          </span>
+        )}
+      </>
+    ))}
+  </p>
+</section>
+
+<section id="proceso" class="process wrap" aria-labelledby="process-title">
+  <div data-reveal>
+    <SectionTitle
+      id="process-title"
+      eyebrow={t(locale, 'process.eyebrow')}
+      title={t(locale, 'process.title')}
+    />
+  </div>
+  <ol class="steps" aria-label={t(locale, 'process.label')} data-fill>
+    {steps.map((id, i) => (
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="font-display">{t(locale, `process.${id}.title`)}</h3>
+        <p>{t(locale, `process.${id}.text`)}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="stack" data-reveal>
+    <p class="stack-title">{t(locale, 'stack.eyebrow')}</p>
+    <dl>
+      {stack.map(([key, tools]) => (
+        <div>
+          <dt>{t(locale, key)}</dt>
+          <dd>
+            {tools.split(' · ').map((tool) => (
+              <span class="chip">{tool}</span>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { lightLevel, sectionProgress } from '../../lib/scrollLight';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lists = [...document.querySelectorAll<HTMLElement>('[data-light]')];
+  const fills = [...document.querySelectorAll<HTMLElement>('[data-fill]')];
+
+  if (!reduced) {
+    document.documentElement.classList.add('js-light');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = innerHeight;
+      for (const list of lists) {
+        const words = list.querySelectorAll<HTMLElement>('.word');
+        const p = sectionProgress(list.getBoundingClientRect(), vh);
+        words.forEach((w, i) => w.style.setProperty('--l', String(lightLevel(i, words.length, p))));
+      }
+      for (const el of fills) {
+        el.style.setProperty('--p', String(sectionProgress(el.getBoundingClientRect(), vh * 1.4)));
+      }
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>
+
+<style>
+  .build {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(6rem, 14vw, 11rem) clamp(3rem, 8vw, 6rem);
+  }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+  .lede {
+    max-width: 20rem;
+    margin: 0;
+    color: var(--color-text-dim);
+    line-height: 1.55;
+  }
+  .words {
+    margin: 0;
+    font-size: clamp(1.9rem, 4.6vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .sep {
+    color: var(--color-accent);
+  }
+  :global(.js-light) .word {
+    color: color-mix(in srgb, var(--color-text) calc(var(--l, 0) * 100%), var(--color-text-faint));
+    transition: color 0.25s linear;
+  }
+
+  .process {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 9rem);
+  }
+  .steps {
+    --p: 1;
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :global(.js-light) .steps {
+    --p: 0;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-left: 2rem;
+  }
+  .node {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+  .steps::before,
+  .steps::after {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.27rem;
+    width: 1px;
+    height: calc(100% - 0.5rem);
+    background: var(--line-strong);
+    content: '';
+  }
+  .steps::after {
+    background: var(--color-accent);
+    transform: scaleY(var(--p));
+    transform-origin: top;
+  }
+  .num {
+    color: var(--color-text-dim);
+    font: 500 0.75rem/1 var(--font-mono);
+  }
+  .steps h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 500;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+      padding-top: 2.5rem;
+    }
+    .steps li {
+      padding-left: 0;
+    }
+    .node {
+      top: -2.5rem;
+      translate: 0 -0.25rem;
+    }
+    .steps::before,
+    .steps::after {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+    }
+    .steps::after {
+      transform: scaleX(var(--p));
+      transform-origin: left;
+    }
+  }
+
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+  .stack-title,
+  dt {
+    margin: 0;
+    color: var(--color-text-dim);
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .stack dl {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .stack dl div {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 900px) {
+    .stack dl div {
+      grid-template-columns: 12rem 1fr;
+      align-items: center;
+    }
+  }
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .chip {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.03);
+    font-size: 0.85rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word {
+      transition: none;
+    }
+  }
+</style>

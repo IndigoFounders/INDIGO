@@ -28,7 +28,7 @@ const stops = t(locale, 'purpose.route').split(' · ');
       <span>{t(locale, 'purpose.routeLabel')}</span>
       <span class="dim">{t(locale, 'purpose.routeNote')}</span>
     </figcaption>
-    <ol>
+    <ol style={`--stops:${stops.length}`}>
       {stops.map((stop, i) => (
         <li class:list={{ here: i === 0 }}>{stop}</li>
       ))}
@@ -130,7 +130,7 @@ const stops = t(locale, 'purpose.route').split(' · ');
   }
   @media (min-width: 900px) {
     ol {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(var(--stops), 1fr);
       padding-top: 1.75rem;
       border-top: 1px dashed var(--line-strong);
     }

@@ -158,21 +158,21 @@ const paths = [
     scale: 0.99;
   }
   @media (hover: hover) and (pointer: fine) {
-    .path:hover .surface {
+    .path:is(:hover, :focus-visible) .surface {
       translate: 0 -2px;
       border-color: var(--line-strong);
       box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-ink) 80%, transparent);
     }
-    .path:hover .surface::before {
+    .path:is(:hover, :focus-visible) .surface::before {
       opacity: 1;
     }
-    .path:hover .go {
+    .path:is(:hover, :focus-visible) .go {
       translate: 3px -3px;
       background: var(--color-text);
       color: var(--color-ink);
       opacity: 1;
     }
-    .primary:hover .go {
+    .primary:is(:hover, :focus-visible) .go {
       background: var(--color-ink);
       color: var(--color-accent);
     }

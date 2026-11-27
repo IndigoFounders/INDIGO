@@ -92,3 +92,19 @@ test('con movimiento reducido, hover y pulsación no desplazan ni escalan', asyn
   }
   await context.close();
 });
+
+test('con teclado, la tarjeta del cierre muestra el mismo estado que al pasar el cursor', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'el foco con teclado se prueba en escritorio');
+  await page.goto('/es/');
+  const card = page.locator('.path.primary').first();
+  const before = await card.locator('.go').evaluate((el) => getComputedStyle(el).backgroundColor);
+  await card.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect
+    .poll(() => card.locator('.go').evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe(before);
+});

@@ -26,7 +26,8 @@ const people = [
           {initials}
         </span>
         <h3>{t(locale, `team.${id}.name`)}</h3>
-        <p>{t(locale, `team.${id}.role`)}</p>
+        <p class="role">{t(locale, `team.${id}.role`)}</p>
+        <p class="focus">{t(locale, `team.${id}.focus`)}</p>
       </li>
     ))}
   </ul>
@@ -74,9 +75,32 @@ const people = [
     font-size: 1.1rem;
     font-weight: 500;
   }
-  p {
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+  .lede {
+    max-width: 22rem;
     margin: 0;
     color: var(--color-text-dim);
+    line-height: 1.55;
+  }
+  .role {
+    margin: 0;
+    color: var(--color-accent);
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .focus {
+    margin: 0.75rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--color-text-dim);
     font-size: 0.9rem;
+    line-height: 1.5;
   }
 </style>

@@ -22,7 +22,7 @@ test('las disciplinas se abren para ver el detalle', async ({ page }) => {
   const web = services.getByRole('group').filter({ hasText: 'Desarrollo web' });
   await expect(services.getByRole('group')).toHaveCount(6);
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeHidden();
-  await web.getByText('Desarrollo web').click();
+  await web.getByText('Desarrollo web', { exact: true }).click();
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeVisible();
 });
 

@@ -2,6 +2,7 @@
 import { localizedPath, t, type Locale } from '../i18n';
 import { markSvg } from '../lib/brand';
 import LanguageSwitch from './LanguageSwitch.svelte';
+import MobileMenu from './MobileMenu.svelte';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,7 @@ const { locale, path } = Astro.props;
 const home = localizedPath(locale, '/');
 const links = [
   ['nav.services', '#servicios'],
+  ['nav.purpose', '#proposito'],
   ['nav.work', '#trabajo'],
   ['nav.process', '#proceso'],
   ['nav.team', '#equipo'],
@@ -34,6 +36,19 @@ const links = [
       <a href={localizedPath(locale, '/cotizar')} class="cta">
         {t(locale, 'nav.quote')}
       </a>
+      <div class="menu">
+        <MobileMenu
+          client:load
+          links={links.map(([key, hash]) => ({ label: t(locale, key), href: `${home}${hash}` }))}
+          quote={{ label: t(locale, 'nav.quote'), href: localizedPath(locale, '/cotizar') }}
+          track={{ label: t(locale, 'nav.track'), href: localizedPath(locale, '/seguimiento') }}
+          labels={{
+            menu: t(locale, 'nav.menu'),
+            open: t(locale, 'nav.open'),
+            close: t(locale, 'nav.close'),
+          }}
+        />
+      </div>
     </div>
   </div>
 </header>
@@ -104,6 +119,9 @@ const links = [
   @media (min-width: 960px) {
     .links {
       display: flex;
+    }
+    .menu {
+      display: none;
     }
   }
 </style>

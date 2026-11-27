@@ -18,6 +18,14 @@ const { locale } = Astro.props as { locale: Locale };
         title={t(locale, 'standard.title')}
       />
       <p>{t(locale, 'standard.text')}</p>
+      <ul class="commitments" aria-label={t(locale, 'standard.label')}>
+        {(['tested', 'accessible', 'fast'] as const).map((id) => (
+          <li>
+            <strong>{t(locale, `standard.${id}.title`)}</strong>
+            <span>{t(locale, `standard.${id}.text`)}</span>
+          </li>
+        ))}
+      </ul>
       <a class="cta" href={localizedPath(locale, '/cotizar')}>
         {t(locale, 'nav.quote')}
         <span aria-hidden="true">→</span>
@@ -71,6 +79,26 @@ const { locale } = Astro.props as { locale: Locale };
     margin: 0;
     font-size: 1.1rem;
     line-height: 1.55;
+  }
+  .commitments {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .commitments li {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(5 5 5 / 0.25);
+  }
+  .commitments strong {
+    font-weight: 600;
+  }
+  .commitments span {
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
   .cta {
     display: inline-flex;

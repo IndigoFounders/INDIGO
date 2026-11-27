@@ -16,6 +16,9 @@ const es = {
     work: 'Trabajo',
     process: 'Proceso',
     team: 'Equipo',
+    menu: 'Menú',
+    open: 'Abrir menú',
+    close: 'Cerrar menú',
   },
   footer: {
     location: 'La Paz, Bolivia',
@@ -39,35 +42,55 @@ const es = {
     eyebrow: 'Lo que hacemos',
     title: 'Seis disciplinas. Un equipo.',
     lede: 'Cada proyecto se arma con lo que realmente necesita. Nada más, nada menos.',
+    includesLabel: 'Qué incluye',
+    cta: 'Cotizar',
     web: {
       title: 'Desarrollo web',
       text: 'Sitios y plataformas web rápidos, seguros y adaptados a cualquier pantalla.',
       tags: 'Sitios corporativos · Landing pages · Tiendas online · Plataformas web',
+      sub: 'Sitios, tiendas y plataformas',
+      includes:
+        'Diseño responsive a medida · SEO técnico y velocidad · Panel para editar contenido · Analítica y formularios',
     },
     mobile: {
       title: 'Aplicaciones móviles',
       text: 'Apps para iOS y Android, intuitivas y preparadas para escalar.',
       tags: 'iOS · Android · Multiplataforma · Publicación en tiendas',
+      sub: 'Apps nativas y multiplataforma',
+      includes:
+        'Diseño de la app · Desarrollo iOS y Android · Notificaciones y pagos · Publicación en App Store y Google Play',
     },
     custom: {
       title: 'Software a medida',
       text: 'Sistemas diseñados para cómo funciona tu negocio, no al revés.',
       tags: 'Sistemas de gestión · Paneles · Productos SaaS · Integraciones',
+      sub: 'Sistemas que se adaptan a ti',
+      includes:
+        'Levantamiento de procesos · Roles y permisos · Reportes y paneles · Integración con tus sistemas',
     },
     automation: {
       title: 'Automatización',
       text: 'Procesos repetitivos que se resuelven solos, para que tu equipo se enfoque en lo importante.',
       tags: 'APIs · Flujos de trabajo · Reportes automáticos · Conectores',
+      sub: 'Procesos que corren solos',
+      includes:
+        'Mapa del proceso actual · Integraciones por API · Alertas y reportes automáticos · Monitoreo de errores',
     },
     design: {
       title: 'Diseño UX/UI',
       text: 'Interfaces claras y experiencias pensadas para las personas que las usan.',
       tags: 'Investigación · Prototipos · Interfaces · Sistemas de diseño',
+      sub: 'Investigación y producto',
+      includes:
+        'Entrevistas y mapas de usuario · Arquitectura de información · Prototipo navegable · Sistema de diseño',
     },
     ai: {
       title: 'Inteligencia artificial',
       text: 'Integramos IA en tus productos para analizar, predecir y automatizar.',
       tags: 'Asistentes · Lectura de documentos · Análisis · Búsqueda inteligente',
+      sub: 'Asistentes y análisis',
+      includes:
+        'Asistentes con tus datos · Lectura y clasificación de documentos · Resúmenes y análisis · Integración segura con tu sistema',
     },
   },
   work: {
@@ -91,25 +114,31 @@ const es = {
     eyebrow: 'Cómo trabajamos',
     title: 'Un proceso sin cajas negras.',
     label: 'Etapas del proceso',
+    deliverable: 'Entregable',
     discovery: {
       title: 'Descubrimiento',
       text: 'Entendemos tu negocio, tus usuarios y el problema. Acordamos alcance y prioridades.',
+      deliverable: 'Brief y alcance definido',
     },
     design: {
       title: 'Diseño',
       text: 'Prototipos navegables para decidir antes de escribir código.',
+      deliverable: 'Prototipo y dirección visual',
     },
     build: {
       title: 'Desarrollo',
       text: 'Construimos por etapas y ves cada avance con tu código de seguimiento.',
+      deliverable: 'Versiones funcionales para revisión',
     },
     validate: {
       title: 'Validación',
       text: 'Probamos flujos, dispositivos y casos límite. Ajustamos con tus comentarios.',
+      deliverable: 'Producto revisado y ajustes validados',
     },
     deliver: {
       title: 'Entrega',
       text: 'Puesta en marcha, documentación y un plan para lo que sigue.',
+      deliverable: 'Entrega documentada y guía de uso',
     },
   },
   stack: {
@@ -141,14 +170,81 @@ const es = {
     eyebrow: 'El estándar',
     title: 'Un equipo. Un estándar.',
     text: 'Una landing o una plataforma pasan por el mismo proceso, las mismas pruebas y el mismo cuidado.',
+    label: 'Nuestros compromisos',
+    tested: {
+      title: 'Probado antes de entregar',
+      text: 'Pruebas automáticas en cada cambio: unitarias, de integración y de punta a punta.',
+    },
+    accessible: {
+      title: 'Accesible para todos',
+      text: 'Cumplimos WCAG 2.2 AA: teclado, contraste y lectores de pantalla.',
+    },
+    fast: {
+      title: 'Rápido por diseño',
+      text: 'Medimos el rendimiento en cada entrega y optimizamos imágenes, código y carga.',
+    },
   },
   team: {
     eyebrow: 'Equipo',
     title: 'Cuatro fundadores. Un mismo criterio.',
-    cz: { name: 'Camilo Zuleta', role: 'Dirección general' },
-    dl: { name: 'Daniel Lopez', role: 'Dirección tecnológica' },
-    eb: { name: 'Edwin Burgos', role: 'Desarrollo full stack e IA' },
-    fa: { name: 'Fabian Azeñas', role: 'Desarrollo full stack, IA y marketing' },
+    lede: 'Quienes lideran INDIGO y acompañan cada proyecto de principio a fin.',
+    cz: {
+      name: 'Camilo Zuleta',
+      role: 'Dirección general',
+      focus: 'Coordinación, alcance y gestión de recursos.',
+    },
+    dl: {
+      name: 'Daniel Lopez',
+      role: 'Dirección tecnológica',
+      focus: 'Arquitectura, infraestructura y supervisión técnica.',
+    },
+    eb: {
+      name: 'Edwin Burgos',
+      role: 'Desarrollo full stack e IA',
+      focus: 'Lógica de negocio, APIs y estructuras de datos.',
+    },
+    fa: {
+      name: 'Fabian Azeñas',
+      role: 'Desarrollo full stack, IA y marketing',
+      focus: 'Experiencia web, interfaz y presentación de la oferta.',
+    },
+  },
+  purpose: {
+    eyebrow: 'Propósito',
+    title: 'Software que responde a una necesidad real.',
+    mission: 'Misión',
+    missionText:
+      'Desarrollar software con criterio y propósito: soluciones que resuelven necesidades reales de personas y negocios, construidas sobre una base sólida para crecer.',
+    vision: 'Visión',
+    visionText:
+      'Ser el referente en ingeniería de software en Bolivia, reconocidos por la calidad de lo que construimos y la confianza que generamos.',
+    route: 'La Paz · Bolivia · Latinoamérica · América · El mundo',
+    routeLabel: 'Hacia dónde crecemos',
+    routeNote: 'Una aspiración progresiva, no presencia actual.',
+  },
+  faq: {
+    eyebrow: 'Antes de empezar',
+    title: 'Preguntas frecuentes.',
+    cost: {
+      q: '¿Cuánto cuesta un proyecto?',
+      a: 'Depende del alcance: no es lo mismo una landing que un sistema con varios roles. Con la cotización te damos un estimado claro, por etapas y sin letra chica.',
+    },
+    time: {
+      q: '¿Cuánto tiempo toma?',
+      a: 'Lo definimos juntos en el descubrimiento. Trabajamos por etapas con fechas, para que siempre sepas qué viene y cuándo.',
+    },
+    start: {
+      q: '¿Qué necesito para empezar?',
+      a: 'Solo tu idea y el problema que quieres resolver. Si tienes referencias, textos o marca, mejor; si no, te ayudamos a definirlos.',
+    },
+    track: {
+      q: '¿Cómo sigo el avance?',
+      a: 'Al cotizar recibes un código. Con él ves fases, porcentaje, novedades y entregables, sin crear una cuenta.',
+    },
+    after: {
+      q: '¿Qué pasa después de la entrega?',
+      a: 'Te entregamos documentación y acordamos cómo acompañar lo que sigue: soporte, mejoras o nuevas funciones.',
+    },
   },
   hub: {
     title: '¿Empezamos?',
@@ -181,6 +277,9 @@ const en: Dictionary = {
     work: 'Work',
     process: 'Process',
     team: 'Team',
+    menu: 'Menu',
+    open: 'Open menu',
+    close: 'Close menu',
   },
   footer: {
     location: 'La Paz, Bolivia',
@@ -204,35 +303,55 @@ const en: Dictionary = {
     eyebrow: 'What we do',
     title: 'Six disciplines. One team.',
     lede: 'Every project is built with exactly what it needs. Nothing more, nothing less.',
+    includesLabel: "What's included",
+    cta: 'Quote',
     web: {
       title: 'Web development',
       text: 'Fast, secure websites and web platforms that adapt to any screen.',
       tags: 'Corporate sites · Landing pages · Online stores · Web platforms',
+      sub: 'Sites, stores and platforms',
+      includes:
+        'Custom responsive design · Technical SEO and speed · Content editing panel · Analytics and forms',
     },
     mobile: {
       title: 'Mobile apps',
       text: 'Intuitive iOS and Android apps, ready to scale.',
       tags: 'iOS · Android · Cross-platform · Store publishing',
+      sub: 'Native and cross-platform apps',
+      includes:
+        'App design · iOS and Android development · Notifications and payments · App Store and Google Play publishing',
     },
     custom: {
       title: 'Custom software',
       text: 'Systems designed around how your business works, not the other way round.',
       tags: 'Management systems · Dashboards · SaaS products · Integrations',
+      sub: 'Systems that fit you',
+      includes:
+        'Process mapping · Roles and permissions · Reports and dashboards · Integration with your systems',
     },
     automation: {
       title: 'Automation',
       text: 'Repetitive processes that run themselves, so your team can focus on what matters.',
       tags: 'APIs · Workflows · Automated reports · Connectors',
+      sub: 'Processes that run themselves',
+      includes:
+        'Current process map · API integrations · Automated alerts and reports · Error monitoring',
     },
     design: {
       title: 'UX/UI design',
       text: 'Clear interfaces and experiences built for the people who use them.',
       tags: 'Research · Prototypes · Interfaces · Design systems',
+      sub: 'Research and product',
+      includes:
+        'User interviews and journey maps · Information architecture · Clickable prototype · Design system',
     },
     ai: {
       title: 'Artificial intelligence',
       text: 'We bring AI into your products to analyse, predict and automate.',
       tags: 'Assistants · Document reading · Analytics · Smart search',
+      sub: 'Assistants and analytics',
+      includes:
+        'Assistants grounded in your data · Document reading and classification · Summaries and analysis · Secure integration with your system',
     },
   },
   work: {
@@ -256,25 +375,31 @@ const en: Dictionary = {
     eyebrow: 'How we work',
     title: 'A process with no black boxes.',
     label: 'Process stages',
+    deliverable: 'Deliverable',
     discovery: {
       title: 'Discovery',
       text: 'We understand your business, your users and the problem, then agree on scope and priorities.',
+      deliverable: 'Brief and agreed scope',
     },
     design: {
       title: 'Design',
       text: 'Clickable prototypes so decisions happen before any code.',
+      deliverable: 'Prototype and visual direction',
     },
     build: {
       title: 'Development',
       text: 'We build in stages and you see every step with your tracking code.',
+      deliverable: 'Working versions for review',
     },
     validate: {
       title: 'Validation',
       text: 'We test flows, devices and edge cases, and refine with your feedback.',
+      deliverable: 'Reviewed product and validated fixes',
     },
     deliver: {
       title: 'Delivery',
       text: "Launch, documentation and a plan for what's next.",
+      deliverable: 'Documented handover and user guide',
     },
   },
   stack: {
@@ -306,14 +431,81 @@ const en: Dictionary = {
     eyebrow: 'The standard',
     title: 'One team. One standard.',
     text: 'A landing page and a platform go through the same process, the same tests and the same care.',
+    label: 'Our commitments',
+    tested: {
+      title: 'Tested before delivery',
+      text: 'Automated tests on every change: unit, integration and end to end.',
+    },
+    accessible: {
+      title: 'Accessible to everyone',
+      text: 'We meet WCAG 2.2 AA: keyboard, contrast and screen readers.',
+    },
+    fast: {
+      title: 'Fast by design',
+      text: 'We measure performance on every delivery and optimise images, code and loading.',
+    },
   },
   team: {
     eyebrow: 'Team',
     title: 'Four founders. One way of thinking.',
-    cz: { name: 'Camilo Zuleta', role: 'Managing director' },
-    dl: { name: 'Daniel Lopez', role: 'Technology director' },
-    eb: { name: 'Edwin Burgos', role: 'Full-stack and AI development' },
-    fa: { name: 'Fabian Azeñas', role: 'Full-stack, AI and marketing' },
+    lede: 'The people who lead INDIGO and stay with every project from start to finish.',
+    cz: {
+      name: 'Camilo Zuleta',
+      role: 'Managing director',
+      focus: 'Coordination, scope and resource management.',
+    },
+    dl: {
+      name: 'Daniel Lopez',
+      role: 'Technology director',
+      focus: 'Architecture, infrastructure and technical oversight.',
+    },
+    eb: {
+      name: 'Edwin Burgos',
+      role: 'Full-stack and AI development',
+      focus: 'Business logic, APIs and data structures.',
+    },
+    fa: {
+      name: 'Fabian Azeñas',
+      role: 'Full-stack, AI and marketing',
+      focus: 'Web experience, interface and how the offer is presented.',
+    },
+  },
+  purpose: {
+    eyebrow: 'Purpose',
+    title: 'Software that answers a real need.',
+    mission: 'Mission',
+    missionText:
+      'To build software with judgment and purpose: solutions that solve real needs for people and businesses, on a solid base to grow.',
+    vision: 'Vision',
+    visionText:
+      'To be the benchmark for software engineering in Bolivia, known for the quality of what we build and the trust we earn.',
+    route: 'La Paz · Bolivia · Latin America · The Americas · The world',
+    routeLabel: 'Where we are growing',
+    routeNote: 'A step-by-step aspiration, not current presence.',
+  },
+  faq: {
+    eyebrow: 'Before we start',
+    title: 'Frequently asked questions.',
+    cost: {
+      q: 'How much does a project cost?',
+      a: 'It depends on the scope: a landing page is not the same as a system with several roles. With your quote we give you a clear estimate, by stages and with no fine print.',
+    },
+    time: {
+      q: 'How long does it take?',
+      a: 'We set it together during discovery. We work in dated stages, so you always know what comes next and when.',
+    },
+    start: {
+      q: 'What do I need to get started?',
+      a: 'Just your idea and the problem you want to solve. References, copy or a brand help; if you have none, we help you define them.',
+    },
+    track: {
+      q: 'How do I follow progress?',
+      a: 'When you request a quote you get a code. With it you see stages, percentage, updates and deliverables, with no account needed.',
+    },
+    after: {
+      q: 'What happens after delivery?',
+      a: 'We hand over documentation and agree on what comes next: support, improvements or new features.',
+    },
   },
   hub: {
     title: 'Shall we start?',

@@ -1,0 +1,148 @@
+---
+// Propósito: misión y visión, y la ruta de crecimiento como aspiración (no como presencia).
+import { t, type Locale } from '../../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const stops = t(locale, 'purpose.route').split(' · ');
+---
+
+<section id="proposito" class="purpose wrap" aria-labelledby="purpose-title">
+  <div data-reveal>
+    <SectionTitle
+      id="purpose-title"
+      eyebrow={t(locale, 'purpose.eyebrow')}
+      title={t(locale, 'purpose.title')}
+    />
+  </div>
+
+  <div class="pillars" data-reveal>
+    <article>
+      <h3 class="label">{t(locale, 'purpose.mission')}</h3>
+      <p>{t(locale, 'purpose.missionText')}</p>
+    </article>
+    <article>
+      <h3 class="label">{t(locale, 'purpose.vision')}</h3>
+      <p>{t(locale, 'purpose.visionText')}</p>
+    </article>
+  </div>
+
+  <figure class="route" data-reveal>
+    <figcaption>
+      <span>{t(locale, 'purpose.routeLabel')}</span>
+      <span class="dim">{t(locale, 'purpose.routeNote')}</span>
+    </figcaption>
+    <ol>
+      {stops.map((stop, i) => (
+        <li class:list={{ here: i === 0 }}>{stop}</li>
+      ))}
+    </ol>
+  </figure>
+</section>
+
+<style>
+  .purpose {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 9rem);
+  }
+  .pillars {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .pillars {
+      grid-template-columns: 1fr 1fr;
+    }
+    article {
+      min-height: 18rem;
+    }
+  }
+  article {
+    display: grid;
+    align-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, var(--color-ink-raised), var(--color-ink));
+  }
+  .label {
+    margin: 0;
+    color: var(--color-text-dim);
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  article p {
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .route {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .dim {
+    color: var(--color-text-dim);
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  ol {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--color-text-dim);
+    font-size: 0.95rem;
+  }
+  li::before {
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    content: '';
+  }
+  li.here {
+    color: var(--color-text);
+  }
+  li.here::before {
+    border-color: transparent;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18);
+  }
+  @media (min-width: 900px) {
+    ol {
+      grid-template-columns: repeat(5, 1fr);
+      padding-top: 1.75rem;
+      border-top: 1px dashed var(--line-strong);
+    }
+    li {
+      padding-left: 0;
+    }
+    li::before {
+      top: -2.05rem;
+    }
+  }
+</style>

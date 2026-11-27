@@ -35,3 +35,18 @@ test('el menú móvil abierto cubre la pantalla bajo la barra', async ({ page, i
   expect(panel.width).toBeGreaterThanOrEqual(viewport.width - 1);
   await expect(page.getByRole('button', { name: 'Cerrar menú' })).toBeInViewport();
 });
+
+test('un enlace del menú móvil cierra el panel, libera el scroll y llega a la sección', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'solo móvil');
+  await page.goto('/es/');
+  await page.locator('.menu astro-island:not([ssr])').waitFor();
+  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.locator('#mobile-menu').getByRole('link', { name: 'Equipo' }).click();
+
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  await expect(page.locator('#equipo')).toBeInViewport();
+});

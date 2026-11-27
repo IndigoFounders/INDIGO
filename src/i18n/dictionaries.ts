@@ -171,15 +171,15 @@ const es = {
     label: 'Nuestros compromisos',
     tested: {
       title: 'Probado antes de entregar',
-      text: 'Pruebas automáticas en cada cambio: unitarias, de integración y de punta a punta.',
+      text: 'Escribimos pruebas automáticas para cada cambio: unitarias, de integración y de punta a punta.',
     },
     accessible: {
       title: 'Accesible para todos',
-      text: 'Cumplimos WCAG 2.2 AA: teclado, contraste y lectores de pantalla.',
+      text: 'Diseñamos con WCAG 2.2 AA como meta: teclado, contraste y lectores de pantalla.',
     },
     fast: {
       title: 'Rápido por diseño',
-      text: 'Medimos el rendimiento en cada entrega y optimizamos imágenes, código y carga.',
+      text: 'Cuidamos el rendimiento en cada entrega: imágenes, código y carga optimizados.',
     },
   },
   team: {
@@ -427,15 +427,15 @@ const en: Dictionary = {
     label: 'Our commitments',
     tested: {
       title: 'Tested before delivery',
-      text: 'Automated tests on every change: unit, integration and end to end.',
+      text: 'We write automated tests for every change: unit, integration and end to end.',
     },
     accessible: {
       title: 'Accessible to everyone',
-      text: 'We meet WCAG 2.2 AA: keyboard, contrast and screen readers.',
+      text: 'We design with WCAG 2.2 AA as the goal: keyboard, contrast and screen readers.',
     },
     fast: {
       title: 'Fast by design',
-      text: 'We measure performance on every delivery and optimise images, code and loading.',
+      text: 'We look after performance on every delivery: optimised images, code and loading.',
     },
   },
   team: {

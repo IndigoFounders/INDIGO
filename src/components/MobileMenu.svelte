@@ -27,7 +27,8 @@
   $effect(() => {
     if (!open) return;
     const root = document.documentElement;
-    // Mientras está abierto, el resto de la página no recibe foco ni scroll.
+    // Mientras está abierto, el resto de la página no recibe foco ni scroll. La barra queda
+    // accesible a propósito: ahí están el botón de cerrar, el logo y el idioma.
     const behind = [...document.querySelectorAll<HTMLElement>('main, footer')];
     root.style.overflow = 'hidden';
     behind.forEach((el) => (el.inert = true));

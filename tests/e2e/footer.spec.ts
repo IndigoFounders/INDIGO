@@ -57,3 +57,13 @@ test('el pie ofrece los dos caminos: cotizar y seguir el proyecto', async ({ pag
     '/es/seguimiento',
   );
 });
+
+test('el brillo se enciende cuando el nombre entra en pantalla', async ({ page }) => {
+  await page.goto('/es/');
+  const giant = page.locator('.footer-wordmark');
+  await expect(giant).not.toHaveClass(/is-shining/);
+  await giant.scrollIntoViewIfNeeded();
+  await expect(giant).toHaveClass(/is-shining/);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(giant).not.toHaveClass(/is-shining/);
+});

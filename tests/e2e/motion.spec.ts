@@ -108,3 +108,22 @@ test('con teclado, la tarjeta del cierre muestra el mismo estado que al pasar el
     .poll(() => card.locator('.go').evaluate((el) => getComputedStyle(el).backgroundColor))
     .not.toBe(before);
 });
+
+test('con movimiento reducido no corre ninguna animación en toda la página', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/es/');
+  await page.mouse.wheel(0, 20000);
+  await page.waitForTimeout(600);
+  const running = await page.evaluate(() =>
+    document
+      .getAnimations()
+      // Las transiciones de color y opacidad están permitidas; las animaciones no.
+      .filter((a) => a.playState === 'running' && !(a instanceof CSSTransition))
+      .map((a) => (a as CSSAnimation).animationName ?? 'js'),
+  );
+  expect(running).toEqual([]);
+  await context.close();
+});

@@ -39,14 +39,16 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   (`src/lib/brand-usage.test.ts`) falla si aparece un hex o un `rgb()` en otro archivo. La firma visual es el
   ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
 - **Home:** estructura de estudio premium en `src/components/home/`, con ritmo oscuro → claro →
-  naranja: hero (titular gigante con el signo final en naranja sobre un campo de partículas en
-  Three.js, `src/components/hero/`), cifras y disciplinas, trabajo seleccionado en claro, «De la
+  naranja: hero (el logo «i» en cristal líquido, trazado por un shader WebGL en
+  `src/components/hero/`, que refracta una ola de puntos en canvas 2D; el titular queda solo para
+  lectores de pantalla), cifras y disciplinas, trabajo seleccionado en claro, «De la
   idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
   eligen», bloque naranja, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
-  disciplinas). Barra de navegación flotante de vidrio con reflejo; pie con el nombre gigante
+  disciplinas). Barra de navegación fija y flotante de vidrio con reflejo, píldora que sigue al cursor y
+  selector ES/EN con perilla; pie con el nombre gigante
   recortado. Los enlaces de sección viven en `src/lib/navLinks.ts`. La lógica pura vive en
-  `hero/particles.ts` y `lib/scrollLight.ts`, con pruebas. Sin WebGL se ve
-  `public/brand/hero-poster.png`; con `prefers-reduced-motion` nada se anima. Sin cifras ni
+  `hero/particles.ts`, `hero/motion.ts` y `lib/scrollLight.ts`, con pruebas. Sin WebGL se ve
+  el logo plano sobre la ola; con `prefers-reduced-motion` nada se anima. Sin cifras ni
   testimonios inventados: los trabajos que no son de clientes se marcan «Concepto».
   Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
   códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.

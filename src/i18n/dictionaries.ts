@@ -32,7 +32,7 @@ const es = {
     subtitle: 'Estudio de software · La Paz, Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
-    posterAlt: 'Superficie de puntos que ondula en la diagonal de la marca INDIGO',
+    logoAlt: 'Logo de INDIGO en cristal líquido',
   },
   stats: {
     label: 'INDIGO en cifras',
@@ -288,7 +288,7 @@ const en: Dictionary = {
     subtitle: 'Software studio · La Paz, Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
-    posterAlt: 'A field of dots rippling along the INDIGO brand diagonal',
+    logoAlt: 'INDIGO logo in liquid glass',
   },
   stats: {
     label: 'INDIGO in numbers',

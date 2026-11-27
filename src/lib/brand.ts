@@ -18,7 +18,16 @@ export type PaletteName = keyof typeof palettes;
 export const brandPaletteName: PaletteName = 'signal';
 
 const [highlight, light, base, mid, deep, shadow] = palettes[brandPaletteName];
-export const brand = { ink: '#050505', highlight, light, base, mid, deep, shadow } as const;
+export const brand = {
+  ink: '#050505',
+  text: '#f4f1ea',
+  highlight,
+  light,
+  base,
+  mid,
+  deep,
+  shadow,
+} as const;
 /** Color de acento de la interfaz (debe coincidir con --color-accent en global.css). */
 export const accent = base;
 

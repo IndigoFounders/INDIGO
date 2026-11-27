@@ -12,6 +12,13 @@ test('el hero muestra el titular y los dos caminos', async ({ page }) => {
     'href',
     '/es/seguimiento',
   );
+  await expect(hero.getByText('Estudio de software · La Paz, Bolivia')).toBeVisible();
+});
+
+test('el protagonista es el logo de INDIGO en cristal líquido', async ({ page }) => {
+  await page.goto('/es/');
+  const hero = page.getByRole('region', { name: 'Software con propósito.' });
+  await expect(hero.getByRole('img', { name: 'Logo de INDIGO en cristal líquido' })).toBeVisible();
 });
 
 test('el campo de partículas se anima cuando hay WebGL', async ({ page }) => {
@@ -31,7 +38,7 @@ test('con movimiento reducido la escena se dibuja quieta', async ({ browser }) =
   await context.close();
 });
 
-test('sin WebGL queda una imagen fija del campo de puntos', async ({ page }) => {
+test('sin WebGL queda el logo plano y la ola de puntos', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (
@@ -46,11 +53,8 @@ test('sin WebGL queda una imagen fija del campo de puntos', async ({ page }) => 
   await page.goto('/es/');
   const scene = page.locator('.scene');
   await expect(scene).toHaveAttribute('data-mode', 'poster');
-  await expect(
-    scene.getByRole('img', {
-      name: 'Superficie de puntos que ondula en la diagonal de la marca INDIGO',
-    }),
-  ).toBeVisible();
+  await expect(scene.getByRole('img', { name: 'Logo de INDIGO en cristal líquido' })).toBeVisible();
+  await expect(scene.locator('canvas.glass')).toBeHidden();
 });
 
 test('el botón principal usa el naranja señal de la marca', async ({ page }) => {

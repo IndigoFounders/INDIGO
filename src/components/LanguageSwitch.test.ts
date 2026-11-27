@@ -21,3 +21,15 @@ describe('LanguageSwitch', () => {
     expect(screen.getByRole('navigation', { name: 'Language' })).toBeInTheDocument();
   });
 });
+
+describe('LanguageSwitch perilla', () => {
+  it('la perilla se coloca bajo el idioma actual', () => {
+    const { container, unmount } = render(LanguageSwitch, { locale: 'es', path: '/' });
+    expect(container.querySelector<HTMLElement>('.knob')!.style.getPropertyValue('--i')).toBe('0');
+    unmount();
+    const en = render(LanguageSwitch, { locale: 'en', path: '/' });
+    expect(en.container.querySelector<HTMLElement>('.knob')!.style.getPropertyValue('--i')).toBe(
+      '1',
+    );
+  });
+});

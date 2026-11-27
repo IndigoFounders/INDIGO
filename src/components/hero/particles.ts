@@ -1,38 +1,86 @@
-// Campo de partículas del hero: una superficie de puntos que respira. Todo puro para probarlo
-// sin WebGL; ParticleField.svelte solo traslada estos números a la GPU.
+/**
+ * Ola de puntos en perspectiva del hero. Se dibuja en un canvas 2D que el cristal del logo usa
+ * además como fondo refractado. La geometría vive aquí, en funciones puras, para probarla.
+ */
 
-/** Altura máxima de la superficie (suma de las amplitudes de `wave`). */
-export const AMPLITUDE = 0.9;
+export type RGB = [number, number, number];
 
-/** Malla centrada en el origen: `cols × rows` puntos (x, 0, z) sobre un área `width × depth`. */
-export function gridPositions(cols: number, rows: number, width: number, depth: number) {
-  const out = new Float32Array(cols * rows * 3);
-  let i = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      out[i++] = (c / (cols - 1) - 0.5) * width;
-      out[i++] = 0;
-      out[i++] = (r / (rows - 1) - 0.5) * depth;
+export interface WaveDot {
+  x: number;
+  y: number;
+  size: number;
+  alpha: number;
+  /** 0 → color base, 1 → acento (cerca del cursor). */
+  warm: number;
+  row: number;
+}
+
+interface WaveInput {
+  width: number;
+  height: number;
+  time: number;
+  /** Cursor en píxeles del lienzo, o null si no está sobre el hero. */
+  pointer: { x: number; y: number } | null;
+  dpr: number;
+}
+
+const COLS = 150;
+const ROWS = 46;
+
+export function waveDots({ width: W, height: H, time, pointer, dpr }: WaveInput): WaveDot[] {
+  const dots: WaveDot[] = [];
+  const f = W * 0.55;
+  const rad2 = (140 * dpr) ** 2;
+  for (let j = 0; j < ROWS; j++) {
+    const z = 2.2 + j * 0.62;
+    const fade = Math.max(0, 1 - z / 30);
+    for (let i = 0; i < COLS; i++) {
+      const X = (i / (COLS - 1) - 0.5) * 34;
+      const y =
+        -1.6 +
+        0.55 * Math.sin(X * 0.32 + time * 0.55) +
+        0.45 * Math.cos(z * 0.33 - time * 0.4) +
+        0.2 * Math.sin((X + z) * 0.5 + time * 0.8);
+      const x = W / 2 + (X / z) * f;
+      if (x < -4 || x > W + 4) continue;
+      let sy = H * 0.08 - (y / z) * f * 0.9;
+      let m = 0;
+      if (pointer) {
+        const dx = x - pointer.x;
+        const dy = sy - pointer.y;
+        m = Math.exp(-(dx * dx + dy * dy) / rad2);
+        sy -= m * 26 * dpr;
+      }
+      const alpha = Math.min(1, 0.72 * fade + m * 0.25);
+      if (sy < 0 || sy > H || alpha <= 0) continue;
+      dots.push({
+        x,
+        y: sy,
+        size: Math.max(0.6, Math.min(2.2, 4.5 / z)) * dpr * (1 + m * 0.6),
+        alpha,
+        warm: Math.min(1, m * 0.8),
+        row: j,
+      });
     }
   }
-  return out;
+  return dots;
 }
 
-/**
- * Altura de la superficie en (x, z) al tiempo t. Las crestas avanzan por la diagonal del logo
- * (pendiente 1:2): todo depende de u = x − 2z, salvo un rizo fino que se repite cada (2, 1).
- */
-export function wave(x: number, z: number, t: number): number {
-  const u = x - 2 * z;
-  const swell = 0.5 * Math.sin(u * 0.55 - t * 0.6);
-  const chop = 0.28 * Math.sin(u * 1.3 + t * 0.9);
-  const ripple = 0.12 * Math.sin(Math.PI * x + t * 1.4) * Math.cos(2 * Math.PI * z);
-  return swell + chop + ripple;
+export function hexToRgb(hex: string): RGB {
+  const n = parseInt(hex.replace('#', '').slice(0, 6), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-/** Elevación extra cerca del cursor (proyectado sobre el plano), con caída gaussiana. */
-export function pointerLift(x: number, z: number, pointer: { x: number; z: number } | null) {
-  if (!pointer) return 0;
-  const d2 = (x - pointer.x) ** 2 + (z - pointer.z) ** 2;
-  return 0.6 * Math.exp(-d2 / 1.2);
+/** Pinta la ola en un contexto 2D, mezclando del color base al acento según `warm`. */
+export function drawWave(
+  ctx: CanvasRenderingContext2D,
+  dots: WaveDot[],
+  base: RGB,
+  accent: RGB,
+): void {
+  for (const d of dots) {
+    const mix = (k: 0 | 1 | 2) => Math.round(base[k] + (accent[k] - base[k]) * d.warm);
+    ctx.fillStyle = `rgba(${mix(0)},${mix(1)},${mix(2)},${d.alpha.toFixed(3)})`;
+    ctx.fillRect(d.x, d.y, d.size, d.size);
+  }
 }

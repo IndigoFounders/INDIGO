@@ -36,8 +36,8 @@
     tick().then(() => panel?.querySelector('a')?.focus());
 
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close(true);
-    // A 960 px el menú se oculta por CSS (mismo corte que en SiteHeader.astro): si sigue abierto, la página queda sin scroll.
-    const desktop = matchMedia('(min-width: 960px)');
+    // A 1080 px el menú se oculta por CSS (mismo corte que en SiteHeader.astro): si sigue abierto, la página queda sin scroll.
+    const desktop = matchMedia('(min-width: 1080px)');
     const onWide = (e: { matches: boolean }) => e.matches && close();
     addEventListener('keydown', onKey);
     desktop.addEventListener('change', onWide);
@@ -81,11 +81,11 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--line-strong);
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 0;
     border-radius: 50%;
-    background: transparent;
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
     color: var(--color-text);
     cursor: pointer;
   }

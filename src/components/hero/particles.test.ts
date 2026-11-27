@@ -1,49 +1,48 @@
 import { describe, expect, it } from 'vitest';
-import { AMPLITUDE, gridPositions, pointerLift, wave } from './particles';
+import { hexToRgb, waveDots } from './particles';
 
-describe('gridPositions', () => {
-  it('genera una malla centrada de columnas × filas puntos (x, y, z)', () => {
-    const grid = gridPositions(4, 3, 8, 6);
-    expect(grid).toHaveLength(4 * 3 * 3);
-    const xs = [...grid].filter((_, i) => i % 3 === 0);
-    const zs = [...grid].filter((_, i) => i % 3 === 2);
-    expect(Math.min(...xs)).toBeCloseTo(-4);
-    expect(Math.max(...xs)).toBeCloseTo(4);
-    expect(Math.min(...zs)).toBeCloseTo(-3);
-    expect(Math.max(...zs)).toBeCloseTo(3);
-    expect([...grid].filter((_, i) => i % 3 === 1).every((y) => y === 0)).toBe(true);
+const frame = (over: Partial<Parameters<typeof waveDots>[0]> = {}) =>
+  waveDots({ width: 1200, height: 500, time: 1, pointer: null, dpr: 1, ...over });
+
+describe('waveDots', () => {
+  it('dibuja una ola en perspectiva dentro del lienzo', () => {
+    const dots = frame();
+    expect(dots.length).toBeGreaterThan(1000);
+    for (const d of dots) {
+      expect(d.x).toBeGreaterThanOrEqual(-4);
+      expect(d.x).toBeLessThanOrEqual(1204);
+      expect(d.y).toBeGreaterThanOrEqual(0);
+      expect(d.y).toBeLessThanOrEqual(500);
+      expect(d.alpha).toBeGreaterThan(0);
+      expect(d.alpha).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('los puntos lejanos son más tenues y pequeños que los cercanos', () => {
+    const dots = frame();
+    const near = dots.filter((d) => d.row === 0);
+    const far = dots.filter((d) => d.row === 40);
+    const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    expect(avg(far.map((d) => d.alpha))).toBeLessThan(avg(near.map((d) => d.alpha)));
+    expect(avg(far.map((d) => d.size))).toBeLessThan(avg(near.map((d) => d.size)));
+  });
+
+  it('la superficie se mueve con el tiempo', () => {
+    expect(frame({ time: 1 })[500]!.y).not.toBeCloseTo(frame({ time: 2.5 })[500]!.y, 2);
+  });
+
+  it('el cursor levanta los puntos cercanos y los tiñe de naranja', () => {
+    const still = frame();
+    const target = still[Math.floor(still.length / 2)]!;
+    const lifted = frame({ pointer: { x: target.x, y: target.y } });
+    const near = lifted.filter((d) => Math.hypot(d.x - target.x, d.y - target.y) < 40);
+    expect(near.some((d) => d.warm > 0.5)).toBe(true);
+    expect(still.every((d) => d.warm === 0)).toBe(true);
   });
 });
 
-describe('wave', () => {
-  it('se mantiene dentro de la amplitud', () => {
-    for (let x = -10; x <= 10; x += 0.7)
-      for (let z = -6; z <= 6; z += 0.9)
-        for (const t of [0, 1.3, 7.1])
-          expect(Math.abs(wave(x, z, t))).toBeLessThanOrEqual(AMPLITUDE);
-  });
-
-  it('cambia con el tiempo: la superficie respira', () => {
-    expect(wave(1, 1, 0)).not.toBeCloseTo(wave(1, 1, 1.5), 3);
-  });
-
-  it('su cresta sigue la pendiente 1:2 de la marca', () => {
-    // Avanzar 2 en x y 1 en z mantiene la fase de la cresta principal.
-    const a = wave(0, 0, 0);
-    const b = wave(2, 1, 0);
-    expect(b).toBeCloseTo(a, 5);
-  });
-});
-
-describe('pointerLift', () => {
-  it('levanta los puntos cerca del cursor y se desvanece lejos', () => {
-    const near = pointerLift(0, 0, { x: 0, z: 0 });
-    const far = pointerLift(6, 0, { x: 0, z: 0 });
-    expect(near).toBeGreaterThan(0.3);
-    expect(far).toBeLessThan(0.01);
-  });
-
-  it('no hace nada sin cursor', () => {
-    expect(pointerLift(0, 0, null)).toBe(0);
+describe('hexToRgb', () => {
+  it('convierte un hex de 6 dígitos a 0–255', () => {
+    expect(hexToRgb('#ff5a1f')).toEqual([255, 90, 31]);
   });
 });

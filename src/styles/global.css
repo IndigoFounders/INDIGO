@@ -39,6 +39,12 @@
   color-scheme: dark;
   --line: rgb(244 241 234 / 0.1);
   --line-strong: rgb(244 241 234 / 0.18);
+  /* Vidrio esmerilado neutro (barra y botón fantasma): gris oscuro translúcido. */
+  --glass: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--color-text) 14%, var(--color-ink)) 42%,
+    transparent
+  );
   /* Pendiente de los planos del logo: 1:2 (≈26,57°). Firma del sistema visual. */
   --brand-angle: 26.565deg;
   --gutter: clamp(1rem, 4vw, 2.5rem);

@@ -67,3 +67,38 @@ test('al saltar a una sección, su inicio no queda bajo la barra flotante', asyn
     .poll(async () => (await page.locator('#equipo').boundingBox())!.y)
     .toBeGreaterThanOrEqual(bar.y + bar.height);
 });
+
+test('una píldora de luz se desliza hasta el enlace bajo el cursor', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en móvil los enlaces viven en el menú');
+  await page.goto('/es/');
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  const link = nav.getByRole('link', { name: 'Equipo' });
+  await link.hover();
+  const left = await link.evaluate((el) => (el as HTMLElement).offsetLeft);
+  await expect
+    .poll(() => nav.evaluate((el) => el.style.getPropertyValue('--pill-x')))
+    .toBe(`${left}px`);
+  await expect(nav).toHaveAttribute('data-pill', 'on');
+  await page.mouse.move(5, 600);
+  await expect(nav).not.toHaveAttribute('data-pill', 'on');
+});
+
+test('el botón de cotizar de la barra lleva flecha', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en móvil el botón vive en el menú');
+  await page.goto('/es/');
+  const cta = page.locator('.site-header').getByRole('link', { name: 'Cotizar proyecto' });
+  await expect(cta.locator('svg')).toHaveCount(1);
+});
+
+for (const width of [960, 1080, 1200, 1440]) {
+  test(`a ${width} px la barra no aprieta la marca ni los botones`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'anchos de escritorio');
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/es/');
+    const brand = page.locator('.site-header .brand');
+    const [full, shown] = await brand.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+    expect(shown).toBeGreaterThanOrEqual(full!);
+    const actions = page.locator('.site-header .actions');
+    expect(await actions.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  });
+}

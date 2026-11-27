@@ -6,6 +6,7 @@
     children: Snippet;
     href?: string;
     variant?: 'primary' | 'ghost';
+    size?: 'md' | 'lg';
     type?: HTMLButtonAttributes['type'];
     disabled?: boolean;
     onclick?: (event: MouseEvent) => void;
@@ -15,6 +16,7 @@
     children,
     href,
     variant = 'primary',
+    size = 'md',
     type = 'button',
     disabled = false,
     onclick,
@@ -22,9 +24,9 @@
 </script>
 
 {#if href}
-  <a class="btn" data-variant={variant} {href}>{@render children()}</a>
+  <a class="btn" data-variant={variant} data-size={size} {href}>{@render children()}</a>
 {:else}
-  <button class="btn" data-variant={variant} {type} {disabled} {onclick}>
+  <button class="btn" data-variant={variant} data-size={size} {type} {disabled} {onclick}>
     {@render children()}
   </button>
 {/if}
@@ -46,6 +48,12 @@
       background-color 0.2s var(--ease-out),
       box-shadow 0.2s var(--ease-out);
   }
+  [data-size='lg'] {
+    min-height: 3.625rem;
+    padding: 0 2.125rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
   .btn:active:not(:disabled) {
     transform: scale(0.97);
   }
@@ -62,11 +70,14 @@
     background: var(--color-accent-light);
     box-shadow: 0 12px 34px -12px color-mix(in srgb, var(--color-accent) 70%, transparent);
   }
+  /* Vidrio esmerilado neutro, como la barra. */
   [data-variant='ghost'] {
-    border: 1px solid var(--line-strong);
-    background: color-mix(in srgb, var(--color-text) 3%, transparent);
+    border: 0.5px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    background: var(--glass);
     color: var(--color-text);
-    backdrop-filter: blur(12px);
+    font-weight: 500;
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
   }
   [data-variant='ghost']:hover:not(:disabled) {
     border-color: color-mix(in srgb, var(--color-text) 40%, transparent);

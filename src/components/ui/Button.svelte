@@ -55,16 +55,12 @@
   }
   [data-variant='primary'] {
     border: 0;
-    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
+    background: var(--color-text);
     color: var(--color-ink);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
-      0 8px 24px -12px var(--color-gold);
   }
   [data-variant='primary']:hover:not(:disabled) {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.55),
-      0 12px 32px -10px var(--color-gold);
+    background: #fff;
+    box-shadow: 0 10px 30px -12px rgb(255 255 255 / 0.45);
   }
   [data-variant='ghost'] {
     border: 1px solid var(--line-strong);
@@ -73,8 +69,8 @@
     backdrop-filter: blur(12px);
   }
   [data-variant='ghost']:hover:not(:disabled) {
-    border-color: var(--color-gold-mid);
-    background: rgb(212 164 71 / 0.08);
+    border-color: rgb(255 255 255 / 0.4);
+    background: rgb(255 255 255 / 0.08);
   }
   @media (prefers-reduced-motion: reduce) {
     .btn {

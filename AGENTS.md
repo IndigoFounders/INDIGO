@@ -33,9 +33,13 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Bilingüe:** todo texto visible vive en `src/i18n/dictionaries.ts`, en `es` y `en`. Una prueba
   falla si las claves no coinciden. Rutas siempre con prefijo (`/es/...`, `/en/...`); usa
   `localizedPath`.
-- **Marca:** negro + dorado + vidrio. Tokens en `src/styles/global.css` (`@theme`). El dorado es
-  escaso: un elemento dorado fuerte por pantalla. La firma visual es el ángulo del logo
-  (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter (era la versión anterior).
+- **Marca:** el dorado vive **solo en el logo** y en su escena 3D del hero; la interfaz (botones,
+  textos, acentos, foco) es blanco y negro con vidrio neutro. Una prueba
+  (`src/lib/brand-usage.test.ts`) falla si aparece dorado fuera de esos archivos. La firma visual
+  es el ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
+- **Hero cinemático:** `src/components/hero/` — el "i" en 3D (Three.js) a pantalla completa con una
+  sola línea de texto. La lógica de movimiento está en `motion.ts` (pura, con pruebas); sin WebGL
+  se ve el logo fijo y con `prefers-reduced-motion` la escena no se anima.
   Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
   códigos. El logo y sus dorados salen de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo

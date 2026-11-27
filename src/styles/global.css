@@ -3,20 +3,16 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
- * Tokens de marca INDIGO 2.0: negro + dorado + vidrio.
- * Los dorados son los del logo (src/lib/brand.ts). El dorado es escaso: un elemento fuerte por pantalla.
+ * Tokens de interfaz INDIGO 2.0: blanco y negro con vidrio neutro.
+ * El dorado vive solo en el logo y su escena 3D (src/lib/brand.ts); la interfaz no lo usa.
  */
 @theme {
   --color-ink: #050505;
   --color-ink-raised: #0d0c0a;
   --color-ink-line: #1c1a16;
-  --color-gold-highlight: #f6dc9a;
-  --color-gold-light: #e8bf62;
-  --color-gold: #d4a447;
-  --color-gold-mid: #a8792a;
-  --color-gold-deep: #4a3410;
   --color-text: #f4f1ea;
   --color-text-dim: #9a968c;
+  --color-text-faint: #5e5b55;
   --color-danger: #ff7a66;
 
   --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
@@ -46,11 +42,11 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-gold);
+    background: var(--color-text);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-text);
     outline-offset: 3px;
   }
 }
@@ -61,18 +57,6 @@
     font-family: var(--font-display);
     font-variation-settings: 'wdth' 125;
     letter-spacing: -0.02em;
-  }
-  .text-gold-gradient {
-    background: linear-gradient(
-      180deg,
-      var(--color-gold-highlight),
-      var(--color-gold) 55%,
-      var(--color-gold-mid)
-    );
-    background-clip: text;
-    color: transparent;
-    /* Margen para que el degradado no corte los descendentes (g, p). */
-    padding-bottom: 0.1em;
   }
   .wrap {
     width: 100%;

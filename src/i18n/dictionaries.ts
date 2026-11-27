@@ -22,23 +22,8 @@ const es = {
   },
   hero: {
     title: 'Software con propósito.',
-    titleAccent: 'Ingeniería con criterio.',
-    lead: 'Diseñamos y construimos sistemas, sitios y productos digitales que resuelven problemas reales, con una base sólida para crecer.',
-    trackLabel: '¿Ya trabajas con nosotros?',
-    codeExample: 'Tu código',
-    phaseNow: 'Ahora',
-    phaseDesign: 'Diseño',
-    phaseDev: 'Desarrollo',
-    phaseQa: 'QA',
-    progress: 'avance',
-    lastUpdate: 'Última novedad: primera versión lista para revisión.',
-    scroll: 'Desliza',
-  },
-  lab: {
-    title: 'Laboratorio de diseño',
-    variantA: 'A · Monolito',
-    variantB: 'B · Transparencia',
-    variantC: 'C · Horizonte',
+    subtitle: 'Ingeniería con criterio · La Paz, Bolivia',
+    scroll: 'Descubre más',
   },
 } as const;
 
@@ -69,23 +54,8 @@ const en: Dictionary = {
   },
   hero: {
     title: 'Software with purpose.',
-    titleAccent: 'Engineering with judgment.',
-    lead: 'We design and build systems, websites and digital products that solve real problems, on a solid foundation to grow.',
-    trackLabel: 'Already working with us?',
-    codeExample: 'Your code',
-    phaseNow: 'Now',
-    phaseDesign: 'Design',
-    phaseDev: 'Development',
-    phaseQa: 'QA',
-    progress: 'progress',
-    lastUpdate: 'Latest update: first version ready for review.',
-    scroll: 'Scroll',
-  },
-  lab: {
-    title: 'Design lab',
-    variantA: 'A · Monolith',
-    variantB: 'B · Transparency',
-    variantC: 'C · Horizon',
+    subtitle: 'Engineering with judgment · La Paz, Bolivia',
+    scroll: 'Discover more',
   },
 };
 

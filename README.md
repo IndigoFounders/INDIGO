@@ -30,6 +30,7 @@ npm run dev            # http://localhost:4321 (redirige a /es/ o /en/)
 src/
   i18n/         Diccionarios ES/EN y utilidades de idioma
   lib/          Lógica pura (marca: colores y SVG del logo)
+  components/hero/  Hero cinemático: escena 3D del logo y su movimiento
   components/   Componentes Astro y Svelte (con sus pruebas al lado)
   layouts/      Layout base
   pages/        /es, /en y la raíz que elige idioma
@@ -57,8 +58,3 @@ scripts/        Generador de recursos de marca
 Secretos de GitHub necesarios: `CLAUDE_CODE_OAUTH_TOKEN` (o una API key de Anthropic),
 `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_ID`. Vercel se conecta desde su
 panel al repo (preview por PR, producción en `main`).
-
-## Prototipos de diseño
-
-`/es/lab/a`, `/es/lab/b` y `/es/lab/c` (también en `/en/`) muestran tres direcciones del hero. No
-se enlazan ni se indexan; se eliminan cuando se elija una.

@@ -24,10 +24,10 @@
     border-radius: 1.5rem;
     background:
       linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015)),
-      rgb(212 164 71 / 0.04);
+      rgb(255 255 255 / 0.02);
     border: 1px solid var(--line);
     box-shadow:
-      inset 0 1px 0 rgb(246 220 154 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
       0 30px 60px -30px rgb(0 0 0 / 0.8);
     backdrop-filter: blur(24px) saturate(140%);
   }

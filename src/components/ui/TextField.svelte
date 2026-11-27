@@ -88,8 +88,8 @@
   input:focus-visible,
   textarea:focus-visible {
     outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 3px rgb(212 164 71 / 0.25);
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15);
   }
   [data-invalid] input,
   [data-invalid] textarea {

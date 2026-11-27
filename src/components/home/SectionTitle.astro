@@ -15,10 +15,12 @@ const body = mark ? title.slice(0, -1) : title;
 ---
 
 <div class="head">
-  <p class="eyebrow">
-    <span class="dot" aria-hidden="true"></span>
-    {eyebrow}
-  </p>
+  {eyebrow && (
+    <p class="eyebrow">
+      <span class="dot" aria-hidden="true" />
+      {eyebrow}
+    </p>
+  )}
   <Tag id={id} class:list={['font-display', 'title', size]}>
     {body}
     {mark && <span class="mark">{last}</span>}

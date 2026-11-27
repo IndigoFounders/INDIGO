@@ -68,3 +68,12 @@ test('el menú lleva a cada sección', async ({ page }) => {
     await expect(page.locator(hash)).toHaveCount(1);
   }
 });
+
+test('las secciones sin etiqueta no muestran un punto naranja huérfano', async ({ page }) => {
+  await page.goto('/es/');
+  for (const id of ['#servicios', '#trabajo', '#equipo']) {
+    await expect(page.locator(`${id} .head .eyebrow`), id).toHaveCount(0);
+  }
+  // La que sí la tiene la sigue mostrando.
+  await expect(page.locator('.standard .head .eyebrow')).toHaveCount(1);
+});

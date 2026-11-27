@@ -94,15 +94,14 @@
     rotate: -90deg;
   }
   .panel {
-    /* El header tiene backdrop-filter: el panel se posiciona respecto a él, justo debajo. */
+    /* Cubre la pantalla por detrás de la barra flotante (z-index negativo dentro de ella). */
     position: fixed;
-    inset: 100% 0 auto;
-    height: calc(100dvh - 4rem);
-    z-index: 49;
+    inset: 0;
+    z-index: -1;
     display: grid;
     align-content: space-between;
     gap: 2rem;
-    padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+    padding: 6.5rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
     background: var(--color-ink);
     overflow-y: auto;
   }

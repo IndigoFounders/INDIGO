@@ -1,6 +1,7 @@
 ---
 import { localizedPath, t, type Locale } from '../i18n';
 import { markSvg } from '../lib/brand';
+import { sectionLinks } from '../lib/navLinks';
 import LanguageSwitch from './LanguageSwitch.svelte';
 import MobileMenu from './MobileMenu.svelte';
 
@@ -11,26 +12,19 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const home = localizedPath(locale, '/');
-const links = [
-  ['nav.services', '#servicios'],
-  ['nav.purpose', '#proposito'],
-  ['nav.work', '#trabajo'],
-  ['nav.process', '#proceso'],
-  ['nav.team', '#equipo'],
-] as const;
+const links = sectionLinks;
 ---
 
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="bar" data-reflector>
+    <span class="glow" aria-hidden="true"></span>
     <a href={home} class="brand" aria-label={t(locale, 'nav.home')}>
       <span class="mark" set:html={markSvg({ idPrefix: 'hdr' })} />
       <img src="/brand/indigo-wordmark.webp" alt="" width="2840" height="356" class="wordmark" />
     </a>
     <nav aria-label={t(locale, 'nav.main')} class="links">
       {links.map(([key, hash]) => (
-        <a class="link-draw" href={`${home}${hash}`}>
-          {t(locale, key)}
-        </a>
+        <a href={`${home}${hash}`}>{t(locale, key)}</a>
       ))}
     </nav>
     <div class="actions">
@@ -55,21 +49,94 @@ const links = [
   </div>
 </header>
 
+<script>
+  // Reflejo tipo Apple: una luz suave sigue al cursor por el vidrio de la barra.
+  const bar = document.querySelector<HTMLElement>('[data-reflector]');
+  if (bar && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    bar.addEventListener('pointermove', (e) => {
+      const r = bar.getBoundingClientRect();
+      bar.style.setProperty('--rx', `${Math.round(e.clientX - r.left)}px`);
+      bar.style.setProperty('--ry', `${Math.round(e.clientY - r.top)}px`);
+    });
+  }
+</script>
+
 <style>
+  /* Barra flotante de vidrio. El vidrio vive en ::before para que el header no sea el
+     bloque contenedor del panel móvil (backdrop-filter lo convertiría en uno). */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid var(--line);
-    background: rgb(5 5 5 / 0.86);
-    backdrop-filter: blur(20px) saturate(150%);
+    padding: 0.75rem var(--gutter) 0;
+    pointer-events: none;
   }
   .bar {
+    --rx: 50%;
+    --ry: 0px;
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    height: 4rem;
+    max-width: 76rem;
+    height: 3.75rem;
+    margin-inline: auto;
+    padding-inline: 1.1rem 0.5rem;
+    border-radius: 999px;
+    pointer-events: auto;
+  }
+  .bar::before,
+  .bar::after {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+  }
+  .bar::before {
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--color-ink) 58%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 12%, transparent),
+      0 12px 40px -12px color-mix(in srgb, var(--color-ink) 80%, transparent);
+    backdrop-filter: blur(24px) saturate(170%);
+  }
+  /* Reflector: luz que sigue al cursor, más intensa en el borde. */
+  .bar::after {
+    padding: 1px;
+    background: radial-gradient(
+      14rem circle at var(--rx) var(--ry),
+      color-mix(in srgb, var(--color-text) 55%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(white 0 0) content-box exclude,
+      linear-gradient(white 0 0);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      18rem circle at var(--rx) var(--ry),
+      color-mix(in srgb, var(--color-text) 9%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bar:hover::after,
+    .bar:hover .glow {
+      opacity: 1;
+    }
   }
   .brand {
     display: inline-flex;
@@ -87,18 +154,23 @@ const links = [
   }
   .links {
     display: none;
-    gap: 2rem;
+    gap: 0.25rem;
     font-size: 0.875rem;
   }
   .links a {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
     color: var(--color-text-dim);
     text-decoration: none;
     transition:
       color 0.2s ease,
-      background-size 0.3s var(--ease-out);
+      background-color 0.25s var(--ease-out);
   }
-  .links a:hover {
-    color: var(--color-text);
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      background: color-mix(in srgb, var(--color-text) 8%, transparent);
+      color: var(--color-text);
+    }
   }
   .actions {
     display: flex;
@@ -107,7 +179,7 @@ const links = [
   }
   .cta {
     display: none;
-    padding: 0.55rem 1rem;
+    padding: 0.7rem 1.15rem;
     border-radius: 999px;
     background: var(--color-accent);
     color: var(--color-ink);

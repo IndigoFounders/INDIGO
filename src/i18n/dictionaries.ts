@@ -23,6 +23,9 @@ const es = {
   footer: {
     location: 'La Paz, Bolivia',
     rights: 'Todos los derechos reservados.',
+    nav: 'Pie de página',
+    instagram: 'INDIGO en Instagram',
+    madeIn: 'Diseñado y desarrollado por INDIGO en La Paz, Bolivia.',
   },
   hero: {
     title: 'Software con propósito.',
@@ -276,6 +279,9 @@ const en: Dictionary = {
   footer: {
     location: 'La Paz, Bolivia',
     rights: 'All rights reserved.',
+    nav: 'Footer',
+    instagram: 'INDIGO on Instagram',
+    madeIn: 'Designed and built by INDIGO in La Paz, Bolivia.',
   },
   hero: {
     title: 'Software with purpose.',

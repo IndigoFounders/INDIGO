@@ -1,76 +1,236 @@
 ---
+// Pie: marca, redes y enlaces arriba; firma legal; y el nombre gigante que el borde recorta.
 import { localizedPath, t, type Locale } from '../i18n';
 import { markSvg } from '../lib/brand';
+import { instagramUrl, sectionLinks } from '../lib/navLinks';
 
 const { locale } = Astro.props as { locale: Locale };
+const home = localizedPath(locale, '/');
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="wrap grid">
+  <div class="wrap top">
     <div class="id">
-      <span class="mark" set:html={markSvg({ idPrefix: 'ftr' })} />
-      <p class="tagline">{t(locale, 'site.tagline')}</p>
-      <p class="dim">{t(locale, 'footer.location')}</p>
+      <a href={home} class="brand" aria-label={t(locale, 'nav.home')}>
+        <span class="mark" set:html={markSvg({ idPrefix: 'ftr' })} />
+        <img
+          src="/brand/indigo-wordmark.webp"
+          alt=""
+          width="2840"
+          height="356"
+          class="small-wordmark"
+        />
+      </a>
+      <p class="dim">
+        {t(locale, 'site.tagline')}
+        <br />
+        {t(locale, 'footer.location')}
+      </p>
+      <a
+        class="social"
+        href={instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t(locale, 'footer.instagram')}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      </a>
     </div>
-    <nav aria-label="INDIGO" class="dim nav">
-      <a class="link-draw" href={localizedPath(locale, '/cotizar')}>
-        {t(locale, 'nav.quote')}
-      </a>
-      <a class="link-draw" href={localizedPath(locale, '/seguimiento')}>
-        {t(locale, 'nav.track')}
-      </a>
+    <nav aria-label={t(locale, 'footer.nav')} class="nav">
+      {sectionLinks.map(([key, hash]) => (
+        <a class="link-draw" href={`${home}${hash}`}>
+          {t(locale, key)}
+        </a>
+      ))}
     </nav>
   </div>
-  <div class="wrap legal dim">
-    © {year} INDIGO. {t(locale, 'footer.rights')}
+
+  <div class="wrap legal">
+    <p>
+      © {year} INDIGO. {t(locale, 'footer.rights')}
+    </p>
+    <p>{t(locale, 'footer.madeIn')}</p>
+  </div>
+
+  <div class="footer-wordmark" aria-hidden="true" data-shine>
+    <img src="/brand/indigo-wordmark-hd.webp" alt="" width="2840" height="356" loading="lazy" />
+    <span class="footer-shine">
+      <span></span>
+    </span>
   </div>
 </footer>
 
+<script>
+  // El brillo solo corre mientras el nombre está a la vista.
+  const giant = document.querySelector<HTMLElement>('[data-shine]');
+  if (giant && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([entry]) => {
+      giant.classList.toggle('is-shining', entry?.isIntersecting ?? false);
+    }).observe(giant);
+  }
+</script>
+
 <style>
   .site-footer {
+    position: relative;
     margin-top: 6rem;
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    overflow: hidden;
     border-top: 1px solid var(--line);
-    padding-block: 3rem 2rem;
+    background: radial-gradient(
+      70% 60% at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 9%, transparent),
+      transparent 70%
+    );
   }
-  .grid {
+  .top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 2rem;
+    align-items: start;
+    gap: 2.5rem;
   }
-  .id {
-    display: grid;
-    gap: 0.5rem;
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
   }
   .mark :global(svg) {
-    height: 2.5rem;
+    display: block;
     width: auto;
-    margin-bottom: 0.5rem;
+    height: 1.9rem;
   }
-  .tagline {
-    margin: 0;
-    font-weight: 500;
+  .small-wordmark {
+    width: auto;
+    height: 0.85rem;
   }
   .dim {
-    margin: 0;
+    margin: 1rem 0 0;
     color: var(--color-text-dim);
-    font-size: 0.875rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .social {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--color-text-dim);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      scale 0.16s var(--ease-out);
+  }
+  .social:active {
+    scale: 0.94;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .social:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
   }
   .nav {
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    font-size: 0.9rem;
+  }
+  @media (min-width: 640px) {
+    .nav {
+      justify-content: flex-end;
+    }
   }
   .nav a {
-    color: inherit;
+    color: var(--color-text-dim);
     text-decoration: none;
+    transition:
+      color 0.2s ease,
+      background-size 0.3s var(--ease-out);
   }
   .nav a:hover {
     color: var(--color-text);
   }
   .legal {
-    margin-top: 3rem;
-    font-size: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.5rem;
+    color: var(--color-text-dim);
+    font-size: 0.8rem;
+  }
+  .legal p {
+    margin: 0;
+  }
+  /* El nombre llena el ancho y el borde inferior del pie lo recorta. */
+  .footer-wordmark {
+    position: relative;
+    width: calc(100% - var(--gutter) * 2);
+    margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+    translate: 0 32%;
+    opacity: 0.92;
+    user-select: none;
+    pointer-events: none;
+  }
+  .footer-wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Una banda naranja cruza las letras cada pocos segundos; la máscara es el mismo logo. */
+  .footer-shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    mask: url('/brand/indigo-wordmark-hd.webp') center / 100% 100% no-repeat;
+  }
+  .footer-shine span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28%;
+    background: linear-gradient(
+      100deg,
+      transparent 10%,
+      color-mix(in srgb, var(--color-accent) 85%, transparent) 45%,
+      var(--color-accent-light) 55%,
+      transparent 90%
+    );
+    translate: -110% 0;
+  }
+  .footer-wordmark:global(.is-shining) .footer-shine span {
+    animation: shine 8s var(--ease-in-out) 0.6s infinite;
+  }
+  @keyframes shine {
+    0% {
+      translate: -110% 0;
+    }
+    40%,
+    100% {
+      translate: 470% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-wordmark:global(.is-shining) .footer-shine span {
+      animation: none;
+    }
   }
 </style>

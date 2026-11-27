@@ -88,4 +88,13 @@ describe('MobileMenu', () => {
     unmount();
     expect(document.documentElement.style.overflow).toBe('');
   });
+
+  it('al cerrar restaura el overflow que tenía la página', async () => {
+    stubViewport();
+    document.documentElement.style.overflow = 'clip';
+    render(MobileMenu, props);
+    await fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    expect(document.documentElement.style.overflow).toBe('clip');
+  });
 });

@@ -30,6 +30,7 @@
     // Mientras está abierto, el resto de la página no recibe foco ni scroll. La barra queda
     // accesible a propósito: ahí están el botón de cerrar, el logo y el idioma.
     const behind = [...document.querySelectorAll<HTMLElement>('main, footer')];
+    const previousOverflow = root.style.overflow;
     root.style.overflow = 'hidden';
     behind.forEach((el) => (el.inert = true));
     tick().then(() => panel?.querySelector('a')?.focus());
@@ -41,7 +42,7 @@
     addEventListener('keydown', onKey);
     desktop.addEventListener('change', onWide);
     return () => {
-      root.style.overflow = '';
+      root.style.overflow = previousOverflow;
       behind.forEach((el) => (el.inert = false));
       removeEventListener('keydown', onKey);
       desktop.removeEventListener('change', onWide);

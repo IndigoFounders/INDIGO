@@ -13,5 +13,6 @@ export default defineConfig({
     defaultLocale: 'es',
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
+  devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,0 +1,82 @@
+---
+import { t, type Locale } from '../../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const people = [
+  ['cz', 'CZ'],
+  ['dl', 'DL'],
+  ['eb', 'EB'],
+  ['fa', 'FA'],
+] as const;
+---
+
+<section id="equipo" class="team wrap" aria-labelledby="team-title">
+  <div data-reveal>
+    <SectionTitle
+      id="team-title"
+      eyebrow={t(locale, 'team.eyebrow')}
+      title={t(locale, 'team.title')}
+    />
+  </div>
+  <ul class="people" data-reveal>
+    {people.map(([id, initials]) => (
+      <li>
+        <span class="avatar font-display" aria-hidden="true">
+          {initials}
+        </span>
+        <h3>{t(locale, `team.${id}.name`)}</h3>
+        <p>{t(locale, `team.${id}.role`)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .team {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--color-ink-raised);
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    margin-bottom: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  li:nth-child(3) .avatar {
+    background: var(--color-accent);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  p {
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: 0.9rem;
+  }
+</style>

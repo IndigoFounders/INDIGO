@@ -1,0 +1,134 @@
+---
+// Mockup decorativo de una app móvil, dibujado con CSS.
+---
+
+<div class="phone" aria-hidden="true">
+  <div class="notch"></div>
+  <div class="hello">
+    <b></b>
+    <span></span>
+  </div>
+  <div class="ring">
+    <span></span>
+  </div>
+  <ul>
+    <li class="done">
+      <i></i>
+      <span></span>
+    </li>
+    <li class="done">
+      <i></i>
+      <span></span>
+    </li>
+    <li>
+      <i></i>
+      <span></span>
+    </li>
+    <li>
+      <i></i>
+      <span></span>
+    </li>
+  </ul>
+  <div class="tab">
+    <span></span>
+    <span class="on"></span>
+    <span></span>
+  </div>
+</div>
+
+<style>
+  .phone {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 1rem;
+    width: min(15rem, 70%);
+    aspect-ratio: 9 / 19;
+    margin-inline: auto;
+    padding: 0.9rem 1rem 1rem;
+    border: 0.45rem solid var(--color-paper-ink);
+    border-radius: 2.2rem;
+    background: var(--color-paper-raised);
+    box-shadow: 0 30px 60px -30px rgb(11 11 11 / 0.45);
+  }
+  .notch {
+    justify-self: center;
+    width: 35%;
+    height: 0.9rem;
+    border-radius: 99px;
+    background: var(--color-paper-ink);
+  }
+  .hello {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .hello b,
+  .hello span,
+  li span,
+  .tab span {
+    display: block;
+    height: 0.45rem;
+    border-radius: 99px;
+    background: var(--color-paper-line);
+  }
+  .hello b {
+    width: 65%;
+    height: 0.8rem;
+    background: var(--color-paper-ink);
+  }
+  .hello span {
+    width: 40%;
+  }
+  .ring {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    justify-self: center;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--color-accent) 0 68%, var(--color-paper-line) 0);
+  }
+  .ring span {
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-paper-raised);
+  }
+  ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 0.8rem 1fr;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  li i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1.5px solid var(--color-paper-line);
+    border-radius: 50%;
+  }
+  li.done i {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+  .tab {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-paper-line);
+  }
+  .tab span {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 0.35rem;
+  }
+  .tab .on {
+    background: var(--color-paper-ink);
+  }
+</style>

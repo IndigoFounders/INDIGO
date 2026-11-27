@@ -33,9 +33,21 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Bilingüe:** todo texto visible vive en `src/i18n/dictionaries.ts`, en `es` y `en`. Una prueba
   falla si las claves no coinciden. Rutas siempre con prefijo (`/es/...`, `/en/...`); usa
   `localizedPath`.
-- **Marca:** negro + dorado + vidrio. Tokens en `src/styles/global.css` (`@theme`). El dorado es
-  escaso: un elemento dorado fuerte por pantalla. La firma visual es el ángulo del logo
-  (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter (era la versión anterior).
+- **Marca:** color de acento **naranja señal `#FF5A1F`** (logo, botón principal y la pieza que
+  se enciende en el hero) sobre negro, texto blanco cálido y vidrio neutro. Los colores viven solo
+  en `src/lib/brand.ts` y en los tokens de `src/styles/global.css`; una prueba
+  (`src/lib/brand-usage.test.ts`) falla si aparece un hex en otro archivo. La firma visual es el
+  ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
+- **Home:** estructura de estudio premium en `src/components/home/`, con ritmo oscuro → claro →
+  naranja: hero (titular gigante con el signo final en naranja sobre un campo de partículas en
+  Three.js, `src/components/hero/`), cifras y disciplinas, trabajo seleccionado en claro, «De la
+  idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
+  eligen», bloque naranja, equipo y cierre con los dos caminos. La lógica pura vive en
+  `hero/particles.ts` y `lib/scrollLight.ts`, con pruebas. Sin WebGL se ve
+  `public/brand/hero-poster.png`; con `prefers-reduced-motion` nada se anima. Sin cifras ni
+  testimonios inventados: los trabajos que no son de clientes se marcan «Concepto».
+  Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
+  códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo
   público pasa por endpoints/Actions de Astro con `service_role`; el admin usa Supabase Auth y la
   tabla `admins`. Cambios de esquema solo como migración nueva en `supabase/migrations/`.

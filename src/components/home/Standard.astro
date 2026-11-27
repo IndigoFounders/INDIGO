@@ -1,0 +1,142 @@
+---
+// Bloque naranja a pantalla completa: el estándar, con mockups inclinados al ángulo de la marca.
+import { localizedPath, t, type Locale } from '../../i18n';
+import Dashboard from './mock/Dashboard.astro';
+import Phone from './mock/Phone.astro';
+import Portal from './mock/Portal.astro';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<section class="standard on-accent" aria-labelledby="standard-title">
+  <div class="wrap inner">
+    <div class="copy" data-reveal>
+      <SectionTitle
+        id="standard-title"
+        eyebrow={t(locale, 'standard.eyebrow')}
+        title={t(locale, 'standard.title')}
+      />
+      <p>{t(locale, 'standard.text')}</p>
+      <a class="cta" href={localizedPath(locale, '/cotizar')}>
+        {t(locale, 'nav.quote')}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="tiles">
+        <div class="tile">
+          <Dashboard />
+        </div>
+        <div class="tile dark">
+          <Portal />
+        </div>
+        <div class="tile">
+          <Phone />
+        </div>
+        <div class="tile">
+          <Dashboard />
+        </div>
+        <div class="tile">
+          <Phone />
+        </div>
+        <div class="tile dark">
+          <Portal />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .standard {
+    position: relative;
+    overflow: hidden;
+  }
+  .inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    min-height: min(52rem, 100svh);
+    padding-block: clamp(5rem, 10vw, 7rem);
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 30rem;
+  }
+  .copy p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  .cta {
+    display: inline-flex;
+    gap: 0.6rem;
+    justify-self: start;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 99px;
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: translate 0.3s var(--ease-out);
+  }
+  .cta:hover {
+    translate: 0 -2px;
+  }
+  .wall {
+    position: relative;
+    height: 24rem;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow: hidden;
+  }
+  .tiles {
+    position: absolute;
+    inset: -20% -40% -20% -10%;
+    display: grid;
+    grid-template-columns: repeat(3, 15rem);
+    gap: 1.25rem;
+    align-content: center;
+    transform: rotate(calc(var(--brand-angle) * -1)) skewX(12deg);
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: var(--color-paper);
+    box-shadow: 0 40px 60px -30px rgb(11 11 11 / 0.45);
+  }
+  .tile > :global(*) {
+    width: 100%;
+  }
+  .tile.dark {
+    background: var(--color-ink);
+  }
+  .tile:nth-child(3n + 2) {
+    translate: 0 3rem;
+  }
+  @media (min-width: 1024px) {
+    .wall {
+      position: absolute;
+      inset: 0 0 0 42%;
+      height: auto;
+      margin: 0;
+      mask-image: linear-gradient(90deg, transparent, black 18%);
+    }
+    .tiles {
+      inset: -25% -30% -25% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+  }
+</style>

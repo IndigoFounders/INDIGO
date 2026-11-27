@@ -28,11 +28,11 @@
   a {
     padding: 0.4rem 0.6rem;
     border-radius: 999px;
-    color: var(--text-dim);
+    color: var(--color-text-dim);
     text-decoration: none;
   }
   a[aria-current='true'] {
-    background: var(--gold);
-    color: var(--ink);
+    background: var(--color-text);
+    color: var(--color-ink);
   }
 </style>

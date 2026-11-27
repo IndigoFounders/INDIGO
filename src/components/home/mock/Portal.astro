@@ -1,0 +1,110 @@
+---
+// Mockup decorativo del portal de seguimiento: código, fases y avance.
+---
+
+<div class="portal" aria-hidden="true">
+  <div class="code">
+    <span>IND-7Q4K-2M</span>
+    <b></b>
+  </div>
+  <div class="bar">
+    <span></span>
+  </div>
+  <ol>
+    <li class="done">
+      <i></i>
+      <span></span>
+    </li>
+    <li class="done">
+      <i></i>
+      <span></span>
+    </li>
+    <li class="now">
+      <i></i>
+      <span></span>
+    </li>
+    <li>
+      <i></i>
+      <span></span>
+    </li>
+    <li>
+      <i></i>
+      <span></span>
+    </li>
+  </ol>
+</div>
+
+<style>
+  .portal {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.4rem;
+    border-radius: 0.9rem;
+    background: var(--color-ink);
+    color: var(--color-text);
+    box-shadow: 0 30px 60px -30px rgb(11 11 11 / 0.55);
+  }
+  .code {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 500 0.8rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+  .code b {
+    width: 2.4rem;
+    height: 0.9rem;
+    border-radius: 99px;
+    background: var(--color-accent);
+  }
+  .bar {
+    height: 0.35rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .bar span {
+    display: block;
+    width: 52%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+  ol {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 0.75rem 1fr;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  li i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid rgb(255 255 255 / 0.25);
+    border-radius: 50%;
+  }
+  li span {
+    height: 0.4rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  li:nth-child(2) span {
+    width: 70%;
+  }
+  li:nth-child(4) span {
+    width: 55%;
+  }
+  .done i {
+    border-color: var(--color-text);
+    background: var(--color-text);
+  }
+  .now i {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgb(255 90 31 / 0.2);
+  }
+</style>

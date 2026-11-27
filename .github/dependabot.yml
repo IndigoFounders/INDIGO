@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # @astrojs/check aún no acepta TypeScript 7 (npm ci falla por peer dependency).
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Los tipos de Node siguen la versión mayor que usamos (22, ver .nvmrc).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       astro:
         patterns: ['astro', '@astrojs/*']

@@ -29,6 +29,8 @@ npm run dev            # http://localhost:4321 (redirige a /es/ o /en/)
 ```text
 src/
   i18n/         Diccionarios ES/EN y utilidades de idioma
+  lib/          Lógica pura (marca: colores y SVG del logo)
+  components/hero/  Campo de partículas del hero (Three.js)
   components/   Componentes Astro y Svelte (con sus pruebas al lado)
   layouts/      Layout base
   pages/        /es, /en y la raíz que elige idioma
@@ -37,7 +39,8 @@ supabase/       Configuración local y migraciones
 tests/
   e2e/          Playwright
   integration/  Supabase local
-brand/legacy/   Logos de la versión anterior (no se publican)
+brand/legacy/   Logos de la versión anterior (no se publican; el wordmark blanco se reutiliza)
+scripts/        Generador de recursos de marca
 .github/        CI/CD y agentes
 ```
 

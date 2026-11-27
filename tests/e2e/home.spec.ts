@@ -1,23 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const [locale, tagline, quote] of [
-  ['es', 'Ingeniería con criterio. Software con propósito.', 'Cotizar proyecto'],
-  ['en', 'Engineering with judgment. Software with purpose.', 'Get a quote'],
+for (const [locale, title, quote] of [
+  ['es', 'Software con propósito.', 'Cotizar proyecto'],
+  ['en', 'Software with purpose.', 'Get a quote'],
 ] as const) {
   test(`la home responde en /${locale}`, async ({ page }) => {
     const response = await page.goto(`/${locale}/`);
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(tagline);
-    await expect(page.getByRole('link', { name: quote })).toHaveAttribute(
-      'href',
-      `/${locale}/cotizar`,
-    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    const quoteLinks = page.getByRole('link', { name: quote });
+    await expect(quoteLinks.first()).toHaveAttribute('href', `/${locale}/cotizar`);
   });
 
   test(`/${locale} cumple WCAG A/AA`, async ({ page }) => {
     await page.goto(`/${locale}/`);
+    // Recorre la página como un visitante para que cada sección termine de aparecer.
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y <= height; y += 500) await page.mouse.wheel(0, 500);
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('[data-reveal]')].every((el) => el.classList.contains('is-in')),
+    );
+    await page.waitForTimeout(1000);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(results.violations).toEqual([]);
   });

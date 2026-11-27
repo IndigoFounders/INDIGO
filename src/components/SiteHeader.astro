@@ -1,0 +1,109 @@
+---
+import { localizedPath, t, type Locale } from '../i18n';
+import { markSvg } from '../lib/brand';
+import LanguageSwitch from './LanguageSwitch.svelte';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const home = localizedPath(locale, '/');
+const links = [
+  ['nav.services', '#servicios'],
+  ['nav.work', '#trabajo'],
+  ['nav.process', '#proceso'],
+  ['nav.team', '#equipo'],
+] as const;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href={home} class="brand" aria-label={t(locale, 'nav.home')}>
+      <span class="mark" set:html={markSvg({ idPrefix: 'hdr' })} />
+      <img src="/brand/indigo-wordmark.webp" alt="" width="2840" height="356" class="wordmark" />
+    </a>
+    <nav aria-label={t(locale, 'nav.main')} class="links">
+      {links.map(([key, hash]) => (
+        <a href={`${home}${hash}`}>{t(locale, key)}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <LanguageSwitch locale={locale} path={path} />
+      <a href={localizedPath(locale, '/cotizar')} class="cta">
+        {t(locale, 'nav.quote')}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgb(5 5 5 / 0.86);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .mark :global(svg) {
+    display: block;
+    width: auto;
+    height: 1.75rem;
+  }
+  .wordmark {
+    width: auto;
+    height: 0.8rem;
+  }
+  .links {
+    display: none;
+    gap: 2rem;
+    font-size: 0.875rem;
+  }
+  .links a {
+    color: var(--color-text-dim);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+  }
+  .links a:hover {
+    color: var(--color-text);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .cta {
+    display: none;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  @media (min-width: 640px) {
+    .cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 960px) {
+    .links {
+      display: flex;
+    }
+  }
+</style>

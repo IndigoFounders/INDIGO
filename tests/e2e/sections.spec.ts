@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+
+test('la home cuenta la historia completa, sección por sección', async ({ page }) => {
+  await page.goto('/es/');
+  for (const name of [
+    'Seis disciplinas. Un equipo.',
+    'Ideas que ya se pueden ver.',
+    'De la idea al lanzamiento.',
+    'Un proceso sin cajas negras.',
+    'Por qué nos eligen.',
+    'Un equipo. Un estándar.',
+    'Cuatro fundadores. Un mismo criterio.',
+    '¿Empezamos?',
+  ]) {
+    await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+  }
+});
+
+test('las disciplinas se abren para ver el detalle', async ({ page }) => {
+  await page.goto('/es/');
+  const services = page.getByRole('region', { name: 'Seis disciplinas. Un equipo.' });
+  const web = services.getByRole('group').filter({ hasText: 'Desarrollo web' });
+  await expect(services.getByRole('group')).toHaveCount(6);
+  await expect(web.getByText('Sitios y plataformas web rápidos')).toBeHidden();
+  await web.getByText('Desarrollo web').click();
+  await expect(web.getByText('Sitios y plataformas web rápidos')).toBeVisible();
+});
+
+test('el proceso tiene cinco etapas en orden', async ({ page }) => {
+  await page.goto('/es/');
+  const steps = page.getByRole('list', { name: 'Etapas del proceso' }).getByRole('listitem');
+  await expect(steps).toHaveCount(5);
+  await expect(steps.first()).toContainText('Descubrimiento');
+  await expect(steps.last()).toContainText('Entrega');
+});
+
+test('los conceptos de trabajo se presentan como conceptos, no como clientes', async ({ page }) => {
+  await page.goto('/es/');
+  const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
+  await expect(work.getByRole('article')).toHaveCount(3);
+  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(3);
+});
+
+test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {
+  await page.goto('/en/');
+  const hub = page.getByRole('region', { name: 'Shall we start?' });
+  await expect(hub.getByRole('link', { name: /Start a project/ })).toHaveAttribute(
+    'href',
+    '/en/cotizar',
+  );
+  await expect(hub.getByRole('link', { name: /Track my project/ })).toHaveAttribute(
+    'href',
+    '/en/seguimiento',
+  );
+});
+
+test('el menú lleva a cada sección', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/es/');
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  for (const [name, hash] of [
+    ['Servicios', '#servicios'],
+    ['Trabajo', '#trabajo'],
+    ['Proceso', '#proceso'],
+    ['Equipo', '#equipo'],
+  ] as const) {
+    await expect(nav.getByRole('link', { name })).toHaveAttribute('href', `/es/${hash}`);
+    await expect(page.locator(hash)).toHaveCount(1);
+  }
+});

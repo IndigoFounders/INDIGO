@@ -12,8 +12,9 @@ const people = [
 ---
 
 <section id="equipo" class="team wrap" aria-labelledby="team-title">
-  <div>
+  <div class="intro">
     <SectionTitle id="team-title" title={t(locale, 'team.title')} />
+    <p class="lede">{t(locale, 'team.lede')}</p>
   </div>
   <ul class="people">
     {people.map(([id, initials]) => (

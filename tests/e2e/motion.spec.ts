@@ -60,3 +60,14 @@ test('el texto seleccionado usa el naranja de la marca', async ({ page }) => {
     .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
   expect(bg).toBe('rgb(255, 90, 31)');
 });
+
+test('la selección se ve también sobre las superficies naranjas', async ({ page }) => {
+  await page.goto('/es/');
+  for (const selector of ['.on-accent p', '.path.primary .text']) {
+    const bg = await page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
+    expect(bg, selector).not.toBe('rgb(255, 90, 31)');
+  }
+});

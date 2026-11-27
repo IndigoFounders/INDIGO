@@ -65,6 +65,12 @@
     background: var(--color-accent);
     color: var(--color-ink);
   }
+  /* Sobre naranja, la selección naranja no se vería: se invierte. */
+  .on-accent ::selection,
+  .on-accent::selection {
+    background: var(--color-ink);
+    color: var(--color-accent);
+  }
   a {
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;

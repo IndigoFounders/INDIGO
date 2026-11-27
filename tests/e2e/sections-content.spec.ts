@@ -73,6 +73,9 @@ test('cada fundador muestra su enfoque', async ({ page }) => {
   await expect(
     team.getByText('Arquitectura, infraestructura y supervisión técnica.'),
   ).toBeVisible();
+  await expect(
+    team.getByText('Quienes lideran INDIGO y acompañan cada proyecto de principio a fin.'),
+  ).toBeVisible();
 });
 
 test('las preguntas frecuentes se responden al abrirlas', async ({ page }) => {

@@ -90,6 +90,7 @@ const paths = [
     background: var(--color-ink-raised);
     transition:
       translate 0.3s var(--ease-out),
+      scale 0.16s var(--ease-out),
       border-color 0.3s var(--ease-out),
       box-shadow 0.3s var(--ease-out);
   }
@@ -106,6 +107,10 @@ const paths = [
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
+  }
+  .primary ::selection {
+    background: var(--color-ink);
+    color: var(--color-accent);
   }
   .primary .surface {
     border-color: transparent;

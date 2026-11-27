@@ -126,7 +126,7 @@ const stops = t(locale, 'purpose.route').split(' · ');
   li.here::before {
     border-color: transparent;
     background: var(--color-accent);
-    box-shadow: 0 0 0 6px rgb(255 90 31 / 0.18);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 18%, transparent);
   }
   @media (min-width: 900px) {
     ol {

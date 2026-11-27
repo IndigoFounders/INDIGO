@@ -112,6 +112,10 @@ const links = sectionLinks;
       color-mix(in srgb, var(--color-text) 55%, transparent),
       transparent 70%
     );
+    -webkit-mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
     mask:
       linear-gradient(white 0 0) content-box exclude,
       linear-gradient(white 0 0);

@@ -57,16 +57,6 @@ const wordsEnd = 120 + words.length * step;
   </a>
 </section>
 
-<script>
-  // Marca el fin de la entrada (una sola vez por carga) para que el resto pueda reaccionar.
-  const root = document.documentElement;
-  const items = [...document.querySelectorAll<HTMLElement>('.hero [data-enter]')];
-  const done = () => root.setAttribute('data-entered', 'true');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !items.length) done();
-  else
-    Promise.all(items.flatMap((el) => el.getAnimations().map((a) => a.finished))).then(done, done);
-</script>
-
 <style>
   .hero {
     position: relative;

@@ -61,6 +61,19 @@
     scrollbar-color: var(--color-text-faint) var(--color-ink);
     scrollbar-width: thin;
   }
+  /* Los anclas de sección no quedan bajo la barra flotante. */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  /* Red de seguridad: con movimiento reducido, hover y pulsación solo cambian color y
+     opacidad; nada se desplaza ni escala. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    }
+  }
   ::selection {
     background: var(--color-accent);
     color: var(--color-ink);

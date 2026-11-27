@@ -15,7 +15,14 @@ test('el hero entra una sola vez al cargar y queda quieto', async ({ page }) => 
   await page.goto('/es/');
   const items = page.locator('.hero [data-enter]');
   expect(await items.count()).toBeGreaterThanOrEqual(4);
-  await expect(page.locator('html')).toHaveAttribute('data-entered', 'true', { timeout: 4000 });
+  // Espera a que terminen las animaciones de entrada del hero.
+  await page.evaluate(() =>
+    Promise.all(
+      [...document.querySelectorAll('.hero [data-enter]')].flatMap((el) =>
+        el.getAnimations().map((a) => a.finished),
+      ),
+    ),
+  );
   for (const o of await effectiveOpacity(page, '.hero [data-enter]')) expect(o).toBe(1);
 });
 
@@ -70,4 +77,18 @@ test('la selección se ve también sobre las superficies naranjas', async ({ pag
       .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
     expect(bg, selector).not.toBe('rgb(255, 90, 31)');
   }
+});
+
+test('con movimiento reducido, hover y pulsación no desplazan ni escalan', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/es/');
+  for (const selector of ['.nudge', '.site-header .cta', '.link-draw', '.services .quote']) {
+    const property = await page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionProperty);
+    expect(property, selector).not.toMatch(/translate|scale|transform|background-size/);
+  }
+  await context.close();
 });

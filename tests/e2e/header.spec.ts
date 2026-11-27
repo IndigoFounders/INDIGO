@@ -50,3 +50,20 @@ test('un enlace del menú móvil cierra el panel, libera el scroll y llega a la 
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
   await expect(page.locator('#equipo')).toBeInViewport();
 });
+
+test('al saltar a una sección, su inicio no queda bajo la barra flotante', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'en móvil los enlaces viven en el menú');
+  await page.goto('/es/');
+  await page
+    .getByRole('navigation', { name: 'Principal' })
+    .getByRole('link', { name: 'Equipo' })
+    .click();
+  await expect(page.locator('#equipo')).toBeInViewport();
+  const bar = (await page.locator('.site-header .bar').boundingBox())!;
+  await expect
+    .poll(async () => (await page.locator('#equipo').boundingBox())!.y)
+    .toBeGreaterThanOrEqual(bar.y + bar.height);
+});

@@ -64,13 +64,13 @@
   }
   [data-variant='ghost'] {
     border: 1px solid var(--line-strong);
-    background: rgb(255 255 255 / 0.03);
+    background: color-mix(in srgb, var(--color-text) 3%, transparent);
     color: var(--color-text);
     backdrop-filter: blur(12px);
   }
   [data-variant='ghost']:hover:not(:disabled) {
-    border-color: rgb(255 255 255 / 0.4);
-    background: rgb(255 255 255 / 0.08);
+    border-color: color-mix(in srgb, var(--color-text) 40%, transparent);
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
     .btn {

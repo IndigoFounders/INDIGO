@@ -100,7 +100,7 @@ const paths = [
     inset: 0;
     background: radial-gradient(
       28rem circle at var(--x) var(--y),
-      rgb(255 255 255 / 0.07),
+      color-mix(in srgb, var(--color-text) 7%, transparent),
       transparent 60%
     );
     content: '';
@@ -120,7 +120,7 @@ const paths = [
   .primary .surface::before {
     background: radial-gradient(
       26rem circle at var(--x) var(--y),
-      rgb(255 255 255 / 0.28),
+      color-mix(in srgb, var(--color-text) 28%, transparent),
       transparent 60%
     );
   }
@@ -161,7 +161,7 @@ const paths = [
     .path:hover .surface {
       translate: 0 -2px;
       border-color: var(--line-strong);
-      box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+      box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-ink) 80%, transparent);
     }
     .path:hover .surface::before {
       opacity: 1;

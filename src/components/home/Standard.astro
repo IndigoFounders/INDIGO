@@ -92,7 +92,7 @@ const { locale } = Astro.props as { locale: Locale };
     display: grid;
     gap: 0.2rem;
     padding-top: 1rem;
-    border-top: 1px solid rgb(5 5 5 / 0.25);
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
   }
   .commitments strong {
     font-weight: 600;
@@ -122,7 +122,7 @@ const { locale } = Astro.props as { locale: Locale };
   }
   @media (hover: hover) and (pointer: fine) {
     .cta:hover {
-      box-shadow: 0 14px 30px -14px rgb(5 5 5 / 0.7);
+      box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--color-ink) 70%, transparent);
     }
   }
   .wall {
@@ -169,7 +169,7 @@ const { locale } = Astro.props as { locale: Locale };
     padding: 1rem;
     border-radius: 1rem;
     background: var(--color-paper);
-    box-shadow: 0 40px 60px -30px rgb(11 11 11 / 0.45);
+    box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--color-paper-ink) 45%, transparent);
   }
   .tile > :global(*) {
     width: 100%;

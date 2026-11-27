@@ -28,7 +28,7 @@ test.describe('menú móvil', () => {
   });
 });
 
-test('cada disciplina explica qué incluye y lleva a cotizar ese servicio', async ({ page }) => {
+test('cada disciplina explica qué incluye y lleva a cotizar', async ({ page }) => {
   await page.goto('/es/');
   const web = page
     .getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' })
@@ -39,7 +39,7 @@ test('cada disciplina explica qué incluye y lleva a cotizar ese servicio', asyn
   await expect(web.getByRole('list', { name: 'Qué incluye' }).getByRole('listitem')).toHaveCount(4);
   await expect(web.getByRole('link', { name: 'Cotizar Desarrollo web' })).toHaveAttribute(
     'href',
-    '/es/cotizar?servicio=web',
+    '/es/cotizar',
   );
 });
 

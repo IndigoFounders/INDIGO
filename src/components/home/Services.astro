@@ -52,7 +52,7 @@ const stats = [
               ))}
           </ul>
           <p class="mtags">{t(locale, `services.${id}.tags`)}</p>
-          <a class="quote" href={`${localizedPath(locale, '/cotizar')}?servicio=${id}`}>
+          <a class="quote" href={localizedPath(locale, '/cotizar')}>
             {t(locale, 'services.cta')} {t(locale, `services.${id}.title`)}
             <Arrow class="nudge" />
           </a>

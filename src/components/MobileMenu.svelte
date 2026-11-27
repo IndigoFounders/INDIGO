@@ -36,7 +36,7 @@
     tick().then(() => panel?.querySelector('a')?.focus());
 
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close(true);
-    // A 960 px el menú se oculta por CSS: si sigue abierto, la página queda sin scroll.
+    // A 960 px el menú se oculta por CSS (mismo corte que en SiteHeader.astro): si sigue abierto, la página queda sin scroll.
     const desktop = matchMedia('(min-width: 960px)');
     const onWide = (e: { matches: boolean }) => e.matches && close();
     addEventListener('keydown', onKey);

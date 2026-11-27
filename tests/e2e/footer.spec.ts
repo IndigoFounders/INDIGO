@@ -5,7 +5,7 @@ test('el pie muestra marca, redes, enlaces y firma', async ({ page }) => {
   const footer = page.getByRole('contentinfo');
   await expect(footer.getByText('Software con propósito.', { exact: false })).toBeVisible();
 
-  const instagram = footer.getByRole('link', { name: 'INDIGO en Instagram' });
+  const instagram = footer.getByRole('link', { name: 'INDIGO en Instagram (se abre en una pestaña nueva)' });
   await expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/indigo_dev_bo/');
   await expect(instagram).toHaveAttribute('rel', /noopener/);
 

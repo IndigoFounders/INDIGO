@@ -1,46 +1,50 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
- * Tokens de interfaz INDIGO 2.0: negro, blanco cálido y un solo acento (naranja señal).
- * El acento sale de la paleta activa en src/lib/brand.ts y se usa poco: un elemento fuerte por
- * pantalla. Componentes y páginas usan estos tokens, nunca colores en hex.
+ * Tokens de INDIGO, dirección «Monolito»: blanco y negro absoluto, sin tono. El brillo lo ponen
+ * las partículas; la jerarquía, la escala de los titulares condensados. Componentes y páginas
+ * usan estos tokens, nunca colores en hex. (Los nombres se mantienen: «accent» es el blanco.)
  */
 @theme {
-  --color-ink: #050505;
-  --color-ink-raised: #0c0c0d;
-  --color-ink-line: #1c1a16;
-  --color-text: #f4f1ea;
-  --color-text-dim: #9a968c;
-  --color-text-faint: #5e5b55;
-  --color-accent: #ff5a1f;
-  --color-accent-light: #ff7a45;
-  /* Naranja oscuro para texto pequeño sobre fondo claro (contraste AA). */
-  --color-accent-deep: #b23a0d;
-  /* Secciones claras («papel»): el ritmo oscuro / claro / color de la página. */
-  --color-paper: #f1efea;
-  --color-paper-raised: #fbfaf7;
-  --color-paper-line: #dedad2;
-  --color-paper-ink: #0b0b0b;
-  --color-paper-dim: #57544e;
+  --color-ink: #000000;
+  --color-ink-raised: #0d0d0d;
+  --color-ink-line: #1f1f1f;
+  --color-text: #ffffff;
+  --color-text-dim: #9a9a9a;
+  --color-text-faint: #5c5c5c;
+  --color-accent: #ffffff;
+  --color-accent-light: #e6e6e6;
+  /* Texto pequeño sobre fondo claro (contraste AA). */
+  --color-accent-deep: #000000;
+  /* Secciones claras: el contrapunto blanco del ritmo negro. */
+  --color-paper: #f4f4f4;
+  --color-paper-raised: #ffffff;
+  --color-paper-line: #dddddd;
+  --color-paper-ink: #000000;
+  --color-paper-dim: #555555;
   --color-danger: #ff4d6a;
 
-  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Curvas firmes: entrar rápido y frenar suave; nunca ease-in en interfaz. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
   color-scheme: dark;
-  --line: rgb(244 241 234 / 0.1);
-  --line-strong: rgb(244 241 234 / 0.18);
-  /* Pendiente de los planos del logo: 1:2 (≈26,57°). Firma del sistema visual. */
+  --line: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-text) 22%, transparent);
+  /* Vidrio gris translúcido (botón secundario, barra al hacer scroll). */
+  --glass: color-mix(in srgb, var(--color-text) 12%, transparent);
+  /* Pendiente de los planos del logo: 1:2 (≈26,57°). */
   --brand-angle: 26.565deg;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
 @layer base {
@@ -48,13 +52,65 @@
     background: var(--color-ink);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-variation-settings: 'wdth' 100;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  :root {
+    /* Permite animar la altura de los acordeones hasta «auto». */
+    interpolate-size: allow-keywords;
+    caret-color: var(--color-accent);
+    accent-color: var(--color-accent);
+    scrollbar-color: var(--color-text-faint) var(--color-ink);
+    scrollbar-width: thin;
+  }
+  /* Los anclas de sección no quedan bajo la barra flotante. */
+  html {
+    scroll-padding-top: 5.5rem;
+    /* Al bloquear el scroll con el menú abierto, la página no salta. */
+    scrollbar-gutter: stable;
+  }
+  /* Red de seguridad: con movimiento reducido no se anima ningún desplazamiento ni escala;
+     los estados de hover y pulsación cambian al instante y solo se funden color y opacidad. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    }
+  }
   ::selection {
-    background: var(--color-text);
+    background: var(--color-accent);
     color: var(--color-ink);
+  }
+  /* Sobre naranja, la selección naranja no se vería: se invierte. */
+  .on-paper ::selection,
+  .on-paper::selection,
+  .on-accent ::selection,
+  .on-accent::selection {
+    background: var(--color-ink);
+    color: var(--color-text);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  /* Acordeones (<details>): la altura se abre con la curva de la marca. */
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    /* Deja sitio al anillo de foco (2 px + 3 px) de lo que hay dentro. */
+    overflow-clip-margin: 0.5rem;
+    transition:
+      height 0.32s var(--ease-out),
+      content-visibility 0.32s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
   }
   :focus-visible {
     outline: 2px solid var(--color-text);
@@ -63,40 +119,110 @@
 }
 
 @layer utilities {
-  /* Titulares: Archivo expandido, como el wordmark. */
+  /* Titulares: condensados, en mayúsculas, muy pesados. */
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings: 'wdth' 125;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
   }
   /* Sección clara: invierte texto, líneas y foco. */
   .on-paper {
     background: var(--color-paper);
     color: var(--color-paper-ink);
-    --line: rgb(11 11 11 / 0.1);
-    --line-strong: rgb(11 11 11 / 0.2);
+    --line: color-mix(in srgb, var(--color-paper-ink) 10%, transparent);
+    --line-strong: color-mix(in srgb, var(--color-paper-ink) 20%, transparent);
   }
   .on-paper :focus-visible,
   .on-accent :focus-visible {
     outline-color: var(--color-paper-ink);
   }
+  /* Bloque blanco puro a sangre: el golpe de contraste de la página. */
   .on-accent {
-    background: var(--color-accent);
-    color: var(--color-ink);
+    background: var(--color-paper-raised);
+    color: var(--color-paper-ink);
+    --line: color-mix(in srgb, var(--color-paper-ink) 12%, transparent);
+    --line-strong: color-mix(in srgb, var(--color-paper-ink) 25%, transparent);
   }
-  .js-reveal [data-reveal] {
-    transition:
-      opacity 0.9s var(--ease-out),
-      translate 0.9s var(--ease-out);
+  /* Flecha de un enlace: avanza 3 px cuando el cursor está encima del enlace. */
+  .nudge {
+    transition: translate 0.25s var(--ease-out);
   }
-  .js-reveal [data-reveal]:not(.is-in) {
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .nudge {
+      translate: 3px 0;
+    }
+  }
+  /*
+   * Superficie de vidrio oscuro con foco de luz: un brillo suave que sigue al cursor y un borde
+   * que se enciende en naranja cerca de él. Va con [data-spotlight] (src/scripts/spotlight.ts).
+   */
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::before,
+  .spot::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    content: '';
     opacity: 0;
-    translate: 0 2rem;
+    transition: opacity 0.35s var(--ease-out);
+    pointer-events: none;
+  }
+  .spot::before {
+    background: radial-gradient(
+      24rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-text) 6%, transparent),
+      transparent 65%
+    );
+  }
+  .spot::after {
+    z-index: 0;
+    padding: 1px;
+    background: radial-gradient(
+      14rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-text) 70%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(black 0 0) content-box exclude,
+      linear-gradient(black 0 0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spot:hover::before,
+    .spot:hover::after {
+      opacity: 1;
+    }
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Subrayado que se dibuja de izquierda a derecha al pasar el cursor. */
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    text-decoration: none;
+    transition: background-size 0.3s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover {
+      background-size: 100% 1px;
+    }
   }
   .wrap {
     width: 100%;
-    max-width: 80rem;
+    max-width: 90rem;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
+}
+
+/* Sobre las superficies claras, el botón principal se invierte: negro con texto blanco.
+   Fuera de @layer para ganarle al estilo con ámbito del componente. */
+.on-paper .btn[data-variant='primary'],
+.on-accent .btn[data-variant='primary'] {
+  background: var(--color-paper-ink);
+  color: var(--color-paper-raised);
 }

@@ -9,7 +9,7 @@ const { locale } = Astro.props as { locale: Locale };
 const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
 ---
 
-<section id="proposito" class="why on-paper" aria-labelledby="why-title">
+<section id="por-que" class="why on-paper" aria-labelledby="why-title">
   <div class="wrap inner">
     <figure class="side before" aria-hidden="true">
       <figcaption>{t(locale, 'why.before')}</figcaption>
@@ -19,16 +19,11 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
       </svg>
     </figure>
 
-    <div class="center" data-reveal>
-      <SectionTitle
-        id="why-title"
-        eyebrow={t(locale, 'why.eyebrow')}
-        title={t(locale, 'why.title')}
-      />
+    <div class="center">
+      <SectionTitle id="why-title" title={t(locale, 'why.title')} />
       <ol class="reasons">
-        {reasons.map((id, i) => (
+        {reasons.map((id) => (
           <li>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{t(locale, `why.${id}.title`)}</h3>
             <p>{t(locale, `why.${id}.text`)}</p>
           </li>
@@ -36,12 +31,39 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
       </ol>
     </div>
 
-    <figure class="side after" aria-hidden="true">
+    <figure class="side after" aria-hidden="true" data-assemble>
       <figcaption>{t(locale, 'why.after')}</figcaption>
       <Fragment set:html={markSvg({ idPrefix: 'why' })} />
     </figure>
   </div>
 </section>
+
+<script>
+  // Momento de la sección: con el scroll, el logo armado gira en 3D hasta quedar de frente.
+  import { sectionProgress } from '../../lib/scrollLight';
+
+  const el = document.querySelector<HTMLElement>('[data-assemble]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-assemble');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const p = sectionProgress(el.getBoundingClientRect(), innerHeight * 0.9);
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>
 
 <style>
   .why {
@@ -73,10 +95,6 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
     display: grid;
     gap: 0.35rem;
   }
-  .num {
-    color: var(--color-accent-deep);
-    font: 500 0.75rem/1 var(--font-mono);
-  }
   h3 {
     margin: 0;
     font-size: 1.15rem;
@@ -94,7 +112,7 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
   }
   figcaption {
     color: var(--color-paper-dim);
-    font: 500 0.72rem/1.4 var(--font-mono);
+    font: 600 0.72rem/1.4 var(--font-sans);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -108,8 +126,20 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
     stroke-dasharray: 6 6;
   }
   .after {
+    --p: 1;
     justify-items: end;
     text-align: right;
+    perspective: 900px;
+  }
+  /* Gira desde tres cuartos hasta quedar de frente; la sombra se asienta con él. */
+  :global(.js-assemble) .after :global(svg) {
+    transform: rotateY(calc((1 - var(--p)) * -48deg)) rotateX(calc((1 - var(--p)) * 14deg))
+      translateY(calc((1 - var(--p)) * 2.5rem));
+    filter: drop-shadow(
+      calc((1 - var(--p)) * 2.2rem) 1.6rem 1.8rem
+        color-mix(in srgb, var(--color-accent-deep) calc(18% + var(--p) * 14%), transparent)
+    );
+    will-change: transform;
   }
   @media (min-width: 1024px) {
     .inner {

@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const [locale, title, quote] of [
-  ['es', 'Software con propósito.', 'Cotizar proyecto'],
-  ['en', 'Software with purpose.', 'Get a quote'],
+  ['es', 'Construimos lo que imaginas', 'Cotizar proyecto'],
+  ['en', 'We build what you imagine', 'Get a quote'],
 ] as const) {
   test(`la home responde en /${locale}`, async ({ page }) => {
     const response = await page.goto(`/${locale}/`);
@@ -16,12 +16,9 @@ for (const [locale, title, quote] of [
 
   test(`/${locale} cumple WCAG A/AA`, async ({ page }) => {
     await page.goto(`/${locale}/`);
-    // Recorre la página como un visitante para que cada sección termine de aparecer.
+    // Recorre la página como un visitante (la línea del proceso y las palabras reaccionan al scroll).
     const height = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y <= height; y += 500) await page.mouse.wheel(0, 500);
-    await page.waitForFunction(() =>
-      [...document.querySelectorAll('[data-reveal]')].every((el) => el.classList.contains('is-in')),
-    );
     await page.waitForTimeout(1000);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(results.violations).toEqual([]);

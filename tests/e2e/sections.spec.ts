@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test';
 test('la home cuenta la historia completa, sección por sección', async ({ page }) => {
   await page.goto('/es/');
   for (const name of [
-    'Seis disciplinas. Un equipo.',
+    'Seis disciplinas bajo un mismo techo.',
     'Ideas que ya se pueden ver.',
     'De la idea al lanzamiento.',
     'Un proceso sin cajas negras.',
     'Por qué nos eligen.',
     'Un equipo. Un estándar.',
-    'Cuatro fundadores. Un mismo criterio.',
+    'Cuatro fundadores con un mismo criterio.',
     '¿Empezamos?',
   ]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
@@ -18,11 +18,11 @@ test('la home cuenta la historia completa, sección por sección', async ({ page
 
 test('las disciplinas se abren para ver el detalle', async ({ page }) => {
   await page.goto('/es/');
-  const services = page.getByRole('region', { name: 'Seis disciplinas. Un equipo.' });
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
   const web = services.getByRole('group').filter({ hasText: 'Desarrollo web' });
   await expect(services.getByRole('group')).toHaveCount(6);
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeHidden();
-  await web.getByText('Desarrollo web').click();
+  await web.getByText('Desarrollo web', { exact: true }).click();
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeVisible();
 });
 
@@ -34,11 +34,31 @@ test('el proceso tiene cinco etapas en orden', async ({ page }) => {
   await expect(steps.last()).toContainText('Entrega');
 });
 
-test('los conceptos de trabajo se presentan como conceptos, no como clientes', async ({ page }) => {
+test('el trabajo muestra el sitio real del cliente en una ventana de Safari', async ({ page }) => {
   await page.goto('/es/');
   const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
-  await expect(work.getByRole('article')).toHaveCount(3);
-  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(3);
+  await expect(work.getByRole('article')).toHaveCount(1);
+  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(0);
+  const client = work.getByRole('article');
+  await expect(client.getByRole('heading', { name: 'APEX IP Innovation Corp' })).toBeVisible();
+  await expect(client.getByText('Cliente', { exact: true })).toBeVisible();
+  // La ventana imita Safari de macOS: barra con semáforo, campo de dirección y la página.
+  const safari = client.locator('.safari');
+  await expect(safari).toBeVisible();
+  await expect(safari.locator('.lights i')).toHaveCount(3);
+  await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
+  // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
+  // sin barras grises de relleno.
+  // Safari de macOS actual: una sola fila, con las pestañas dentro del campo de dirección.
+  await expect(safari.locator('.address .tab')).toHaveCount(2);
+  await expect(safari.locator('.address .tab.active')).toContainText('apex-ip-innovation-corp');
+  await expect(safari.locator('.address .tab:not(.active)')).toContainText('APEX IP Innovation');
+  await expect(safari.locator('.bar')).toHaveCount(0);
+  await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
+  const link = client.getByRole('link', { name: /Ver el sitio/ });
+  await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
 });
 
 test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {
@@ -60,6 +80,7 @@ test('el menú lleva a cada sección', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Principal' });
   for (const [name, hash] of [
     ['Servicios', '#servicios'],
+    ['Propósito', '#proposito'],
     ['Trabajo', '#trabajo'],
     ['Proceso', '#proceso'],
     ['Equipo', '#equipo'],
@@ -67,4 +88,31 @@ test('el menú lleva a cada sección', async ({ page }) => {
     await expect(nav.getByRole('link', { name })).toHaveAttribute('href', `/es/${hash}`);
     await expect(page.locator(hash)).toHaveCount(1);
   }
+});
+
+test('las secciones sin etiqueta no muestran un punto naranja huérfano', async ({ page }) => {
+  await page.goto('/es/');
+  for (const id of ['#servicios', '#trabajo', '#equipo']) {
+    await expect(page.locator(`${id} .head .eyebrow`), id).toHaveCount(0);
+  }
+  // La que sí la tiene la sigue mostrando.
+  await expect(page.locator('.standard .head .eyebrow')).toHaveCount(1);
+});
+
+test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) => {
+  await page.goto('/es/');
+  await expect(page.locator('main .phone')).toHaveCount(0);
+  await expect(page.locator('main .device')).toHaveCount(0);
+});
+
+test('las disciplinas son una lista a todo el ancho, sin números de adorno', async ({ page }) => {
+  await page.goto('/es/');
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
+  const groups = services.getByRole('group');
+  const widths = await groups.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().width),
+  );
+  const list = await groups.first().evaluate((el) => el.parentElement!.clientWidth);
+  for (const w of widths) expect(w).toBeGreaterThan(list * 0.98);
+  await expect(groups.filter({ hasText: /\b0[1-6]\b/ })).toHaveCount(0);
 });

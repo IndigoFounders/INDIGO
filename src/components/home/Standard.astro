@@ -1,9 +1,9 @@
 ---
-// Bloque naranja a pantalla completa: el estándar, con mockups inclinados al ángulo de la marca.
+// Bloque blanco a pantalla completa: el estándar, con portales de seguimiento inclinados al
+// ángulo de la marca.
 import { localizedPath, t, type Locale } from '../../i18n';
-import Dashboard from './mock/Dashboard.astro';
-import Phone from './mock/Phone.astro';
 import Portal from './mock/Portal.astro';
+import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -11,36 +11,44 @@ const { locale } = Astro.props as { locale: Locale };
 
 <section class="standard on-accent" aria-labelledby="standard-title">
   <div class="wrap inner">
-    <div class="copy" data-reveal>
+    <div class="copy">
       <SectionTitle
         id="standard-title"
         eyebrow={t(locale, 'standard.eyebrow')}
         title={t(locale, 'standard.title')}
       />
       <p>{t(locale, 'standard.text')}</p>
+      <ul class="commitments" aria-label={t(locale, 'standard.label')}>
+        {(['tested', 'accessible', 'fast'] as const).map((id) => (
+          <li>
+            <strong>{t(locale, `standard.${id}.title`)}</strong>
+            <span>{t(locale, `standard.${id}.text`)}</span>
+          </li>
+        ))}
+      </ul>
       <a class="cta" href={localizedPath(locale, '/cotizar')}>
         {t(locale, 'nav.quote')}
-        <span aria-hidden="true">→</span>
+        <Arrow class="nudge" />
       </a>
     </div>
     <div class="wall" aria-hidden="true">
       <div class="tiles">
+        <div class="tile dark">
+          <Portal />
+        </div>
         <div class="tile">
-          <Dashboard />
+          <Portal />
         </div>
         <div class="tile dark">
           <Portal />
         </div>
         <div class="tile">
-          <Phone />
-        </div>
-        <div class="tile">
-          <Dashboard />
-        </div>
-        <div class="tile">
-          <Phone />
+          <Portal />
         </div>
         <div class="tile dark">
+          <Portal />
+        </div>
+        <div class="tile">
           <Portal />
         </div>
       </div>
@@ -72,6 +80,26 @@ const { locale } = Astro.props as { locale: Locale };
     font-size: 1.1rem;
     line-height: 1.55;
   }
+  .commitments {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .commitments li {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+  }
+  .commitments strong {
+    font-weight: 600;
+  }
+  .commitments span {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
   .cta {
     display: inline-flex;
     gap: 0.6rem;
@@ -79,15 +107,22 @@ const { locale } = Astro.props as { locale: Locale };
     align-items: center;
     min-height: 3rem;
     padding: 0 1.5rem;
-    border-radius: 99px;
+    border-radius: 0.375rem;
     background: var(--color-ink);
     color: var(--color-text);
     font-weight: 500;
     text-decoration: none;
-    transition: translate 0.3s var(--ease-out);
+    transition:
+      scale 0.16s var(--ease-out),
+      box-shadow 0.3s ease;
   }
-  .cta:hover {
-    translate: 0 -2px;
+  .cta:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--color-ink) 70%, transparent);
+    }
   }
   .wall {
     position: relative;
@@ -104,6 +139,28 @@ const { locale } = Astro.props as { locale: Locale };
     align-content: center;
     transform: rotate(calc(var(--brand-angle) * -1)) skewX(12deg);
   }
+  /* Momento de la sección: el muro se desliza por la diagonal de la marca (1:2) mientras la
+     sección cruza la pantalla. Solo donde el navegador tiene scroll-driven animations. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wall {
+        view-timeline: --wall block;
+      }
+      .tiles {
+        animation: drift linear both;
+        animation-timeline: --wall;
+        animation-range: cover;
+      }
+    }
+  }
+  @keyframes drift {
+    from {
+      translate: 4rem 2rem;
+    }
+    to {
+      translate: -4rem -2rem;
+    }
+  }
   .tile {
     display: grid;
     place-items: center;
@@ -111,7 +168,7 @@ const { locale } = Astro.props as { locale: Locale };
     padding: 1rem;
     border-radius: 1rem;
     background: var(--color-paper);
-    box-shadow: 0 40px 60px -30px rgb(11 11 11 / 0.45);
+    box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--color-paper-ink) 45%, transparent);
   }
   .tile > :global(*) {
     width: 100%;

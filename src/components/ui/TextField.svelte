@@ -77,7 +77,7 @@
     padding: 0.9rem 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 0.875rem;
-    background: rgb(255 255 255 / 0.03);
+    background: color-mix(in srgb, var(--color-text) 3%, transparent);
     color: var(--color-text);
     font: 400 1rem/1.4 var(--font-sans);
     transition: border-color 0.2s var(--ease-out);
@@ -89,7 +89,7 @@
   textarea:focus-visible {
     outline: none;
     border-color: var(--color-text);
-    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text) 15%, transparent);
   }
   [data-invalid] input,
   [data-invalid] textarea {

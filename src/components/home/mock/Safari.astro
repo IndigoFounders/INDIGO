@@ -1,0 +1,587 @@
+---
+// Ventana de Safari (macOS actual, modo oscuro) con una reproducción del sitio de APEX IP Innovation Corp.
+// Se cuida lo que hace creíble una ventana real: una sola fila de vidrio con las pestañas dentro
+// del campo de dirección y la página pasando por debajo, barra de desplazamiento flotante y sombra de
+// ventana de macOS. El semáforo va en gris, como el de una ventana sin foco, para no salir del
+// blanco y negro. El texto de la página resume el sitio del cliente (solo en español) y se
+// desplaza con el scroll (--t lo pone Work.astro).
+const areas = ['Sensores', 'Actuadores', 'Control', 'Visión'];
+const stages = ['Registro', 'Revisión', 'Entrevista', 'Evaluación', 'Resultado'];
+---
+
+<div class="safari" aria-hidden="true">
+  <div class="chrome">
+    <span class="lights">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="pill side">
+      <svg viewBox="0 0 20 20">
+        <rect x="2.5" y="4" width="15" height="12" rx="2.5"></rect>
+        <path d="M8 4v12M4.5 7h1.5M4.5 9.5h1.5"></path>
+      </svg>
+      <svg viewBox="0 0 20 20" class="small">
+        <path d="M6 8l4 4 4-4"></path>
+      </svg>
+    </span>
+    <span class="pill round">
+      <svg viewBox="0 0 20 20">
+        <path d="M12 5l-5 5 5 5"></path>
+      </svg>
+    </span>
+    <span class="address">
+      <span class="tab">
+        <span class="favicon ghost">
+          <svg viewBox="0 0 20 20">
+            <path d="M4 14c2-5 10-5 12 0M7 14c1-2.5 5-2.5 6 0"></path>
+          </svg>
+        </span>
+        <span class="label">Programa de Patentes en Robótica | APEX IP Innovation Corp</span>
+      </span>
+      <span class="tab active">
+        <span class="favicon">A</span>
+        <span class="label host">apex-ip-innovation-corp.vercel.app</span>
+        <svg viewBox="0 0 20 20" class="reader">
+          <path d="M4 6h12M4 10h12M4 14h8"></path>
+        </svg>
+      </span>
+    </span>
+    <span class="pill group">
+      <svg viewBox="0 0 20 20">
+        <path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M5 10v6h10v-6"></path>
+      </svg>
+      <svg viewBox="0 0 20 20">
+        <path d="M10 4v12M4 10h12"></path>
+      </svg>
+      <svg viewBox="0 0 20 20">
+        <rect x="3" y="6" width="11" height="10" rx="2"></rect>
+        <path d="M6 6V4h11v10h-3"></path>
+      </svg>
+    </span>
+  </div>
+  <div class="viewport">
+    <div class="page" data-inner>
+      <nav>
+        <b>
+          APEX<span>IP</span>
+        </b>
+        <span class="links">
+          <span>El programa</span>
+          <span>Áreas</span>
+          <span>Etapas</span>
+          <span>Preguntas</span>
+        </span>
+        <span class="btn">Postular</span>
+      </nav>
+      <header class="cover">
+        <div class="copy">
+          <span class="tag">Convocatoria 2026 · La Paz, Bolivia</span>
+          <strong>Programa de patentes en robótica</strong>
+          <p>
+            Buscamos proyectos con un prototipo funcional para evaluarlos rumbo a una patente. El
+            registro es gratuito y es el primer paso de cinco.
+          </p>
+          <span class="row">
+            <span class="btn">Postular</span>
+            <span class="ghost-btn">Leer las bases</span>
+          </span>
+        </div>
+        <svg class="arm" viewBox="0 0 240 200" fill="none">
+          <g class="dim">
+            <path d="M20 186H220M20 182v8M220 182v8"></path>
+            <path d="M206 30v130M202 30h8M202 160h8"></path>
+            <circle cx="110" cy="138" r="18" stroke-dasharray="2 4"></circle>
+          </g>
+          <g class="draw">
+            <rect x="70" y="160" width="80" height="18" rx="2"></rect>
+            <path d="M86 160l8-16h32l8 16"></path>
+            <circle cx="110" cy="138" r="10"></circle>
+            <path d="M104 130L72 70M116 130L84 66"></path>
+            <circle cx="78" cy="66" r="9"></circle>
+            <path d="M86 60l70-26M84 72l76-28"></path>
+            <circle cx="162" cy="40" r="7"></circle>
+            <path d="M166 34l18-10M168 44l20 2M184 24l8 6M188 46l6-6"></path>
+          </g>
+        </svg>
+        <dl class="block">
+          <div>
+            <dt>Fig.</dt>
+            <dd>01</dd>
+          </div>
+          <div>
+            <dt>Hoja</dt>
+            <dd>1 de 5</dd>
+          </div>
+          <div>
+            <dt>Escala</dt>
+            <dd>1:1</dd>
+          </div>
+        </dl>
+      </header>
+      <section class="split">
+        <div>
+          <span class="tag">01 · El programa</span>
+          <strong>Objetivo del programa</strong>
+        </div>
+        <p>
+          Identificar tecnología con un prototipo que ya funciona y acompañarla hacia la protección
+          y la comercialización. Postular no transfiere derechos.
+        </p>
+      </section>
+      <section class="split">
+        <div>
+          <span class="tag">02 · Participantes y requisitos</span>
+          <strong>¿Quién puede postular?</strong>
+        </div>
+        <ul>
+          <li>Equipos e inventores con un prototipo funcional</li>
+          <li>Proyectos de robótica y áreas afines</li>
+          <li>Registro inicial sin información confidencial</li>
+        </ul>
+      </section>
+      <section>
+        <span class="tag">03 · Áreas de interés</span>
+        <strong>Cada pieza, un área</strong>
+        <div class="areas">
+          {areas.map((area, i) => (
+            <div>
+              <svg viewBox="0 0 60 40" fill="none">
+                <circle cx="30" cy="20" r={8 + i * 2}></circle>
+                <path d={`M${10 + i * 4} 34H${50 - i * 4}`}></path>
+              </svg>
+              {area}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section>
+        <span class="tag">04</span>
+        <strong>Etapas de evaluación</strong>
+        <ol class="stages">
+          {stages.map((stage, i) => (
+            <li>
+              <b>0{i + 1}</b>
+              {stage}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="closing">
+        <span class="tag">06 · Registro inicial</span>
+        <strong>Tu prototipo puede ser la próxima patente</strong>
+        <span class="btn">Postular</span>
+      </section>
+      <footer>
+        <span>© 2026 APEX IP Innovation Corp</span>
+        <span>Desarrollado por Indigo</span>
+      </footer>
+    </div>
+    <span class="scrollbar"></span>
+  </div>
+</div>
+
+<style>
+  /* Ventana: radio y sombra de macOS (un filo fino y una sombra amplia y suave). */
+  .safari {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-paper-ink) 18%, transparent),
+      0 2px 6px -2px color-mix(in srgb, var(--color-paper-ink) 25%, transparent),
+      0 30px 60px -20px color-mix(in srgb, var(--color-paper-ink) 45%, transparent),
+      0 60px 140px -40px color-mix(in srgb, var(--color-paper-ink) 40%, transparent);
+    color: var(--color-paper-ink);
+    text-align: left;
+  }
+  /* Barra de Safari en macOS actual (modo oscuro): una sola fila de vidrio con el semáforo,
+     los botones agrupados en píldoras y las pestañas dentro del campo de dirección. La página
+     pasa por debajo. */
+  .chrome {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    height: 3.6rem;
+    padding-inline: 1rem 0.75rem;
+    background: color-mix(in srgb, var(--color-ink-line) 88%, transparent);
+    border-bottom: 1px solid var(--color-ink);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    color: var(--color-text);
+  }
+  .lights {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    margin-right: 0.6rem;
+  }
+  .lights i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-text) 30%, var(--color-ink-line));
+  }
+  .pill,
+  .address {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 2.4rem;
+    border-radius: 99rem;
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    box-shadow:
+      inset 0 0 0 0.5px color-mix(in srgb, var(--color-text) 16%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  .pill {
+    gap: 0.9rem;
+    padding-inline: 0.8rem;
+  }
+  .pill.round {
+    justify-content: center;
+    width: 2.4rem;
+    padding: 0;
+  }
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .side {
+    gap: 0.35rem;
+  }
+  .small {
+    width: 0.8rem;
+    height: 0.8rem;
+    stroke: var(--color-text-dim);
+  }
+  .address {
+    flex: 1;
+    gap: 0.25rem;
+    justify-content: center;
+    min-width: 0;
+    margin-inline: auto;
+    max-width: 48rem;
+    padding: 0.25rem;
+  }
+  .group {
+    margin-left: auto;
+  }
+  .tab {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    padding-inline: 0.75rem;
+    border-radius: 99rem;
+    color: var(--color-text);
+    font-size: 0.82rem;
+  }
+  .tab.active {
+    background: color-mix(in srgb, var(--color-text) 9%, transparent);
+  }
+  .tab.active .host {
+    color: var(--color-text-dim);
+  }
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reader {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    stroke: var(--color-text-dim);
+  }
+  .favicon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 0.25rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font: 800 0.65rem/1 var(--font-display);
+  }
+  .favicon.ghost {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--color-text-dim);
+  }
+  .favicon.ghost svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  @media (max-width: 640px) {
+    .chrome {
+      gap: 0.5rem;
+      padding-inline: 0.75rem;
+    }
+    .side,
+    .group,
+    .tab:not(.active) {
+      display: none;
+    }
+    .lights {
+      margin-right: 0.25rem;
+    }
+    .tab {
+      font-size: 0.72rem;
+    }
+  }
+  /* La página ocupa la ventana entera; arranca bajo la barra y se desliza por detrás. */
+  .viewport {
+    position: relative;
+    height: clamp(26rem, 52vw, 44rem);
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-text);
+  }
+  .scrollbar {
+    position: absolute;
+    top: calc(4rem + var(--t, 0) * (100% - 4rem - 4.5rem - 0.4rem));
+    right: 0.25rem;
+    width: 0.375rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-text) 40%, transparent);
+  }
+  .page {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    padding: 3.6rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px) 0
+        0 / 1.5rem 1.5rem,
+      linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--color-text) 5%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 1.5rem 1.5rem;
+    will-change: translate;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.25rem;
+    border-bottom: 1px solid var(--color-ink-line);
+    font-size: 0.75rem;
+  }
+  nav b {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+  nav b span {
+    margin-left: 0.3rem;
+    color: var(--color-text-dim);
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--color-text-dim);
+  }
+  @media (max-width: 640px) {
+    .links {
+      display: none;
+    }
+  }
+  .btn,
+  .ghost-btn {
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.25rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .ghost-btn {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--color-text-faint);
+    color: var(--color-text);
+  }
+  .row {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    min-height: clamp(16rem, 32vw, 28rem);
+  }
+  .copy,
+  section,
+  section > div {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .tag {
+    color: var(--color-text-dim);
+    font: 600 0.6rem/1.2 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.8vw, 3.6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  section strong {
+    font-size: clamp(1.25rem, 2.6vw, 2.4rem);
+  }
+  p,
+  ul {
+    max-width: 40ch;
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
+    line-height: 1.5;
+  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  ul li {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-ink-line);
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    justify-items: stretch;
+  }
+  @media (max-width: 640px) {
+    .cover,
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .arm {
+      max-width: 14rem;
+    }
+    .block {
+      display: none;
+    }
+  }
+  .arm {
+    width: 100%;
+    height: auto;
+  }
+  .draw {
+    stroke: var(--color-text);
+    stroke-width: 1.6;
+  }
+  .dim {
+    stroke: var(--color-text-faint);
+    stroke-width: 0.8;
+  }
+  .block {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    margin: 0;
+    border: 1px solid var(--color-ink-line);
+    font: 0.55rem/1 var(--font-mono);
+  }
+  .block div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.35rem 0.55rem;
+  }
+  .block div + div {
+    border-left: 1px solid var(--color-ink-line);
+  }
+  .block dt {
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+  }
+  .block dd {
+    margin: 0;
+  }
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .areas div {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--color-ink-line);
+    color: var(--color-text-dim);
+    font-size: 0.68rem;
+  }
+  .areas svg {
+    width: 3rem;
+    height: 2rem;
+    stroke: var(--color-text);
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stages li {
+    display: grid;
+    gap: 0.3rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-text-faint);
+    color: var(--color-text-dim);
+    font-size: 0.62rem;
+  }
+  .stages b {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+  }
+  .closing {
+    justify-items: center;
+    padding-block: 2rem;
+    text-align: center;
+  }
+  .closing strong {
+    max-width: 14ch;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-ink-line);
+    color: var(--color-text-dim);
+    font-size: 0.62rem;
+  }
+</style>

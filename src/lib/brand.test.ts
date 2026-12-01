@@ -56,3 +56,10 @@ describe('iconSvg', () => {
     expect(svg).toContain('rx="112"');
   });
 });
+
+describe('texto de marca', () => {
+  it('el blanco cálido de la marca coincide con el token --color-text', () => {
+    const css = readFileSync(join(import.meta.dirname, '../styles/global.css'), 'utf8');
+    expect(css).toContain(`--color-text: ${brand.text};`);
+  });
+});

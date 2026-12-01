@@ -1,0 +1,98 @@
+---
+import { t, type Locale } from '../../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const ids = ['cost', 'time', 'start', 'track', 'after'] as const;
+---
+
+<section id="preguntas" class="faq wrap" aria-labelledby="faq-title">
+  <div class="intro">
+    <SectionTitle id="faq-title" title={t(locale, 'faq.title')} />
+  </div>
+  <div class="list">
+    {ids.map((id) => (
+      <details name="faq">
+        <summary>
+          <span>{t(locale, `faq.${id}.q`)}</span>
+          <span class="toggle" aria-hidden="true" />
+        </summary>
+        <p>{t(locale, `faq.${id}.a`)}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+  @media (min-width: 900px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: start;
+    }
+    .intro {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  .list {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .toggle {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.3rem;
+    transition: rotate 0.4s var(--ease-out);
+  }
+  .toggle::before,
+  .toggle::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0.75rem;
+    height: 1.5px;
+    background: currentColor;
+    content: '';
+    translate: -50% -50%;
+  }
+  .toggle::after {
+    rotate: 90deg;
+  }
+  details[open] .toggle {
+    rotate: 45deg;
+  }
+  p {
+    max-width: 38rem;
+    margin: 0 0 1.75rem;
+    color: var(--color-text-dim);
+    line-height: 1.65;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toggle {
+      transition: none;
+    }
+  }
+</style>

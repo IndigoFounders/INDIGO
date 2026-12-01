@@ -1,7 +1,10 @@
 ---
 import { localizedPath, t, type Locale } from '../i18n';
 import { markSvg } from '../lib/brand';
+import { sectionLinks } from '../lib/navLinks';
+import Arrow from './ui/Arrow.astro';
 import LanguageSwitch from './LanguageSwitch.svelte';
+import MobileMenu from './MobileMenu.svelte';
 
 interface Props {
   locale: Locale;
@@ -10,21 +13,17 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const home = localizedPath(locale, '/');
-const links = [
-  ['nav.services', '#servicios'],
-  ['nav.work', '#trabajo'],
-  ['nav.process', '#proceso'],
-  ['nav.team', '#equipo'],
-] as const;
+const links = sectionLinks;
 ---
 
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="bar">
     <a href={home} class="brand" aria-label={t(locale, 'nav.home')}>
       <span class="mark" set:html={markSvg({ idPrefix: 'hdr' })} />
       <img src="/brand/indigo-wordmark.webp" alt="" width="2840" height="356" class="wordmark" />
     </a>
-    <nav aria-label={t(locale, 'nav.main')} class="links">
+    <nav aria-label={t(locale, 'nav.main')} class="links" data-pills>
+      <span class="pill" aria-hidden="true"></span>
       {links.map(([key, hash]) => (
         <a href={`${home}${hash}`}>{t(locale, key)}</a>
       ))}
@@ -33,77 +32,336 @@ const links = [
       <LanguageSwitch locale={locale} path={path} />
       <a href={localizedPath(locale, '/cotizar')} class="cta">
         {t(locale, 'nav.quote')}
+        <Arrow diagonal />
       </a>
+      <div class="menu">
+        <MobileMenu
+          client:load
+          links={links.map(([key, hash]) => ({ label: t(locale, key), href: `${home}${hash}` }))}
+          quote={{ label: t(locale, 'nav.quote'), href: localizedPath(locale, '/cotizar') }}
+          track={{ label: t(locale, 'nav.track'), href: localizedPath(locale, '/seguimiento') }}
+          labels={{
+            menu: t(locale, 'nav.menu'),
+            open: t(locale, 'nav.open'),
+            close: t(locale, 'nav.close'),
+          }}
+        />
+      </div>
     </div>
   </div>
+  <!-- Refracción del vidrio (solo Chromium sabe usar un filtro SVG como backdrop-filter). El
+       mapa de desplazamiento se genera a la medida de la barra en el script. -->
+  <svg class="lens" width="0" height="0" aria-hidden="true">
+    <filter
+      id="liquid-glass"
+      filterUnits="userSpaceOnUse"
+      primitiveUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB"
+      x="0"
+      y="0"
+      width="1"
+      height="1"
+    >
+      <feImage result="map" preserveAspectRatio="none" x="0" y="0" width="1" height="1"></feImage>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="60"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="dr"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="dr"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="r"
+      ></feColorMatrix>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="63"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="dg"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="dg"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="g"
+      ></feColorMatrix>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="66"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="db"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="db"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+        result="b"
+      ></feColorMatrix>
+      <feBlend in="r" in2="g" mode="screen" result="rg"></feBlend>
+      <feBlend in="rg" in2="b" mode="screen"></feBlend>
+    </filter>
+  </svg>
 </header>
 
+<script>
+  import { displacementMap } from '../lib/glass';
+
+  // Barra flotante de vidrio líquido. Marca si ya se dejó el inicio y si lo que pasa por detrás
+  // es claro (data-tone), para que el texto cambie a oscuro y se siga leyendo.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const bar = header?.querySelector<HTMLElement>('.bar');
+  if (header && bar) {
+    const LIGHT = '.on-paper, .on-accent, [data-text] .sky, .earth';
+    const toneAt = (x: number, y: number) => {
+      const under = document.elementsFromPoint(x, y).find((el) => !header.contains(el));
+      return under?.closest(LIGHT) ? 1 : 0;
+    };
+    let queued = false;
+    const update = () => {
+      queued = false;
+      header.dataset.scrolled = String(scrollY > 40);
+      const r = bar.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      // Cada zona (logo, enlaces, acciones) mira su propio fondo.
+      const tones = [r.left + 24, r.left + r.width / 2, r.right - 24].map((x) => toneAt(x, y));
+      (['toneL', 'toneC', 'toneR'] as const).forEach(
+        (zone, i) => (header.dataset[zone] = tones[i] ? 'light' : 'dark'),
+      );
+      header.dataset.tone = tones.filter(Boolean).length >= 2 ? 'light' : 'dark';
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+
+    // Refracción con borde de colores: solo en navegadores Chromium; el resto se queda con el
+    // desenfoque, que ya se ve bien.
+    const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } })
+      .userAgentData?.brands;
+    const filter = header.querySelector<SVGFilterElement>('#liquid-glass');
+    const image = filter?.querySelector('feImage');
+    if (brands?.some((b) => b.brand === 'Chromium') && filter && image) {
+      const canvas = document.createElement('canvas');
+      const paint = () => {
+        const { width, height } = bar.getBoundingClientRect();
+        const radius = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;
+        const map = displacementMap({ width, height, radius, edge: height / 2 });
+        canvas.width = map.width;
+        canvas.height = map.height;
+        canvas.getContext('2d')?.putImageData(new ImageData(map.data, map.width), 0, 0);
+        for (const el of [filter, image]) {
+          el.setAttribute('width', String(map.width));
+          el.setAttribute('height', String(map.height));
+        }
+        image.setAttribute('href', canvas.toDataURL());
+        header.dataset.refract = 'on';
+      };
+      new ResizeObserver(paint).observe(bar);
+    }
+  }
+
+  // Píldora gris que se desliza hasta el enlace bajo el cursor o con el foco.
+  const nav = document.querySelector<HTMLElement>('[data-pills]');
+  if (nav) {
+    const show = (e: Event) => {
+      const link = (e.target as Element).closest<HTMLElement>('a');
+      if (!link) return;
+      nav.style.setProperty('--pill-x', `${link.offsetLeft}px`);
+      nav.style.setProperty('--pill-w', `${link.offsetWidth}px`);
+      nav.dataset.pill = 'on';
+    };
+    const hide = () => delete nav.dataset.pill;
+    nav.addEventListener('pointerover', show);
+    nav.addEventListener('focusin', show);
+    nav.addEventListener('pointerleave', hide);
+    nav.addEventListener('focusout', hide);
+  }
+</script>
+
 <style>
+  /* Barra flotante: separada de los bordes y redondeada. El vidrio vive en ::before para que el
+     header no sea el bloque contenedor del panel móvil (backdrop-filter lo convertiría en uno). */
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0.75rem var(--gutter) auto;
     z-index: 50;
-    border-bottom: 1px solid var(--line);
-    background: rgb(5 5 5 / 0.86);
-    backdrop-filter: blur(20px) saturate(150%);
+    max-width: 82rem;
+    margin-inline: auto;
+    /* «backwards» y no «both»: una animación de opacidad que sigue activa convierte al header en
+       raíz del fondo y el vidrio dejaría de desenfocar lo que pasa por detrás. */
+    animation: drop 0.9s var(--ease-out) backwards;
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      animation: none;
+    }
+  }
+  .lens {
+    position: absolute;
+    pointer-events: none;
   }
   .bar {
-    display: flex;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    height: 4rem;
+    height: 3.5rem;
+    padding-inline: 1.1rem 0.4rem;
+    border-radius: 1.25rem;
+  }
+  /* Vidrio líquido claro: casi sin tinte, un poco de brillo y saturación, filo de luz arriba y
+     sombra suave debajo. En Chromium la barra es una lente (#liquid-glass): curva y agranda lo que pasa por detrás,
+     sin esmerilarlo; en Safari y Firefox, que no lo permiten, queda un desenfoque mínimo. */
+  .bar::before {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 30%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent),
+      inset 0 -8px 16px -12px color-mix(in srgb, var(--color-text) 25%, transparent),
+      0 12px 32px -14px color-mix(in srgb, var(--color-ink) 55%, transparent);
+    content: '';
+    -webkit-backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
+    backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
+    pointer-events: none;
+  }
+  [data-refract='on'] .bar::before {
+    backdrop-filter: url(#liquid-glass) saturate(1.5) brightness(1.08);
+  }
+  /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
+     cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil. */
+  .brand,
+  .links,
+  .actions > :not(.menu),
+  .menu :global(.toggle) {
+    transition: filter 0.3s ease;
+  }
+  [data-tone-l='light'] .brand,
+  [data-tone-c='light'] .links,
+  [data-tone-r='light'] .actions > :not(.menu),
+  [data-tone-r='light'] .menu :global(.toggle) {
+    filter: invert(1);
   }
   .brand {
     display: inline-flex;
     align-items: center;
+    justify-self: start;
     gap: 0.75rem;
+    height: 2.75rem;
   }
   .mark :global(svg) {
     display: block;
     width: auto;
-    height: 1.75rem;
+    height: 1.5rem;
   }
   .wordmark {
     width: auto;
-    height: 0.8rem;
+    height: 0.72rem;
   }
   .links {
+    position: relative;
     display: none;
-    gap: 2rem;
+    align-items: center;
     font-size: 0.875rem;
+    font-weight: 500;
   }
   .links a {
-    color: var(--color-text-dim);
-    text-decoration: none;
-    transition: color 0.2s var(--ease-out);
-  }
-  .links a:hover {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
+    padding: 0 0.95rem;
     color: var(--color-text);
+    text-decoration: none;
+  }
+  /* La píldora gris se desliza entre enlaces. */
+  .pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--pill-w, 0);
+    height: 2.25rem;
+    border-radius: 0.3rem;
+    background: var(--glass);
+    opacity: 0;
+    translate: var(--pill-x, 0) 0;
+    pointer-events: none;
+    transition:
+      translate 0.35s var(--ease-out),
+      width 0.35s var(--ease-out),
+      opacity 0.2s ease;
+  }
+  [data-pill='on'] .pill {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill {
+      transition: opacity 0.2s ease;
+    }
   }
   .actions {
     display: flex;
+    grid-column: 3;
+    justify-self: end;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
   .cta {
     display: none;
-    padding: 0.55rem 1rem;
-    border-radius: 999px;
-    background: var(--color-accent);
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 0.3rem;
+    background: var(--color-text);
     color: var(--color-ink);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      scale 0.16s var(--ease-out);
+  }
+  .cta:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      background: var(--color-accent-light);
+    }
   }
   @media (min-width: 640px) {
     .cta {
       display: inline-flex;
     }
   }
-  @media (min-width: 960px) {
+  @media (min-width: 1080px) {
     .links {
       display: flex;
+    }
+    .menu {
+      display: none;
     }
   }
 </style>

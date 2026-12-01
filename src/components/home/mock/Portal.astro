@@ -42,7 +42,7 @@
     border-radius: 0.9rem;
     background: var(--color-ink);
     color: var(--color-text);
-    box-shadow: 0 30px 60px -30px rgb(11 11 11 / 0.55);
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-paper-ink) 55%, transparent);
   }
   .code {
     display: flex;
@@ -60,7 +60,7 @@
   .bar {
     height: 0.35rem;
     border-radius: 99px;
-    background: rgb(255 255 255 / 0.1);
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
   }
   .bar span {
     display: block;
@@ -85,13 +85,13 @@
   li i {
     width: 0.75rem;
     height: 0.75rem;
-    border: 1.5px solid rgb(255 255 255 / 0.25);
+    border: 1.5px solid color-mix(in srgb, var(--color-text) 25%, transparent);
     border-radius: 50%;
   }
   li span {
     height: 0.4rem;
     border-radius: 99px;
-    background: rgb(255 255 255 / 0.12);
+    background: color-mix(in srgb, var(--color-text) 12%, transparent);
   }
   li:nth-child(2) span {
     width: 70%;
@@ -105,6 +105,6 @@
   }
   .now i {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px rgb(255 90 31 / 0.2);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 20%, transparent);
   }
 </style>

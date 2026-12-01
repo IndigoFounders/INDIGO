@@ -39,3 +39,13 @@ describe('Button', () => {
     expect(onclick).not.toHaveBeenCalled();
   });
 });
+
+describe('Button tamaño', () => {
+  it('es mediano por defecto y acepta el tamaño grande del hero', () => {
+    const { unmount } = render(Button, { children: text('A') });
+    expect(screen.getByRole('button')).toHaveAttribute('data-size', 'md');
+    unmount();
+    render(Button, { children: text('B'), href: '/x', size: 'lg' });
+    expect(screen.getByRole('link')).toHaveAttribute('data-size', 'lg');
+  });
+});

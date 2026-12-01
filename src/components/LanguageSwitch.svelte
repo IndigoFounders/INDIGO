@@ -26,7 +26,7 @@
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
     padding: 3px;
-    border-radius: 999px;
+    border-radius: 0.3rem;
     background: color-mix(in srgb, var(--color-text) 7%, transparent);
     font: 500 0.75rem/1 var(--font-mono);
     letter-spacing: 0.08em;
@@ -36,7 +36,7 @@
     inset-block: 3px;
     left: 3px;
     width: calc(50% - 3px);
-    border-radius: 999px;
+    border-radius: 0.3rem;
     background: color-mix(in srgb, var(--color-text) 92%, transparent);
     box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--color-ink) 50%, transparent);
     translate: calc(var(--i) * 100%) 0;
@@ -49,7 +49,7 @@
     place-items: center;
     min-width: 2.875rem;
     height: 2.25rem;
-    border-radius: 999px;
+    border-radius: 0.3rem;
     color: color-mix(in srgb, var(--color-text) 78%, transparent);
     text-decoration: none;
     transition: color 0.3s ease;

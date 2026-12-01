@@ -59,23 +59,23 @@ test('la tarjeta de cotizar sigue al cursor con un foco de luz (solo con mouse)'
   else await expect.poll(x).toBe('40px');
 });
 
-test('el texto seleccionado usa el naranja de la marca', async ({ page }) => {
+test('el texto seleccionado se invierte a blanco sobre negro', async ({ page }) => {
   await page.goto('/es/');
   const bg = await page
     .locator('main p')
     .first()
     .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
-  expect(bg).toBe('rgb(255, 90, 31)');
+  expect(bg).toBe('rgb(255, 255, 255)');
 });
 
-test('la selección se ve también sobre las superficies naranjas', async ({ page }) => {
+test('la selección se ve también sobre las superficies blancas', async ({ page }) => {
   await page.goto('/es/');
   for (const selector of ['.on-accent p', '.path.primary .text']) {
     const bg = await page
       .locator(selector)
       .first()
       .evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
-    expect(bg, selector).not.toBe('rgb(255, 90, 31)');
+    expect(bg, selector).toBe('rgb(0, 0, 0)');
   }
 });
 

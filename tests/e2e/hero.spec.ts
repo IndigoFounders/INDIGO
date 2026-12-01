@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+const heroName = 'Construimos lo que imaginas';
+
 test('el hero muestra el titular y los dos caminos', async ({ page }) => {
   await page.goto('/es/');
-  const hero = page.getByRole('region', { name: 'Software con propósito.' });
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Software con propósito.');
+  const hero = page.getByRole('region', { name: heroName });
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(heroName);
   await expect(hero.getByRole('link', { name: 'Cotizar proyecto' })).toHaveAttribute(
     'href',
     '/es/cotizar',
@@ -15,54 +17,41 @@ test('el hero muestra el titular y los dos caminos', async ({ page }) => {
   await expect(hero.getByText('Estudio de software · La Paz, Bolivia')).toBeVisible();
 });
 
-test('el protagonista es el logo de INDIGO en cristal líquido', async ({ page }) => {
+test('el titular del hero va en mayúsculas condensadas', async ({ page }) => {
   await page.goto('/es/');
-  const hero = page.getByRole('region', { name: 'Software con propósito.' });
-  await expect(hero.getByRole('img', { name: 'Logo de INDIGO en cristal líquido' })).toBeVisible();
+  const h1 = page.getByRole('heading', { level: 1 });
+  const style = await h1.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { transform: s.textTransform, family: s.fontFamily };
+  });
+  expect(style.transform).toBe('uppercase');
+  expect(style.family).toMatch(/Big Shoulders/);
 });
 
-test('el campo de partículas se anima cuando hay WebGL', async ({ page }) => {
+test('detrás del titular, una ola de puntos se mueve', async ({ page }) => {
   await page.goto('/es/');
-  const scene = page.locator('.scene');
-  await expect(scene).toHaveAttribute('data-mode', 'animated');
-  await expect(scene).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
+  const sea = page.locator('.hero canvas.sea');
+  await expect(sea).toHaveAttribute('aria-hidden', 'true');
+  await expect(sea).toHaveAttribute('data-state', 'running');
 });
 
-test('con movimiento reducido la escena se dibuja quieta', async ({ browser }) => {
+test('con movimiento reducido la ola se dibuja quieta', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/es/');
-  const scene = page.locator('.scene');
-  await expect(scene).toHaveAttribute('data-mode', 'still');
-  await expect(scene).toHaveAttribute('data-ready', 'true', { timeout: 15_000 });
+  await expect(page.locator('.hero canvas.sea')).toHaveAttribute('data-state', 'still');
   await context.close();
 });
 
-test('sin WebGL queda el logo plano y la ola de puntos', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (
-      this: HTMLCanvasElement,
-      type: string,
-      ...rest: unknown[]
-    ) {
-      if (type.startsWith('webgl')) return null;
-      return original.apply(this, [type, ...rest] as never);
-    } as typeof original;
+test('el botón principal es blanco sobre negro, sin color de acento', async ({ page }) => {
+  await page.goto('/es/');
+  const button = page
+    .getByRole('region', { name: heroName })
+    .getByRole('link', { name: 'Cotizar proyecto' });
+  const [bg, fg] = await button.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return [s.backgroundColor, s.color];
   });
-  await page.goto('/es/');
-  const scene = page.locator('.scene');
-  await expect(scene).toHaveAttribute('data-mode', 'poster');
-  await expect(scene.getByRole('img', { name: 'Logo de INDIGO en cristal líquido' })).toBeVisible();
-  await expect(scene.locator('canvas.glass')).toBeHidden();
-});
-
-test('el botón principal usa el naranja señal de la marca', async ({ page }) => {
-  await page.goto('/es/');
-  const colors = await page
-    .getByRole('region', { name: 'Software con propósito.' })
-    .getByRole('link', { name: 'Cotizar proyecto' })
-    .evaluate((el) => getComputedStyle(el).backgroundColor);
-  // Naranja señal #FF5A1F.
-  expect(colors).toBe('rgb(255, 90, 31)');
+  expect(bg).toBe('rgb(255, 255, 255)');
+  expect(fg).toBe('rgb(0, 0, 0)');
 });

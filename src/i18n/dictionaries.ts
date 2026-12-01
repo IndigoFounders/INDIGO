@@ -28,11 +28,10 @@ const es = {
     madeIn: 'Diseñado y desarrollado por INDIGO en La Paz, Bolivia.',
   },
   hero: {
-    title: 'Software con propósito.',
+    title: 'Construimos lo que imaginas',
     subtitle: 'Estudio de software · La Paz, Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
-    logoAlt: 'Logo de INDIGO en cristal líquido',
   },
   stats: {
     label: 'INDIGO en cifras',
@@ -284,11 +283,10 @@ const en: Dictionary = {
     madeIn: 'Designed and built by INDIGO in La Paz, Bolivia.',
   },
   hero: {
-    title: 'Software with purpose.',
+    title: 'We build what you imagine',
     subtitle: 'Software studio · La Paz, Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
-    logoAlt: 'INDIGO logo in liquid glass',
   },
   stats: {
     label: 'INDIGO in numbers',

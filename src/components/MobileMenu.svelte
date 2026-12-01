@@ -81,10 +81,10 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.875rem;
-    height: 2.875rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
-    border-radius: 50%;
+    border-radius: 0.375rem;
     background: color-mix(in srgb, var(--color-text) 10%, transparent);
     color: var(--color-text);
     cursor: pointer;
@@ -145,10 +145,10 @@
     padding-block: 1.1rem;
     color: var(--color-text);
     font-family: var(--font-display);
-    font-size: 2rem;
-    font-variation-settings: 'wdth' 125;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
     text-decoration: none;
   }
   .ctas {
@@ -158,17 +158,17 @@
   .ctas a {
     display: grid;
     place-items: center;
-    min-height: 3.25rem;
-    border-radius: 99px;
-    font-weight: 500;
+    min-height: 3rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
     text-decoration: none;
   }
   .primary {
-    background: var(--color-accent);
+    background: var(--color-text);
     color: var(--color-ink);
   }
   .ghost {
-    border: 1px solid var(--line-strong);
+    background: var(--glass);
     color: var(--color-text);
   }
   @keyframes rise {

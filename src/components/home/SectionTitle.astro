@@ -1,26 +1,22 @@
 ---
-// Titular de sección: eyebrow en mono con punto naranja y titular expandido cuyo signo final
-// va en naranja (la firma tipográfica del sitio).
+// Titular de sección «Monolito»: condensado, en mayúsculas y muy pesado. El signo final queda en
+// gris, una pausa visual; la etiqueta opcional va en versalitas espaciadas.
 interface Props {
   id: string;
   eyebrow?: string;
   title: string;
   tag?: 'h1' | 'h2';
   size?: 'xl' | 'lg';
+  align?: 'start' | 'center';
 }
-const { id, eyebrow, title, tag: Tag = 'h2', size = 'lg' } = Astro.props;
+const { id, eyebrow, title, tag: Tag = 'h2', size = 'lg', align = 'start' } = Astro.props;
 const last = title.slice(-1);
 const mark = '.?!'.includes(last);
 const body = mark ? title.slice(0, -1) : title;
 ---
 
-<div class="head">
-  {eyebrow && (
-    <p class="eyebrow">
-      <span class="dot" aria-hidden="true" />
-      {eyebrow}
-    </p>
-  )}
+<div class:list={['head', align]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <Tag id={id} class:list={['font-display', 'title', size]}>
     {body}
     {mark && <span class="mark">{last}</span>}
@@ -30,52 +26,35 @@ const body = mark ? title.slice(0, -1) : title;
 <style>
   .head {
     display: grid;
-    gap: 1rem;
+    gap: 1.25rem;
+  }
+  .center {
+    justify-items: center;
+    text-align: center;
   }
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
     margin: 0;
     color: inherit;
-    opacity: 0.7;
-    font: 500 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.16em;
+    opacity: 0.6;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-  }
-  .dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--color-accent);
   }
   .title {
     margin: 0;
-    font-weight: 600;
-    line-height: 0.98;
+    max-width: 14ch;
+    font-weight: 900;
+    line-height: 0.84;
     text-wrap: balance;
   }
   .lg {
-    font-size: clamp(2.1rem, 5vw, 4.5rem);
+    font-size: clamp(3rem, 7.5vw, 7.5rem);
   }
   .xl {
-    font-size: clamp(2.6rem, 7.4vw, 7.5rem);
+    font-size: clamp(3.6rem, 11vw, 11.5rem);
   }
   .mark {
-    color: var(--color-accent);
-  }
-</style>
-<style>
-  :global(.on-paper) .mark {
-    color: var(--color-accent-deep);
-  }
-  :global(.on-accent) .mark {
-    color: var(--color-paper-raised);
-  }
-  :global(.on-accent) .eyebrow {
-    opacity: 1;
-  }
-  :global(.on-accent) .dot {
-    background: var(--color-ink);
+    opacity: 0.35;
   }
 </style>

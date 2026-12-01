@@ -13,8 +13,8 @@ const stats = [
 ] as const;
 ---
 
-<section id="servicios" class="services wrap" aria-labelledby="services-title">
-  <div class="stats">
+<section id="servicios" class="services" aria-labelledby="services-title">
+  <div class="stats wrap">
     <dl aria-label={t(locale, 'stats.label')}>
       {stats.map(([value, key]) => (
         <div>
@@ -28,39 +28,43 @@ const stats = [
     <p class="note">{t(locale, 'stats.note')}</p>
   </div>
 
-  <div class="intro">
-    <SectionTitle id="services-title" title={t(locale, 'services.title')} />
-    <p class="lede">{t(locale, 'services.lede')}</p>
-  </div>
+  <div class="wrap body">
+    <div class="intro">
+      <SectionTitle id="services-title" title={t(locale, 'services.title')} />
+      <p class="lede">{t(locale, 'services.lede')}</p>
+    </div>
 
-  <div class="list">
-    {ids.map((id) => (
-      <details name="disciplines">
-        <summary>
-          <span class="title-block">
-            <span class="name font-display">{t(locale, `services.${id}.title`)}</span>
-            <span class="sub">{t(locale, `services.${id}.sub`)}</span>
-          </span>
-          <span class="tags">{t(locale, `services.${id}.tags`)}</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="detail">
-          <p class="text">{t(locale, `services.${id}.text`)}</p>
-          <ul class="includes" aria-label={t(locale, 'services.includesLabel')}>
-            {t(locale, `services.${id}.includes`)
-              .split(' · ')
-              .map((item) => (
-                <li>{item}</li>
-              ))}
-          </ul>
-          <p class="mtags">{t(locale, `services.${id}.tags`)}</p>
-          <a class="quote" href={localizedPath(locale, '/cotizar')}>
-            {t(locale, 'services.cta')} {t(locale, `services.${id}.title`)}
-            <Arrow class="nudge" />
-          </a>
-        </div>
-      </details>
-    ))}
+    <div class="grid">
+      {ids.map((id, i) => (
+        <details name="disciplines" class="tile">
+          <summary>
+            <span class="index font-display" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="title-block">
+              <span class="name font-display">{t(locale, `services.${id}.title`)}</span>
+              <span class="sub">{t(locale, `services.${id}.sub`)}</span>
+            </span>
+            <span class="tags">{t(locale, `services.${id}.tags`)}</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p class="text">{t(locale, `services.${id}.text`)}</p>
+            <ul class="includes" aria-label={t(locale, 'services.includesLabel')}>
+              {t(locale, `services.${id}.includes`)
+                .split(' · ')
+                .map((item) => (
+                  <li>{item}</li>
+                ))}
+            </ul>
+            <a class="quote" href={localizedPath(locale, '/cotizar')}>
+              {t(locale, 'services.cta')} {t(locale, `services.${id}.title`)}
+              <Arrow class="nudge" />
+            </a>
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -94,47 +98,49 @@ const stats = [
 <style>
   .services {
     display: grid;
-    gap: clamp(3rem, 8vw, 6rem);
-    padding-block: clamp(5rem, 12vw, 9rem);
+    gap: clamp(5rem, 12vw, 10rem);
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(6rem, 12vw, 10rem);
   }
+  /* Cifras como en una ficha de producto: enormes, centradas y con su etiqueta debajo. */
   .stats {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
+    display: grid;
+    justify-items: center;
     gap: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--line);
+    text-align: center;
   }
   dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: clamp(2rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 5vw, 6rem);
+    width: 100%;
+    max-width: 60rem;
     margin: 0;
   }
   dl div {
     display: flex;
     flex-direction: column-reverse;
-    gap: 0.35rem;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
   dt {
     color: var(--color-text-dim);
-    font: 500 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+    line-height: 1.35;
   }
   dd {
     margin: 0;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.8;
   }
   .note {
-    max-width: 22rem;
+    max-width: 34ch;
     margin: 0;
     color: var(--color-text-dim);
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.95rem;
+  }
+  .body {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
   }
   .intro {
     display: flex;
@@ -144,66 +150,118 @@ const stats = [
     gap: 2rem;
   }
   .lede {
-    max-width: 22rem;
+    max-width: 30ch;
     margin: 0;
     color: var(--color-text-dim);
-    line-height: 1.55;
+    font-size: 1.05rem;
+    line-height: 1.5;
   }
-  .list {
-    border-top: 1px solid var(--line);
+  /* Seis fichas: al abrir una, ocupa toda la fila y muestra el detalle. */
+  .grid {
+    display: grid;
+    gap: 0.75rem;
   }
-  details {
-    border-bottom: 1px solid var(--line);
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .tile {
+    position: relative;
+    border-radius: 0.5rem;
+    background: radial-gradient(
+      120% 90% at 50% 120%,
+      var(--color-ink-line),
+      var(--color-ink-raised) 60%
+    );
+    transition: background-color 0.3s var(--ease-out);
+  }
+  .tile[open] {
+    grid-column: 1 / -1;
+    background: var(--color-text);
+    color: var(--color-ink);
   }
   summary {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    padding-block: clamp(1.25rem, 3vw, 2rem);
+    grid-template-rows: auto 1fr auto;
+    gap: 1.25rem;
+    min-height: clamp(15rem, 26vw, 22rem);
+    padding: clamp(1.5rem, 2.4vw, 2.25rem);
     cursor: pointer;
     list-style: none;
+  }
+  .tile[open] summary {
+    min-height: 0;
+    grid-template-rows: auto;
   }
   summary::-webkit-details-marker {
     display: none;
   }
+  .index {
+    position: absolute;
+    right: clamp(1.25rem, 2vw, 2rem);
+    bottom: 0.25rem;
+    font-size: clamp(6rem, 11vw, 9.5rem);
+    line-height: 0.8;
+    opacity: 0.08;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .tile[open] .index {
+    top: clamp(1.25rem, 2vw, 2rem);
+    bottom: auto;
+    font-size: 4rem;
+  }
+  .title-block {
+    display: grid;
+    gap: 0.6rem;
+  }
   .name {
-    font-size: clamp(1.6rem, 3.6vw, 3rem);
-    font-weight: 500;
-    line-height: 1.05;
+    max-width: 10ch;
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+    line-height: 0.86;
     transition: translate 0.4s var(--ease-out);
   }
-  @media (hover: hover) and (pointer: fine) {
-    summary:hover .name {
-      translate: 0.5rem 0;
-    }
-    summary:hover .toggle {
-      border-color: var(--color-text);
-    }
-  }
-  .tags {
-    display: none;
-    max-width: 26rem;
+  .sub {
     color: var(--color-text-dim);
     font-size: 0.85rem;
-    line-height: 1.5;
-    text-align: right;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .tile[open] .sub {
+    color: var(--color-paper-dim);
+  }
+  .tags {
+    max-width: 28ch;
+    color: var(--color-text-dim);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .tile[open] .tags {
+    display: none;
   }
   .toggle {
-    position: relative;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
+    position: absolute;
+    top: clamp(1.25rem, 2vw, 1.75rem);
+    right: clamp(1.25rem, 2vw, 1.75rem);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.3rem;
+    background: var(--glass);
     transition:
       rotate 0.4s var(--ease-out),
-      background-color 0.3s var(--ease-out);
+      background-color 0.3s ease;
   }
   .toggle::before,
   .toggle::after {
     position: absolute;
     inset: 50% auto auto 50%;
-    width: 0.8rem;
+    width: 0.75rem;
     height: 1.5px;
     background: currentColor;
     content: '';
@@ -212,55 +270,49 @@ const stats = [
   .toggle::after {
     rotate: 90deg;
   }
-  details[open] .toggle {
-    background: var(--color-accent);
-    color: var(--color-ink);
-    border-color: transparent;
+  .tile[open] .toggle {
     rotate: 45deg;
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
-  .title-block {
-    display: grid;
-    gap: 0.4rem;
-  }
-  .sub {
-    color: var(--color-text-dim);
-    font: 500 0.7rem/1.3 var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  @media (hover: hover) and (pointer: fine) {
+    .tile:not([open]):hover {
+      background-color: var(--color-ink-line);
+    }
+    .tile:not([open]) summary:hover .name {
+      translate: 0 -0.25rem;
+    }
+    .tile:not([open]) summary:hover .index {
+      opacity: 0.16;
+    }
   }
   .detail {
     display: grid;
-    gap: 1.5rem;
-    padding: 0 0 2.25rem;
+    gap: 1.75rem;
+    padding: 0 clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.5rem, 2.4vw, 2.25rem);
+  }
+  @media (min-width: 900px) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+    }
   }
   .text {
-    max-width: 36rem;
+    max-width: 34ch;
     margin: 0;
-    color: var(--color-text-dim);
-    font-size: 1.05rem;
-    line-height: 1.6;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.3;
   }
   .includes {
     display: grid;
-    gap: 0.6rem;
+    gap: 0.55rem;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .includes li {
-    display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
     font-size: 0.95rem;
   }
-  .includes li::before {
-    flex: none;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    content: '';
-    translate: 0 -0.1rem;
+  .includes li {
+    padding-top: 0.55rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
   }
   .quote {
     display: inline-flex;
@@ -269,59 +321,24 @@ const stats = [
     align-items: center;
     min-height: 2.75rem;
     padding: 0 1.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 99px;
+    border-radius: 0.375rem;
+    background: var(--color-ink);
     color: var(--color-text);
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      scale 0.16s var(--ease-out);
+    transition: scale 0.16s var(--ease-out);
   }
   .quote:active {
     scale: 0.97;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .quote:is(:hover, :focus-visible) {
-      border-color: transparent;
-      background: var(--color-accent);
-      color: var(--color-ink);
-    }
-  }
-  @media (min-width: 900px) {
-    summary {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) auto;
-      gap: 2rem;
-    }
-    .tags {
-      display: block;
-    }
-    .detail {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-      align-items: start;
-      gap: 1.5rem 2rem;
-      padding-right: 4.5rem;
-    }
-    .includes {
-      grid-row: span 2;
-    }
-  }
-  .mtags {
-    margin: 0;
-    color: var(--color-text-dim);
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-  @media (min-width: 900px) {
-    .mtags {
-      display: none;
-    }
+  .tile :focus-visible {
+    outline-color: currentColor;
   }
   @media (prefers-reduced-motion: reduce) {
     .name,
-    .toggle {
+    .toggle,
+    .index {
       transition: none;
     }
   }

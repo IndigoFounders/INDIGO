@@ -48,29 +48,29 @@ const people = [
     display: grid;
     gap: 0.4rem;
     padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
-    background: var(--color-ink-raised);
+    border-radius: 0.5rem;
+    background: radial-gradient(
+      120% 90% at 50% 120%,
+      var(--color-ink-line),
+      var(--color-ink-raised) 60%
+    );
   }
   .avatar {
     display: grid;
-    place-items: center;
-    width: 3.5rem;
-    aspect-ratio: 1;
-    margin-bottom: 2.5rem;
-    border-radius: 50%;
-    background: var(--color-text);
-    color: var(--color-ink);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  li:nth-child(3) .avatar {
-    background: var(--color-accent);
+    justify-items: start;
+    margin-bottom: 3.5rem;
+    color: color-mix(in srgb, var(--color-text) 16%, transparent);
+    font-size: clamp(5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.8;
   }
   h3 {
     margin: 0;
-    font-size: 1.1rem;
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
   .intro {
     display: flex;
@@ -87,9 +87,10 @@ const people = [
   }
   .role {
     margin: 0;
-    color: var(--color-accent);
-    font: 500 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.1em;
+    color: var(--color-text-dim);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
   .focus {

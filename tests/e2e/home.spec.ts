@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const [locale, title, quote] of [
-  ['es', 'Software con propósito.', 'Cotizar proyecto'],
-  ['en', 'Software with purpose.', 'Get a quote'],
+  ['es', 'Construimos lo que imaginas', 'Cotizar proyecto'],
+  ['en', 'We build what you imagine', 'Get a quote'],
 ] as const) {
   test(`la home responde en /${locale}`, async ({ page }) => {
     const response = await page.goto(`/${locale}/`);

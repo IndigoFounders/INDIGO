@@ -33,29 +33,29 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Bilingüe:** todo texto visible vive en `src/i18n/dictionaries.ts`, en `es` y `en`. Una prueba
   falla si las claves no coinciden. Rutas siempre con prefijo (`/es/...`, `/en/...`); usa
   `localizedPath`.
-- **Marca:** color de acento **naranja señal `#FF5A1F`** (logo, botón principal y la pieza que
-  se enciende en el hero) sobre negro, texto blanco cálido y vidrio neutro. Los colores viven solo
-  en `src/lib/brand.ts` y en los tokens de `src/styles/global.css`; una prueba
-  (`src/lib/brand-usage.test.ts`) falla si aparece un hex o un `rgb()` en otro archivo. La firma visual es el
-  ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de morado, laptops 3D ni Inter.
-- **Home:** estructura de estudio premium en `src/components/home/`, con ritmo oscuro → claro →
-  naranja: hero (el logo «i» en cristal líquido, trazado por un shader WebGL en
-  `src/components/hero/`, que refracta una ola de puntos en canvas 2D con un pulso de señal naranja;
-  el titular queda solo para lectores de pantalla), cifras y disciplinas, trabajo seleccionado en claro, «De la
+- **Marca (dirección «Monolito»):** blanco y negro absoluto, sin tono: fondo negro, texto blanco,
+  secciones claras en gris papel y un bloque blanco puro; el brillo lo ponen las partículas. Botón
+  principal blanco sobre negro (negro sobre claro). Los colores viven solo en `src/lib/brand.ts` y en
+  los tokens de `src/styles/global.css`; `src/lib/brand-usage.test.ts` falla si aparece un hex o un
+  `rgb()` en otro archivo y `src/styles/monochrome.test.ts` falla si un token tiene tono (salvo
+  `--color-danger`). La firma visual es el ángulo del logo (`--brand-angle`, pendiente 1:2). Nada de
+  naranja, morado, laptops 3D ni Inter.
+- **Home:** estructura de estudio premium en `src/components/home/`, con ritmo negro → claro →
+  blanco: hero (titular gigante centrado «Construimos lo que imaginas» sobre una ola de puntos
+  blancos en canvas 2D con un pulso de luz), cifras y disciplinas, trabajo seleccionado en claro, «De la
   idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
-  eligen», bloque naranja, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
-  disciplinas). Barra de navegación fija y flotante de vidrio con reflejo, píldora que sigue al cursor y
-  selector ES/EN con perilla; pie con el nombre gigante
+  eligen», bloque blanco, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
+  disciplinas). Barra fija a todo el ancho, transparente sobre el hero y negra esmerilada al hacer scroll, con
+  píldora que sigue al cursor y selector ES/EN; pie con el nombre gigante
   recortado. Los enlaces de sección viven en `src/lib/navLinks.ts`. Detrás de las secciones oscuras, un campo de partículas 3D
   (`components/AmbientField.astro`, lógica en `lib/ambient.ts`) que la cámara atraviesa con el
   scroll. Efectos: cifras que cuentan (`lib/countUp.ts`), etapas del proceso que se encienden,
   logo que gira en 3D en «Por qué nos eligen», focos de luz `.spot` + `[data-spotlight]`
   (`scripts/spotlight.ts`) e íconos reales del stack en `public/tech/` (skill-icons, MIT). La lógica pura vive en
-  `hero/particles.ts`, `hero/motion.ts` y `lib/scrollLight.ts`, con pruebas. Sin WebGL se ve
-  el logo plano sobre la ola; con `prefers-reduced-motion` nada se anima. Sin cifras ni
+  `hero/particles.ts`, `hero/motion.ts` y `lib/scrollLight.ts`, con pruebas. Con `prefers-reduced-motion` nada se anima. Sin cifras ni
   testimonios inventados: los trabajos que no son de clientes se marcan «Concepto».
-  Tipografía: Archivo variable (titulares en ancho 125 con `.font-display`) y JetBrains Mono para
-  códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
+  Tipografía: Big Shoulders Display (titulares condensados en mayúsculas con `.font-display`),
+  Hanken Grotesk para el cuerpo y JetBrains Mono solo para códigos. El logo sale de `src/lib/brand.ts`; tras cambiarlo, `npm run brand`.
 - **Datos:** RLS en todas las tablas y sin GRANT a `anon`. El navegador nunca habla con la base: lo
   público pasa por endpoints/Actions de Astro con `service_role`; el admin usa Supabase Auth y la
   tabla `admins`. Cambios de esquema solo como migración nueva en `supabase/migrations/`.

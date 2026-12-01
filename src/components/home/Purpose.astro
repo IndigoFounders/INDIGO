@@ -51,7 +51,7 @@ const stops = t(locale, 'purpose.route').split(' · ');
       grid-template-columns: 1fr 1fr;
     }
     article {
-      min-height: 18rem;
+      min-height: 24rem;
     }
   }
   article {
@@ -59,22 +59,26 @@ const stops = t(locale, 'purpose.route').split(' · ');
     align-content: space-between;
     gap: 2rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
-    border: 1px solid var(--line);
-    border-radius: 1.5rem;
-    background: linear-gradient(160deg, var(--color-ink-raised), var(--color-ink));
+    border-radius: 0.5rem;
+    background: radial-gradient(
+      120% 90% at 50% 120%,
+      var(--color-ink-line),
+      var(--color-ink-raised) 60%
+    );
   }
   .label {
     margin: 0;
-    color: var(--color-text-dim);
-    font: 500 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.16em;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 0.85;
     text-transform: uppercase;
   }
   article p {
     margin: 0;
-    font-size: clamp(1.2rem, 2vw, 1.6rem);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    color: var(--color-text-dim);
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+    line-height: 1.4;
     text-wrap: pretty;
   }
   .route {
@@ -87,8 +91,9 @@ const stops = t(locale, 'purpose.route').split(' · ');
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    font: 500 0.72rem/1.4 var(--font-mono);
-    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
   }
   .dim {
@@ -108,7 +113,10 @@ const stops = t(locale, 'purpose.route').split(' · ');
     position: relative;
     padding-left: 1.5rem;
     color: var(--color-text-dim);
-    font-size: 0.95rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-weight: 800;
+    text-transform: uppercase;
   }
   li::before {
     position: absolute;
@@ -125,8 +133,8 @@ const stops = t(locale, 'purpose.route').split(' · ');
   }
   li.here::before {
     border-color: transparent;
-    background: var(--color-accent);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 18%, transparent);
+    background: var(--color-text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-text) 18%, transparent);
   }
   @media (min-width: 900px) {
     ol {

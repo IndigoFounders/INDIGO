@@ -249,16 +249,17 @@ const links = sectionLinks;
     backdrop-filter: url(#liquid-glass) saturate(1.5) brightness(1.08);
   }
   /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
-     cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil. */
+     cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil.
+     :global() porque el selector de idioma es un componente Svelte sin el ámbito de Astro. */
   .brand,
   .links,
-  .actions > :not(.menu),
+  .actions > :global(:not(.menu)),
   .menu :global(.toggle) {
     transition: filter 0.3s ease;
   }
   [data-tone-l='light'] .brand,
   [data-tone-c='light'] .links,
-  [data-tone-r='light'] .actions > :not(.menu),
+  [data-tone-r='light'] .actions > :global(:not(.menu)),
   [data-tone-r='light'] .menu :global(.toggle) {
     filter: invert(1);
   }

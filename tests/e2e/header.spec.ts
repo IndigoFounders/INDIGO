@@ -97,7 +97,7 @@ test('al hacer scroll la barra es vidrio líquido: deja ver el fondo desenfocado
   await expect(page.locator('.site-header')).toHaveAttribute('data-scrolled', 'true');
   const glass = await page.locator('.site-header .bar').evaluate((el) => {
     const s = getComputedStyle(el, '::before');
-    return { bg: s.backgroundColor, filter: s.backdropFilter || s.webkitBackdropFilter };
+    return { bg: s.backgroundColor, filter: s.backdropFilter };
   });
   // Translúcido de verdad (no un negro casi opaco) y con desenfoque y saturación detrás.
   const alpha = Number(glass.bg.match(/[\d.]+(?=\))/)?.[0] ?? 1);

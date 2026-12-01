@@ -47,6 +47,11 @@ test('el trabajo muestra el sitio real del cliente en una ventana de Safari', as
   await expect(safari).toBeVisible();
   await expect(safari.locator('.lights i')).toHaveCount(3);
   await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
+  // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
+  // sin barras grises de relleno.
+  await expect(safari.locator('.tab.active')).toContainText('APEX IP Innovation Corp');
+  await expect(safari.locator('.bar')).toHaveCount(0);
+  await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
   const link = client.getByRole('link', { name: /Ver el sitio/ });
   await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
   await expect(link).toHaveAttribute('target', '_blank');
@@ -95,4 +100,16 @@ test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) =
   await page.goto('/es/');
   await expect(page.locator('main .phone')).toHaveCount(0);
   await expect(page.locator('main .device')).toHaveCount(0);
+});
+
+test('las disciplinas son una lista a todo el ancho, sin números de adorno', async ({ page }) => {
+  await page.goto('/es/');
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
+  const groups = services.getByRole('group');
+  const widths = await groups.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().width),
+  );
+  const list = await groups.first().evaluate((el) => el.parentElement!.clientWidth);
+  for (const w of widths) expect(w).toBeGreaterThan(list * 0.98);
+  await expect(groups.filter({ hasText: /\b0[1-6]\b/ })).toHaveCount(0);
 });

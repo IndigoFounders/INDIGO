@@ -96,6 +96,7 @@ const es = {
         'Asistentes con tus datos · Lectura y clasificación de documentos · Resúmenes y análisis · Integración segura con tu sistema',
     },
   },
+  horizon: { line1: 'Del boceto', line2: 'a producción' },
   work: {
     title: 'Ideas que ya se pueden ver.',
     client: 'Cliente',
@@ -350,6 +351,7 @@ const en: Dictionary = {
         'Assistants grounded in your data · Document reading and classification · Summaries and analysis · Secure integration with your system',
     },
   },
+  horizon: { line1: 'From sketch', line2: 'to production' },
   work: {
     title: 'Ideas you can already see.',
     client: 'Client',

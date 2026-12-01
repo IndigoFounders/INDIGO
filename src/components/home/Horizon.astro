@@ -1,0 +1,109 @@
+---
+// Transición «horizonte»: al pasar de las secciones oscuras a las claras, un suelo curvo con
+// borde de luz blanca sube por la pantalla, se aplana y la llena de papel. Solo con movimiento
+// permitido; la lógica vive en src/lib/horizon.ts.
+import { t, type Locale } from '../../i18n';
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<div class="rise" data-rise>
+  <div class="sky">
+    <div class="earth" aria-hidden="true"></div>
+    <p class="words font-display">
+      <span>{t(locale, 'horizon.line1')}</span>
+      <span class="dim">{t(locale, 'horizon.line2')}</span>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { stickyProgress } from '../../lib/heroZoom';
+  import { horizonFrame } from '../../lib/horizon';
+
+  const stage = document.querySelector<HTMLElement>('[data-rise]');
+  if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.dataset.rise = 'on';
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const f = horizonFrame(stickyProgress(stage.getBoundingClientRect(), innerHeight));
+      stage.style.setProperty('--rise', f.rise.toFixed(4));
+      stage.style.setProperty('--bend', f.bend.toFixed(4));
+      stage.style.setProperty('--text', f.text.toFixed(3));
+      // El texto oscuro solo existe sobre el suelo claro: antes no se muestra.
+      stage.toggleAttribute('data-text', f.text > 0);
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>
+
+<style>
+  .rise {
+    display: none;
+  }
+  .rise[data-rise='on'] {
+    position: relative;
+    display: block;
+    height: 220svh;
+  }
+  .sky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  /* El suelo: un círculo enorme color papel. Su borde lleva una banda gris por dentro y un
+     halo blanco por fuera, como el amanecer del clip pero sin color. */
+  .earth {
+    position: absolute;
+    top: calc(100% - var(--rise, 0) * 118%);
+    left: 50%;
+    width: calc(max(160vw, 260svh) + var(--bend, 1) * 220vw);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle closest-side,
+      var(--color-paper) 90%,
+      color-mix(in srgb, var(--color-paper-dim) 45%, var(--color-paper)) 97%,
+      var(--color-paper-raised) 100%
+    );
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--color-text) 85%, transparent),
+      0 0 40px 10px color-mix(in srgb, var(--color-text) 35%, transparent),
+      0 0 180px 70px color-mix(in srgb, var(--color-text) 12%, transparent);
+  }
+  .words {
+    position: absolute;
+    bottom: clamp(2rem, 6vh, 4rem);
+    left: var(--gutter);
+    display: grid;
+    margin: 0;
+    color: var(--color-paper-ink);
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    line-height: 0.95;
+    visibility: hidden;
+    opacity: var(--text, 0);
+    translate: 0 calc((1 - var(--text, 0)) * 1.5rem);
+  }
+  [data-text] .words {
+    visibility: visible;
+  }
+  /* Con el texto a la vista el suelo ya cubre la pantalla: el cielo pasa a papel para que las
+     esquinas no queden oscuras detrás de las letras. */
+  [data-text] .sky {
+    background: var(--color-paper);
+  }
+  .dim {
+    color: var(--color-paper-dim);
+  }
+</style>

@@ -34,11 +34,18 @@ test('el proceso tiene cinco etapas en orden', async ({ page }) => {
   await expect(steps.last()).toContainText('Entrega');
 });
 
-test('los conceptos de trabajo se presentan como conceptos, no como clientes', async ({ page }) => {
+test('el trabajo abre con el caso real de un cliente y marca los conceptos', async ({ page }) => {
   await page.goto('/es/');
   const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
-  await expect(work.getByRole('article')).toHaveCount(3);
+  await expect(work.getByRole('article')).toHaveCount(4);
   await expect(work.getByText('Concepto', { exact: true })).toHaveCount(3);
+  const client = work.getByRole('article').first();
+  await expect(client.getByRole('heading', { name: 'APEX IP Innovation Corp' })).toBeVisible();
+  await expect(client.getByText('Cliente', { exact: true })).toBeVisible();
+  const link = client.getByRole('link', { name: /Ver el sitio/ });
+  await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
 });
 
 test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {

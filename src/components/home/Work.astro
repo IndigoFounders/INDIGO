@@ -1,7 +1,10 @@
 ---
-// Trabajo seleccionado, en fondo claro. Por ahora conceptos propios, marcados como tales.
+// Trabajo seleccionado, en fondo claro: primero el caso real de un cliente (APEX) y luego
+// conceptos propios, marcados como tales.
 import { localizedPath, t, type Locale } from '../../i18n';
+import Arrow from '../ui/Arrow.astro';
 import Button from '../ui/Button.svelte';
+import Blueprint from './mock/Blueprint.astro';
 import Dashboard from './mock/Dashboard.astro';
 import Phone from './mock/Phone.astro';
 import Portal from './mock/Portal.astro';
@@ -14,6 +17,30 @@ const { locale } = Astro.props as { locale: Locale };
   <div class="wrap inner">
     <SectionTitle id="work-title" title={t(locale, 'work.title')} />
     <div class="grid">
+      <article class="card wide client">
+        <div class="stage">
+          <div class="shot">
+            <Blueprint />
+          </div>
+        </div>
+        <footer>
+          <h3>{t(locale, 'work.apex.title')}</h3>
+          <p>
+            {t(locale, 'work.apex.kind')} · {t(locale, 'work.apex.text')}
+          </p>
+          <span class="badge solid">{t(locale, 'work.client')}</span>
+          <a
+            class="visit link-draw"
+            href="https://apex-ip-innovation-corp.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t(locale, 'work.apex.visit')}
+            <Arrow diagonal />
+            <span class="sr-only">({t(locale, 'work.newTab')})</span>
+          </a>
+        </footer>
+      </article>
       <article class="card big">
         <div class="stage">
           <Dashboard />
@@ -108,6 +135,28 @@ const { locale } = Astro.props as { locale: Locale };
     .card:hover .stage > :global(*) {
       scale: 1.025;
     }
+  }
+  .shot {
+    max-width: 52rem;
+  }
+  .badge.solid {
+    border-color: var(--color-paper-ink);
+    background: var(--color-paper-ink);
+    color: var(--color-paper-raised);
+  }
+  .visit {
+    display: inline-flex;
+    grid-column: 1;
+    gap: 0.4rem;
+    align-items: center;
+    justify-self: start;
+    margin-top: 0.5rem;
+    color: var(--color-paper-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .client footer p {
+    max-width: 44rem;
   }
   .portal {
     max-width: 28rem;

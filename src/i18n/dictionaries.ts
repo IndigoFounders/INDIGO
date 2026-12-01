@@ -97,7 +97,15 @@ const es = {
   work: {
     title: 'Ideas que ya se pueden ver.',
     concept: 'Concepto',
-    note: 'Exploraciones de diseño propias. No representan clientes ni encargos.',
+    client: 'Cliente',
+    note: 'Salvo APEX, son exploraciones de diseño propias: no representan clientes ni encargos.',
+    newTab: 'se abre en una pestaña nueva',
+    apex: {
+      kind: 'Landing de convocatoria',
+      title: 'APEX IP Innovation Corp',
+      text: 'Programa de patentes en robótica: la convocatoria, las áreas, las etapas de evaluación y el registro con código.',
+      visit: 'Ver el sitio',
+    },
     cta: 'Pensemos en tu producto',
     workspace: { kind: 'Plataforma web', title: 'Claridad para el trabajo diario' },
     mobile: { kind: 'Experiencia móvil', title: 'Lo esencial, siempre a mano' },
@@ -346,7 +354,15 @@ const en: Dictionary = {
   work: {
     title: 'Ideas you can already see.',
     concept: 'Concept',
-    note: 'Our own design explorations. They do not represent clients or commissions.',
+    client: 'Client',
+    note: 'Apart from APEX, these are our own design explorations, not clients or commissions.',
+    newTab: 'opens in a new tab',
+    apex: {
+      kind: 'Call-for-applications landing',
+      title: 'APEX IP Innovation Corp',
+      text: 'A robotics patent program: the call, focus areas, evaluation stages and sign-up with a code.',
+      visit: 'Visit the site',
+    },
     cta: "Let's think about your product",
     workspace: { kind: 'Web platform', title: 'Clarity for everyday work' },
     mobile: { kind: 'Mobile experience', title: 'The essentials, always at hand' },

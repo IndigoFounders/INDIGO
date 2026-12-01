@@ -1,0 +1,180 @@
+---
+// Mockup decorativo del sitio de APEX: una lámina técnica oscura con el brazo robótico en
+// línea, el titular de la convocatoria y el cajetín del plano («FIG. 01 · Hoja 1 de 5»).
+---
+
+<div class="sheet" aria-hidden="true">
+  <div class="chrome">
+    <i></i>
+    <i></i>
+    <i></i>
+    <span>apex-ip-innovation-corp.vercel.app</span>
+  </div>
+  <div class="page">
+    <div class="copy">
+      <span class="tag">Convocatoria 2026</span>
+      <b>Programa de patentes en robótica</b>
+      <span class="line"></span>
+      <span class="line short"></span>
+      <span class="cta">Postular</span>
+    </div>
+    <svg class="arm" viewBox="0 0 240 200" fill="none">
+      <g class="dim">
+        <path d="M20 186H220M20 182v8M220 182v8" />
+        <path d="M206 30v130M202 30h8M202 160h8" />
+      </g>
+      <g class="draw">
+        <rect x="70" y="160" width="80" height="18" rx="2" />
+        <path d="M86 160l8-16h32l8 16" />
+        <circle cx="110" cy="138" r="10" />
+        <path d="M104 130L72 70M116 130L84 66" />
+        <circle cx="78" cy="66" r="9" />
+        <path d="M86 60l70-26M84 72l76-28" />
+        <circle cx="162" cy="40" r="7" />
+        <path d="M166 34l18-10M168 44l20 2M184 24l8 6M188 46l6-6" />
+      </g>
+      <g class="dim">
+        <circle cx="110" cy="138" r="18" stroke-dasharray="2 4" />
+        <path d="M30 70h30M30 66v8" />
+      </g>
+    </svg>
+    <dl class="block">
+      <div>
+        <dt>Fig.</dt>
+        <dd>01</dd>
+      </div>
+      <div>
+        <dt>Hoja</dt>
+        <dd>1 de 5</dd>
+      </div>
+      <div>
+        <dt>Escala</dt>
+        <dd>1:1</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<style>
+  .sheet {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-paper-ink) 18%, transparent);
+    border-radius: 0.5rem;
+    background: var(--color-ink);
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-paper-ink) 55%, transparent);
+    color: var(--color-text);
+    text-align: left;
+  }
+  .chrome {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--color-ink-line);
+    background: var(--color-ink-raised);
+  }
+  .chrome i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-ink-line);
+  }
+  .chrome span {
+    margin-left: 0.6rem;
+    color: var(--color-text-dim);
+    font: 0.62rem/1 var(--font-mono);
+  }
+  /* Cuadrícula de plano: líneas finas cada 1,5 rem. */
+  .page {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    min-height: clamp(15rem, 30vw, 22rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px) 0
+        0 / 1.5rem 1.5rem,
+      linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--color-text) 5%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 1.5rem 1.5rem;
+  }
+  .copy {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .tag {
+    color: var(--color-text-dim);
+    font: 600 0.55rem/1 var(--font-mono);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .copy b {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3.2vw, 2.6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .line {
+    width: 80%;
+    height: 0.3rem;
+    border-radius: 1px;
+    background: var(--color-ink-line);
+  }
+  .line.short {
+    width: 55%;
+  }
+  .cta {
+    margin-top: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.25rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+  .arm {
+    width: 100%;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .draw {
+    stroke: var(--color-text);
+    stroke-width: 1.6;
+  }
+  .dim {
+    stroke: var(--color-text-faint);
+    stroke-width: 0.8;
+  }
+  .block {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    margin: 0;
+    border: 1px solid var(--color-ink-line);
+    font: 0.5rem/1 var(--font-mono);
+  }
+  .block div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.3rem 0.5rem;
+  }
+  .block div + div {
+    border-left: 1px solid var(--color-ink-line);
+  }
+  .block dt {
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+  }
+  .block dd {
+    margin: 0;
+    color: var(--color-text);
+  }
+</style>

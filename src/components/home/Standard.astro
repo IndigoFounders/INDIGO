@@ -1,8 +1,7 @@
 ---
-// Bloque blanco a pantalla completa: el estándar, con mockups inclinados al ángulo de la marca.
+// Bloque blanco a pantalla completa: el estándar, con portales de seguimiento inclinados al
+// ángulo de la marca.
 import { localizedPath, t, type Locale } from '../../i18n';
-import Dashboard from './mock/Dashboard.astro';
-import Phone from './mock/Phone.astro';
 import Portal from './mock/Portal.astro';
 import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
@@ -34,22 +33,22 @@ const { locale } = Astro.props as { locale: Locale };
     </div>
     <div class="wall" aria-hidden="true">
       <div class="tiles">
+        <div class="tile dark">
+          <Portal />
+        </div>
         <div class="tile">
-          <Dashboard />
+          <Portal />
         </div>
         <div class="tile dark">
           <Portal />
         </div>
         <div class="tile">
-          <Phone />
-        </div>
-        <div class="tile">
-          <Dashboard />
-        </div>
-        <div class="tile">
-          <Phone />
+          <Portal />
         </div>
         <div class="tile dark">
+          <Portal />
+        </div>
+        <div class="tile">
           <Portal />
         </div>
       </div>

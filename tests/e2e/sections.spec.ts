@@ -90,3 +90,9 @@ test('las secciones sin etiqueta no muestran un punto naranja huérfano', async 
   // La que sí la tiene la sigue mostrando.
   await expect(page.locator('.standard .head .eyebrow')).toHaveCount(1);
 });
+
+test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) => {
+  await page.goto('/es/');
+  await expect(page.locator('main .phone')).toHaveCount(0);
+  await expect(page.locator('main .device')).toHaveCount(0);
+});

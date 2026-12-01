@@ -49,7 +49,10 @@ test('el trabajo muestra el sitio real del cliente en una ventana de Safari', as
   await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
   // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
   // sin barras grises de relleno.
-  await expect(safari.locator('.tab.active')).toContainText('APEX IP Innovation Corp');
+  // Safari de macOS actual: una sola fila, con las pestañas dentro del campo de dirección.
+  await expect(safari.locator('.address .tab')).toHaveCount(2);
+  await expect(safari.locator('.address .tab.active')).toContainText('apex-ip-innovation-corp');
+  await expect(safari.locator('.address .tab:not(.active)')).toContainText('APEX IP Innovation');
   await expect(safari.locator('.bar')).toHaveCount(0);
   await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
   const link = client.getByRole('link', { name: /Ver el sitio/ });

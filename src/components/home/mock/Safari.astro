@@ -1,7 +1,7 @@
 ---
-// Ventana de Safari (macOS, modo claro) con una reproducción del sitio de APEX IP Innovation Corp.
-// Se cuida lo que hace creíble una ventana real: barra de pestañas, barra de herramientas
-// translúcida con la página pasando por debajo, barra de desplazamiento flotante y sombra de
+// Ventana de Safari (macOS actual, modo oscuro) con una reproducción del sitio de APEX IP Innovation Corp.
+// Se cuida lo que hace creíble una ventana real: una sola fila de vidrio con las pestañas dentro
+// del campo de dirección y la página pasando por debajo, barra de desplazamiento flotante y sombra de
 // ventana de macOS. El semáforo va en gris, como el de una ventana sin foco, para no salir del
 // blanco y negro. El texto de la página resume el sitio del cliente (solo en español) y se
 // desplaza con el scroll (--t lo pone Work.astro).
@@ -11,57 +11,54 @@ const stages = ['Registro', 'Revisión', 'Entrevista', 'Evaluación', 'Resultado
 
 <div class="safari" aria-hidden="true">
   <div class="chrome">
-    <div class="toolbar">
-      <span class="lights">
-        <i></i>
-        <i></i>
-        <i></i>
-      </span>
-      <span class="tools">
-        <svg viewBox="0 0 20 20">
-          <rect x="2.5" y="4" width="15" height="12" rx="2.5"></rect>
-          <path d="M8 4v12"></path>
-        </svg>
-        <svg viewBox="0 0 20 20">
-          <path d="M12 5l-5 5 5 5"></path>
-        </svg>
-        <svg viewBox="0 0 20 20" class="off">
-          <path d="M8 5l5 5-5 5"></path>
-        </svg>
-      </span>
-      <span class="address">
-        <svg viewBox="0 0 20 20" class="lock">
-          <rect x="5" y="9" width="10" height="7.5" rx="1.5"></rect>
-          <path d="M7 9V7a3 3 0 0 1 6 0v2"></path>
-        </svg>
-        <span class="host">apex-ip-innovation-corp.vercel.app</span>
-        <svg viewBox="0 0 20 20" class="reload">
-          <path d="M15 10a5 5 0 1 1-1.5-3.6M15 4v3h-3"></path>
-        </svg>
-      </span>
-      <span class="tools end">
-        <svg viewBox="0 0 20 20">
-          <path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M5 10v6h10v-6"></path>
-        </svg>
-        <svg viewBox="0 0 20 20">
-          <path d="M10 4v12M4 10h12"></path>
-        </svg>
-        <svg viewBox="0 0 20 20">
-          <rect x="3" y="6" width="11" height="10" rx="2"></rect>
-          <path d="M6 6V4h11v10h-3"></path>
-        </svg>
-      </span>
-    </div>
-    <div class="tabs">
-      <span class="tab active">
-        <span class="favicon">A</span>
+    <span class="lights">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="pill side">
+      <svg viewBox="0 0 20 20">
+        <rect x="2.5" y="4" width="15" height="12" rx="2.5"></rect>
+        <path d="M8 4v12M4.5 7h1.5M4.5 9.5h1.5"></path>
+      </svg>
+      <svg viewBox="0 0 20 20" class="small">
+        <path d="M6 8l4 4 4-4"></path>
+      </svg>
+    </span>
+    <span class="pill round">
+      <svg viewBox="0 0 20 20">
+        <path d="M12 5l-5 5 5 5"></path>
+      </svg>
+    </span>
+    <span class="address">
+      <span class="tab">
+        <span class="favicon ghost">
+          <svg viewBox="0 0 20 20">
+            <path d="M4 14c2-5 10-5 12 0M7 14c1-2.5 5-2.5 6 0"></path>
+          </svg>
+        </span>
         <span class="label">Programa de Patentes en Robótica | APEX IP Innovation Corp</span>
       </span>
-      <span class="tab">
-        <span class="favicon ghost"></span>
-        <span class="label">Bases de la convocatoria</span>
+      <span class="tab active">
+        <span class="favicon">A</span>
+        <span class="label host">apex-ip-innovation-corp.vercel.app</span>
+        <svg viewBox="0 0 20 20" class="reader">
+          <path d="M4 6h12M4 10h12M4 14h8"></path>
+        </svg>
       </span>
-    </div>
+    </span>
+    <span class="pill group">
+      <svg viewBox="0 0 20 20">
+        <path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M5 10v6h10v-6"></path>
+      </svg>
+      <svg viewBox="0 0 20 20">
+        <path d="M10 4v12M4 10h12"></path>
+      </svg>
+      <svg viewBox="0 0 20 20">
+        <rect x="3" y="6" width="11" height="10" rx="2"></rect>
+        <path d="M6 6V4h11v10h-3"></path>
+      </svg>
+    </span>
   </div>
   <div class="viewport">
     <div class="page" data-inner>
@@ -199,140 +196,150 @@ const stages = ['Registro', 'Revisión', 'Entrevista', 'Evaluación', 'Resultado
     color: var(--color-paper-ink);
     text-align: left;
   }
-  /* Barra de herramientas y pestañas: vidrio claro sobre la página, que pasa por debajo. */
+  /* Barra de Safari en macOS actual (modo oscuro): una sola fila de vidrio con el semáforo,
+     los botones agrupados en píldoras y las pestañas dentro del campo de dirección. La página
+     pasa por debajo. */
   .chrome {
     position: absolute;
     inset: 0 0 auto;
     z-index: 2;
-    background: color-mix(in srgb, var(--color-paper) 94%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-paper-ink) 14%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
-  }
-  .toolbar {
-    display: grid;
-    grid-template-columns: auto auto 1fr auto;
-    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+    display: flex;
+    gap: 0.6rem;
     align-items: center;
-    height: 3.25rem;
-    padding-inline: 1.1rem;
+    height: 3.6rem;
+    padding-inline: 1rem 0.75rem;
+    background: color-mix(in srgb, var(--color-ink-line) 88%, transparent);
+    border-bottom: 1px solid var(--color-ink);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    color: var(--color-text);
   }
   .lights {
     display: flex;
+    flex: none;
     gap: 0.5rem;
+    margin-right: 0.6rem;
   }
   .lights i {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.8rem;
+    height: 0.8rem;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--color-paper-ink) 16%, var(--color-paper));
-    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-paper-ink) 22%, transparent);
+    background: color-mix(in srgb, var(--color-text) 30%, var(--color-ink-line));
   }
-  .tools {
+  .pill,
+  .address {
     display: flex;
+    flex: none;
+    align-items: center;
+    height: 2.4rem;
+    border-radius: 99rem;
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    box-shadow:
+      inset 0 0 0 0.5px color-mix(in srgb, var(--color-text) 16%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  .pill {
     gap: 0.9rem;
+    padding-inline: 0.8rem;
+  }
+  .pill.round {
+    justify-content: center;
+    width: 2.4rem;
+    padding: 0;
   }
   svg {
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
-    stroke: var(--color-paper-dim);
+    stroke: var(--color-text);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .off {
-    opacity: 0.35;
+  .side {
+    gap: 0.35rem;
+  }
+  .small {
+    width: 0.8rem;
+    height: 0.8rem;
+    stroke: var(--color-text-dim);
   }
   .address {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-    justify-self: center;
-    width: min(100%, 30rem);
-    height: 2.1rem;
-    padding-inline: 0.75rem;
-    border-radius: 0.5rem;
-    background: var(--color-paper-raised);
-    box-shadow:
-      0 0 0 0.5px color-mix(in srgb, var(--color-paper-ink) 14%, transparent),
-      0 1px 2px color-mix(in srgb, var(--color-paper-ink) 8%, transparent);
-    color: var(--color-paper-ink);
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-  .host {
     flex: 1;
-    overflow: hidden;
-    text-align: center;
-    text-overflow: ellipsis;
+    gap: 0.25rem;
+    justify-content: center;
+    min-width: 0;
+    margin-inline: auto;
+    max-width: 48rem;
+    padding: 0.25rem;
   }
-  .lock,
-  .reload {
-    flex: none;
-    width: 0.85rem;
-    height: 0.85rem;
-  }
-  /* Pestañas al estilo de Safari: la activa se funde con la barra, la otra queda atenuada. */
-  .tabs {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 1px;
-    height: 2rem;
-    padding: 0 0.5rem 0.35rem;
+  .group {
+    margin-left: auto;
   }
   .tab {
     display: flex;
-    gap: 0.45rem;
+    flex: 1;
+    gap: 0.5rem;
     align-items: center;
     justify-content: center;
     min-width: 0;
+    height: 100%;
     padding-inline: 0.75rem;
-    border-radius: 0.4rem;
-    color: var(--color-paper-dim);
-    font-size: 0.72rem;
+    border-radius: 99rem;
+    color: var(--color-text);
+    font-size: 0.82rem;
   }
   .tab.active {
-    background: var(--color-paper-raised);
-    box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--color-paper-ink) 12%, transparent);
-    color: var(--color-paper-ink);
+    background: color-mix(in srgb, var(--color-text) 9%, transparent);
+  }
+  .tab.active .host {
+    color: var(--color-text-dim);
   }
   .label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .reader {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    stroke: var(--color-text-dim);
+  }
   .favicon {
     display: grid;
     flex: none;
     place-items: center;
-    width: 0.9rem;
-    height: 0.9rem;
-    border-radius: 0.2rem;
-    background: var(--color-ink);
-    color: var(--color-text);
-    font: 800 0.55rem/1 var(--font-display);
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 0.25rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font: 800 0.65rem/1 var(--font-display);
   }
   .favicon.ghost {
-    background: var(--color-paper-line);
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--color-text-dim);
+  }
+  .favicon.ghost svg {
+    width: 0.8rem;
+    height: 0.8rem;
   }
   @media (max-width: 640px) {
-    .tools,
-    .reload {
-      display: none;
+    .chrome {
+      gap: 0.5rem;
+      padding-inline: 0.75rem;
     }
-    .toolbar {
-      grid-template-columns: auto 1fr;
-      padding-inline: 0.85rem;
-    }
-    .address {
-      font-size: 0.7rem;
-    }
-    .tabs {
-      grid-template-columns: 1fr;
-    }
+    .side,
+    .group,
     .tab:not(.active) {
       display: none;
+    }
+    .lights {
+      margin-right: 0.25rem;
+    }
+    .tab {
+      font-size: 0.72rem;
     }
   }
   /* La página ocupa la ventana entera; arranca bajo la barra y se desliza por detrás. */
@@ -345,7 +352,7 @@ const stages = ['Registro', 'Revisión', 'Entrevista', 'Evaluación', 'Resultado
   }
   .scrollbar {
     position: absolute;
-    top: calc(5.6rem + var(--t, 0) * (100% - 5.6rem - 4.5rem - 0.4rem));
+    top: calc(4rem + var(--t, 0) * (100% - 4rem - 4.5rem - 0.4rem));
     right: 0.25rem;
     width: 0.375rem;
     height: 4.5rem;
@@ -355,7 +362,7 @@ const stages = ['Registro', 'Revisión', 'Entrevista', 'Evaluación', 'Resultado
   .page {
     display: grid;
     gap: clamp(3rem, 6vw, 5.5rem);
-    padding: 5.25rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+    padding: 3.6rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
     background:
       linear-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px) 0
         0 / 1.5rem 1.5rem,

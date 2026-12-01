@@ -88,3 +88,20 @@ for (const width of [960, 1080, 1200, 1440]) {
     expect(await actions.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   });
 }
+
+test('al hacer scroll la barra es vidrio líquido: deja ver el fondo desenfocado', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  await page.evaluate(() => scrollTo(0, innerHeight * 3));
+  await expect(page.locator('.site-header')).toHaveAttribute('data-scrolled', 'true');
+  const glass = await page.locator('.site-header .bar').evaluate((el) => {
+    const s = getComputedStyle(el, '::before');
+    return { bg: s.backgroundColor, filter: s.backdropFilter || s.webkitBackdropFilter };
+  });
+  // Translúcido de verdad (no un negro casi opaco) y con desenfoque y saturación detrás.
+  const alpha = Number(glass.bg.match(/[\d.]+(?=\))/)?.[0] ?? 1);
+  expect(alpha).toBeLessThanOrEqual(0.55);
+  expect(glass.filter).toMatch(/blur/);
+  expect(glass.filter).toMatch(/saturate/);
+});

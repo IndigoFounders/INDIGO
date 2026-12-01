@@ -29,6 +29,8 @@ const es = {
   },
   hero: {
     title: 'Construimos lo que imaginas',
+    splitLeft: 'Hecho',
+    splitRight: 'a medida',
     subtitle: 'Estudio de software · La Paz, Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
@@ -286,6 +288,8 @@ const en: Dictionary = {
   },
   hero: {
     title: 'We build what you imagine',
+    splitLeft: 'Made',
+    splitRight: 'to measure',
     subtitle: 'Software studio · La Paz, Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',

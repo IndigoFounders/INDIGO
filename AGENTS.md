@@ -42,7 +42,8 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   naranja, morado, laptops 3D ni Inter.
 - **Home:** estructura de estudio premium en `src/components/home/`, con ritmo negro → claro →
   blanco: hero (titular gigante centrado «Construimos lo que imaginas» sobre una ola de puntos
-  blancos en canvas 2D con un pulso de luz), cifras y disciplinas, trabajo seleccionado en claro, «De la
+  blancos en canvas 2D con un pulso de luz; al bajar se aleja a una pantalla pequeña entre «Hecho» y
+  «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), cifras y disciplinas, trabajo en claro (el sitio real de APEX dentro de una ventana de Safari), «De la
   idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
   eligen», bloque blanco, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
   disciplinas). Barra fija a todo el ancho, transparente sobre el hero y negra esmerilada al hacer scroll, con

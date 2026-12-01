@@ -98,9 +98,7 @@ const es = {
   },
   work: {
     title: 'Ideas que ya se pueden ver.',
-    concept: 'Concepto',
     client: 'Cliente',
-    note: 'Salvo APEX, son exploraciones de diseño propias: no representan clientes ni encargos.',
     newTab: 'se abre en una pestaña nueva',
     apex: {
       kind: 'Landing de convocatoria',
@@ -109,9 +107,6 @@ const es = {
       visit: 'Ver el sitio',
     },
     cta: 'Pensemos en tu producto',
-    workspace: { kind: 'Plataforma web', title: 'Claridad para el trabajo diario' },
-    mobile: { kind: 'Experiencia móvil', title: 'Lo esencial, siempre a mano' },
-    portal: { kind: 'Portal de clientes', title: 'El avance de un proyecto, con un código' },
   },
   build: {
     title: 'De la idea al lanzamiento.',
@@ -357,9 +352,7 @@ const en: Dictionary = {
   },
   work: {
     title: 'Ideas you can already see.',
-    concept: 'Concept',
     client: 'Client',
-    note: 'Apart from APEX, these are our own design explorations, not clients or commissions.',
     newTab: 'opens in a new tab',
     apex: {
       kind: 'Call-for-applications landing',
@@ -368,9 +361,6 @@ const en: Dictionary = {
       visit: 'Visit the site',
     },
     cta: "Let's think about your product",
-    workspace: { kind: 'Web platform', title: 'Clarity for everyday work' },
-    mobile: { kind: 'Mobile experience', title: 'The essentials, always at hand' },
-    portal: { kind: 'Client portal', title: "A project's progress, with one code" },
   },
   build: {
     title: 'From idea to launch.',

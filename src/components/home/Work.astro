@@ -1,13 +1,10 @@
 ---
-// Trabajo seleccionado, en fondo claro: primero el caso real de un cliente (APEX) y luego
-// conceptos propios, marcados como tales.
+// Trabajo: el sitio real que hicimos para APEX IP Innovation Corp, dentro de una ventana de
+// Safari. Al bajar por la sección, la página interior se desplaza como si alguien la recorriera.
 import { localizedPath, t, type Locale } from '../../i18n';
 import Arrow from '../ui/Arrow.astro';
 import Button from '../ui/Button.svelte';
-import Blueprint from './mock/Blueprint.astro';
-import Dashboard from './mock/Dashboard.astro';
-import Phone from './mock/Phone.astro';
-import Portal from './mock/Portal.astro';
+import Safari from './mock/Safari.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -16,19 +13,19 @@ const { locale } = Astro.props as { locale: Locale };
 <section id="trabajo" class="work on-paper" aria-labelledby="work-title">
   <div class="wrap inner">
     <SectionTitle id="work-title" title={t(locale, 'work.title')} />
-    <div class="grid">
-      <article class="card wide client">
-        <div class="stage">
-          <div class="shot">
-            <Blueprint />
-          </div>
-        </div>
-        <footer>
+    <article class="client">
+      <div class="window" data-browse>
+        <Safari />
+      </div>
+      <footer>
+        <div class="meta">
+          <span class="badge">{t(locale, 'work.client')}</span>
           <h3>{t(locale, 'work.apex.title')}</h3>
           <p>
             {t(locale, 'work.apex.kind')} · {t(locale, 'work.apex.text')}
           </p>
-          <span class="badge solid">{t(locale, 'work.client')}</span>
+        </div>
+        <div class="actions">
           <a
             class="visit link-draw"
             href="https://apex-ip-innovation-corp.vercel.app"
@@ -39,47 +36,40 @@ const { locale } = Astro.props as { locale: Locale };
             <Arrow diagonal />
             <span class="sr-only">({t(locale, 'work.newTab')})</span>
           </a>
-        </footer>
-      </article>
-      <article class="card big">
-        <div class="stage">
-          <Dashboard />
+          <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'work.cta')}</Button>
         </div>
-        <footer>
-          <h3>{t(locale, 'work.workspace.title')}</h3>
-          <p>{t(locale, 'work.workspace.kind')}</p>
-          <span class="badge">{t(locale, 'work.concept')}</span>
-        </footer>
-      </article>
-      <article class="card">
-        <div class="stage tall">
-          <Phone />
-        </div>
-        <footer>
-          <h3>{t(locale, 'work.mobile.title')}</h3>
-          <p>{t(locale, 'work.mobile.kind')}</p>
-          <span class="badge">{t(locale, 'work.concept')}</span>
-        </footer>
-      </article>
-      <article class="card wide">
-        <div class="stage">
-          <div class="portal">
-            <Portal />
-          </div>
-        </div>
-        <footer>
-          <h3>{t(locale, 'work.portal.title')}</h3>
-          <p>{t(locale, 'work.portal.kind')}</p>
-          <span class="badge">{t(locale, 'work.concept')}</span>
-        </footer>
-      </article>
-    </div>
-    <div class="foot">
-      <p class="note">{t(locale, 'work.note')}</p>
-      <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'work.cta')}</Button>
-    </div>
+      </footer>
+    </article>
   </div>
 </section>
+
+<script>
+  import { sectionProgress } from '../../lib/scrollLight';
+
+  const window_ = document.querySelector<HTMLElement>('[data-browse]');
+  const viewport = window_?.querySelector<HTMLElement>('.viewport');
+  const page = window_?.querySelector<HTMLElement>('[data-inner]');
+  if (window_ && viewport && page && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const travel = Math.max(0, page.scrollHeight - viewport.clientHeight);
+      const p = sectionProgress(window_.getBoundingClientRect(), innerHeight);
+      // Arranca cuando la ventana ya está entera a la vista y termina antes de que salga.
+      const t = Math.min(1, Math.max(0, (p - 0.62) / 0.3));
+      page.style.translate = `0 ${(-travel * t).toFixed(1)}px`;
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>
 
 <style>
   .work {
@@ -89,128 +79,65 @@ const { locale } = Astro.props as { locale: Locale };
     display: grid;
     gap: clamp(2.5rem, 6vw, 4.5rem);
   }
-  .grid {
+  .client {
     display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
-  @media (min-width: 900px) {
-    .grid {
-      grid-template-columns: 1.55fr 1fr;
-    }
-    .wide {
-      grid-column: 1 / -1;
-    }
-  }
-  .card {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 1rem;
-  }
-  .stage {
-    display: grid;
-    place-items: center;
-    padding: clamp(1.5rem, 4vw, 3.5rem);
-    border-radius: 0.5rem;
-    background: radial-gradient(
-      120% 100% at 50% 0%,
-      var(--color-paper-raised),
-      var(--color-paper-line)
-    );
-    overflow: hidden;
-  }
-  .stage {
-    transition:
-      translate 0.3s var(--ease-out),
-      box-shadow 0.3s var(--ease-out);
-  }
-  .stage > :global(*) {
+  .window {
     width: 100%;
-    transition: scale 0.6s var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .card:hover .stage {
-      translate: 0 -2px;
-      box-shadow: 0 28px 50px -34px color-mix(in srgb, var(--color-paper-ink) 45%, transparent);
-    }
-    .card:hover .stage > :global(*) {
-      scale: 1.025;
-    }
-  }
-  .shot {
-    max-width: 52rem;
-  }
-  .badge.solid {
-    border-color: var(--color-paper-ink);
-    background: var(--color-paper-ink);
-    color: var(--color-paper-raised);
-  }
-  .visit {
-    display: inline-flex;
-    grid-column: 1;
-    gap: 0.4rem;
-    align-items: center;
-    justify-self: start;
-    margin-top: 0.5rem;
-    color: var(--color-paper-ink);
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .client footer p {
-    max-width: 44rem;
-  }
-  .portal {
-    max-width: 28rem;
-    rotate: calc(var(--brand-angle) * -0.25);
+    max-width: 72rem;
+    margin-inline: auto;
   }
   footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    justify-content: space-between;
+    align-items: end;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .meta {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
+    gap: 0.6rem;
+    justify-items: start;
+    max-width: 40rem;
   }
   h3 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-size: clamp(2rem, 4vw, 3.4rem);
     font-weight: 800;
-    line-height: 0.95;
+    line-height: 0.92;
     text-transform: uppercase;
   }
-  footer p {
-    grid-row: 2;
+  .meta p {
     margin: 0;
     color: var(--color-paper-dim);
-    font-size: 0.9rem;
+    line-height: 1.55;
   }
   .badge {
-    grid-row: 1 / span 2;
-    align-self: center;
     padding: 0.35rem 0.7rem;
-    border: 1px solid var(--line-strong);
     border-radius: 0.3rem;
-    color: var(--color-paper-dim);
+    background: var(--color-paper-ink);
+    color: var(--color-paper-raised);
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-  .foot {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    gap: 1.25rem 1.75rem;
     align-items: center;
-    gap: 1.5rem;
   }
-  .note {
-    max-width: 28rem;
-    margin: 0;
-    color: var(--color-paper-dim);
-    font-size: 0.9rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .stage,
-    .stage > :global(*) {
-      transition: none;
-    }
+  .visit {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--color-paper-ink);
+    font-weight: 600;
   }
 </style>

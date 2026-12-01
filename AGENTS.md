@@ -46,7 +46,7 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), cifras y disciplinas, trabajo en claro (el sitio real de APEX dentro de una ventana de Safari), «De la
   idea al lanzamiento» (palabras que se encienden con el scroll), proceso, stack, «Por qué nos
   eligen», bloque blanco, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
-  disciplinas). Barra fija a todo el ancho, transparente sobre el hero y negra esmerilada al hacer scroll, con
+  disciplinas). Barra flotante y redondeada de vidrio líquido claro (refracción con borde de colores en Chromium vía `lib/glass.ts`; el texto se invierte sobre secciones claras), con
   píldora que sigue al cursor y selector ES/EN; pie con el nombre gigante
   recortado. Los enlaces de sección viven en `src/lib/navLinks.ts`. Detrás de las secciones oscuras, un campo de partículas 3D
   (`components/AmbientField.astro`, lógica en `lib/ambient.ts`) que la cámara atraviesa con el

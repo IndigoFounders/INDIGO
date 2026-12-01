@@ -49,15 +49,125 @@ const links = sectionLinks;
       </div>
     </div>
   </div>
+  <!-- Refracción del vidrio (solo Chromium sabe usar un filtro SVG como backdrop-filter). El
+       mapa de desplazamiento se genera a la medida de la barra en el script. -->
+  <svg class="lens" width="0" height="0" aria-hidden="true">
+    <filter
+      id="liquid-glass"
+      filterUnits="userSpaceOnUse"
+      primitiveUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB"
+      x="0"
+      y="0"
+      width="1"
+      height="1"
+    >
+      <feImage result="map" preserveAspectRatio="none" x="0" y="0" width="1" height="1"></feImage>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="-34"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="dr"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="dr"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="r"
+      ></feColorMatrix>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="-40"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="dg"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="dg"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="g"
+      ></feColorMatrix>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="map"
+        scale="-46"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="db"
+      ></feDisplacementMap>
+      <feColorMatrix
+        in="db"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+        result="b"
+      ></feColorMatrix>
+      <feBlend in="r" in2="g" mode="screen" result="rg"></feBlend>
+      <feBlend in="rg" in2="b" mode="screen"></feBlend>
+    </filter>
+  </svg>
 </header>
 
 <script>
-  // La barra es transparente sobre el hero y se vuelve vidrio líquido al hacer scroll.
+  import { displacementMap } from '../lib/glass';
+
+  // Barra flotante de vidrio líquido. Marca si ya se dejó el inicio y si lo que pasa por detrás
+  // es claro (data-tone), para que el texto cambie a oscuro y se siga leyendo.
   const header = document.querySelector<HTMLElement>('.site-header');
-  if (header) {
-    const update = () => (header.dataset.scrolled = String(scrollY > 40));
-    addEventListener('scroll', update, { passive: true });
+  const bar = header?.querySelector<HTMLElement>('.bar');
+  if (header && bar) {
+    const LIGHT = '.on-paper, .on-accent, [data-text] .sky, .earth';
+    const toneAt = (x: number, y: number) => {
+      const under = document.elementsFromPoint(x, y).find((el) => !header.contains(el));
+      return under?.closest(LIGHT) ? 1 : 0;
+    };
+    let queued = false;
+    const update = () => {
+      queued = false;
+      header.dataset.scrolled = String(scrollY > 40);
+      const r = bar.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      // Cada zona (logo, enlaces, acciones) mira su propio fondo.
+      const tones = [r.left + 24, r.left + r.width / 2, r.right - 24].map((x) => toneAt(x, y));
+      (['toneL', 'toneC', 'toneR'] as const).forEach(
+        (zone, i) => (header.dataset[zone] = tones[i] ? 'light' : 'dark'),
+      );
+      header.dataset.tone = tones.filter(Boolean).length >= 2 ? 'light' : 'dark';
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
     update();
+
+    // Refracción con borde de colores: solo en navegadores Chromium; el resto se queda con el
+    // desenfoque, que ya se ve bien.
+    const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } })
+      .userAgentData?.brands;
+    const filter = header.querySelector<SVGFilterElement>('#liquid-glass');
+    const image = filter?.querySelector('feImage');
+    if (brands?.some((b) => b.brand === 'Chromium') && filter && image) {
+      const canvas = document.createElement('canvas');
+      const paint = () => {
+        const { width, height } = bar.getBoundingClientRect();
+        const radius = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;
+        const map = displacementMap({ width, height, radius, edge: Math.min(18, height / 2) });
+        canvas.width = map.width;
+        canvas.height = map.height;
+        canvas.getContext('2d')?.putImageData(new ImageData(map.data, map.width), 0, 0);
+        for (const el of [filter, image]) {
+          el.setAttribute('width', String(map.width));
+          el.setAttribute('height', String(map.height));
+        }
+        image.setAttribute('href', canvas.toDataURL());
+        header.dataset.refract = 'on';
+      };
+      new ResizeObserver(paint).observe(bar);
+    }
   }
 
   // Píldora gris que se desliza hasta el enlace bajo el cursor o con el foco.
@@ -79,13 +189,17 @@ const links = sectionLinks;
 </script>
 
 <style>
-  /* Barra a todo el ancho, fija. El vidrio vive en ::before para que el header no sea el
-     bloque contenedor del panel móvil (backdrop-filter lo convertiría en uno). */
+  /* Barra flotante: separada de los bordes y redondeada. El vidrio vive en ::before para que el
+     header no sea el bloque contenedor del panel móvil (backdrop-filter lo convertiría en uno). */
   .site-header {
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0.75rem var(--gutter) auto;
     z-index: 50;
-    animation: drop 0.9s var(--ease-out) both;
+    max-width: 82rem;
+    margin-inline: auto;
+    /* «backwards» y no «both»: una animación de opacidad que sigue activa convierte al header en
+       raíz del fondo y el vidrio dejaría de desenfocar lo que pasa por detrás. */
+    animation: drop 0.9s var(--ease-out) backwards;
   }
   @keyframes drop {
     from {
@@ -97,6 +211,10 @@ const links = sectionLinks;
       animation: none;
     }
   }
+  .lens {
+    position: absolute;
+    pointer-events: none;
+  }
   .bar {
     position: relative;
     isolation: isolate;
@@ -104,33 +222,44 @@ const links = sectionLinks;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1rem;
-    height: 3.75rem;
-    padding-inline: var(--gutter);
+    height: 3.5rem;
+    padding-inline: 1.1rem 0.4rem;
+    border-radius: 1.25rem;
   }
-  /* Vidrio líquido: tinte negro a medias, desenfoque fuerte con más saturación y luz en los
-     bordes (filo superior brillante, inferior tenue), para que las secciones se vean pasar
-     borrosas por detrás. El 55 % de tinte mantiene el texto blanco legible (AA) incluso
-     sobre las secciones claras. */
+  /* Vidrio líquido claro: casi sin tinte, un poco de brillo y saturación, filo de luz arriba y
+     sombra suave debajo. En Chromium se suma la refracción del borde (#liquid-glass). */
   .bar::before {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background:
-      linear-gradient(color-mix(in srgb, var(--color-text) 7%, transparent), transparent 60%),
-      color-mix(in srgb, var(--color-ink) 55%, transparent);
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-text) 16%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--color-text) 10%, transparent),
-      0 10px 30px -12px color-mix(in srgb, var(--color-ink) 50%, transparent);
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 30%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent),
+      inset 0 -8px 16px -12px color-mix(in srgb, var(--color-text) 25%, transparent),
+      0 12px 32px -14px color-mix(in srgb, var(--color-ink) 55%, transparent);
     content: '';
-    opacity: 0;
-    -webkit-backdrop-filter: blur(22px) saturate(1.8);
-    backdrop-filter: blur(22px) saturate(1.8);
-    transition: opacity 0.35s var(--ease-out);
+    -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
+    backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
     pointer-events: none;
   }
-  [data-scrolled='true'] .bar::before {
-    opacity: 1;
+  [data-refract='on'] .bar::before {
+    backdrop-filter: url(#liquid-glass) blur(5px) saturate(1.7) brightness(1.06);
+  }
+  /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
+     cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil. */
+  .brand,
+  .links,
+  .actions > :not(.menu),
+  .menu :global(.toggle) {
+    transition: filter 0.3s ease;
+  }
+  [data-tone-l='light'] .brand,
+  [data-tone-c='light'] .links,
+  [data-tone-r='light'] .actions > :not(.menu),
+  [data-tone-r='light'] .menu :global(.toggle) {
+    filter: invert(1);
   }
   .brand {
     display: inline-flex;

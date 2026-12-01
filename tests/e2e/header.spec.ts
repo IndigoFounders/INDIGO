@@ -1,14 +1,30 @@
 import { expect, test } from '@playwright/test';
 
-test('la barra ocupa todo el ancho y se oscurece al dejar el inicio', async ({ page }) => {
+test('la barra flota separada de los bordes, con esquinas redondeadas', async ({ page }) => {
+  await page.goto('/es/');
+  const bar = page.locator('.site-header .bar');
+  const box = (await bar.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.x).toBeGreaterThanOrEqual(8);
+  expect(box.y).toBeGreaterThanOrEqual(8);
+  expect(box.width).toBeLessThanOrEqual(viewport.width - 16);
+  const radius = await bar.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+  expect(radius).toBeGreaterThanOrEqual(16);
+  const header = page.locator('.site-header');
+  await expect(header).not.toHaveAttribute('data-scrolled', 'true');
+  await page.evaluate(() => scrollTo(0, 1200));
+  await expect(header).toHaveAttribute('data-scrolled', 'true');
+});
+
+test('sobre una sección clara el texto de la barra pasa a oscuro', async ({ page }) => {
   await page.goto('/es/');
   const header = page.locator('.site-header');
-  const box = (await header.boundingBox())!;
-  expect(box.x).toBe(0);
-  expect(box.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 20);
-  await expect(header).not.toHaveAttribute('data-scrolled', 'true');
-  await page.mouse.wheel(0, 1200);
-  await expect(header).toHaveAttribute('data-scrolled', 'true');
+  await page.locator('#trabajo').evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
+  await expect(header).toHaveAttribute('data-tone', 'light');
+  await page
+    .locator('#servicios')
+    .evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
+  await expect(header).toHaveAttribute('data-tone', 'dark');
 });
 
 test('el menú móvil abierto cubre la pantalla bajo la barra', async ({ page, isMobile }) => {
@@ -99,9 +115,20 @@ test('al hacer scroll la barra es vidrio líquido: deja ver el fondo desenfocado
     const s = getComputedStyle(el, '::before');
     return { bg: s.backgroundColor, filter: s.backdropFilter };
   });
-  // Translúcido de verdad (no un negro casi opaco) y con desenfoque y saturación detrás.
+  // Vidrio claro, casi sin tinte y con desenfoque y saturación detrás.
   const alpha = Number(glass.bg.match(/[\d.]+(?=\))/)?.[0] ?? 1);
-  expect(alpha).toBeLessThanOrEqual(0.55);
+  expect(alpha).toBeLessThanOrEqual(0.2);
   expect(glass.filter).toMatch(/blur/);
   expect(glass.filter).toMatch(/saturate/);
+});
+
+test('tras la entrada, ninguna animación retenida le quita el desenfoque al vidrio', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  await page.waitForTimeout(1200);
+  // Una animación de opacidad que sigue aplicada vuelve al header raíz del fondo y el
+  // backdrop-filter ya no ve lo que pasa por detrás.
+  const held = await page.locator('.site-header').evaluate((el) => el.getAnimations().length);
+  expect(held).toBe(0);
 });

@@ -21,7 +21,7 @@
     --cut: 3rem;
     position: relative;
     padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-radius: 1.5rem;
+    border-radius: 0.5rem;
     background:
       linear-gradient(
         180deg,
@@ -37,7 +37,7 @@
   }
   /* El corte diagonal sube 1 por cada 2, como los planos del "i". */
   .glass[data-slant='right'] {
-    border-radius: 1.5rem 0 1.5rem 1.5rem;
+    border-radius: 0.5rem;
     clip-path: polygon(0 0, calc(100% - var(--cut) * 2) 0, 100% var(--cut), 100% 100%, 0 100%);
   }
   .glass[data-slant='left'] {

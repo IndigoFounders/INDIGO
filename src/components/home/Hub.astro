@@ -31,19 +31,6 @@ const paths = [
   </div>
 </section>
 
-<script>
-  // Foco de luz: la posición del cursor dentro de la tarjeta, en px, como variables CSS.
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    for (const el of document.querySelectorAll<HTMLElement>('[data-spotlight]')) {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--x', `${Math.round(e.clientX - r.left)}px`);
-        el.style.setProperty('--y', `${Math.round(e.clientY - r.top)}px`);
-      });
-    }
-  }
-</script>
-
 <style>
   .hub {
     display: grid;
@@ -52,7 +39,7 @@ const paths = [
   }
   .intro {
     display: grid;
-    gap: 1.25rem;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
   }
   .intro p {
     max-width: 28rem;
@@ -73,7 +60,7 @@ const paths = [
     --x: 50%;
     --y: 50%;
     display: block;
-    border-radius: 1.5rem;
+    border-radius: 0.5rem;
     color: var(--color-text);
     text-decoration: none;
   }
@@ -81,7 +68,7 @@ const paths = [
     position: relative;
     display: grid;
     gap: 0.75rem;
-    min-height: 16rem;
+    min-height: clamp(18rem, 30vw, 26rem);
     align-content: end;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     overflow: hidden;
@@ -110,7 +97,7 @@ const paths = [
   }
   .primary ::selection {
     background: var(--color-ink);
-    color: var(--color-accent);
+    color: var(--color-text);
   }
   .primary .surface {
     border-color: transparent;
@@ -120,14 +107,15 @@ const paths = [
   .primary .surface::before {
     background: radial-gradient(
       26rem circle at var(--x) var(--y),
-      color-mix(in srgb, var(--color-text) 28%, transparent),
+      color-mix(in srgb, var(--color-ink) 7%, transparent),
       transparent 60%
     );
   }
   .title {
     position: relative;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 600;
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 0.85;
   }
   .text {
     position: relative;

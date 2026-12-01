@@ -1,99 +1,287 @@
 ---
-// Hero: el logo de INDIGO en cristal líquido sobre una ola de puntos que respira. El titular
-// queda para lectores de pantalla y buscadores; lo que se ve es la marca.
+// Hero «Monolito»: titular gigante condensado, centrado, sobre una ola de puntos que respira y
+// deja pasar cada pocos segundos una onda de luz. Sin color: el brillo lo ponen las partículas.
 import { localizedPath, t, type Locale } from '../../i18n';
-import LiquidHero from '../hero/LiquidHero.svelte';
-import Arrow from '../ui/Arrow.astro';
 import Button from '../ui/Button.svelte';
 
 const { locale } = Astro.props as { locale: Locale };
+const title = t(locale, 'hero.title');
 ---
 
-<section class="hero" aria-labelledby="hero-title">
-  <canvas class="dots" data-enter style="--d:0" aria-hidden="true"></canvas>
-  <div class="content">
-    <p class="eyebrow" data-enter style="--d:150">
-      <span class="dot" aria-hidden="true"></span>
-      {t(locale, 'hero.subtitle')}
+<div class="hero-stage" data-zoom>
+  <div class="pin">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="sea" aria-hidden="true" data-state="idle" data-enter style="--d:0"></canvas>
+      <div class="content">
+        <p class="over" data-enter style="--d:120">
+          {t(locale, 'hero.subtitle')}
+        </p>
+        <h1 id="hero-title" class="font-display" data-enter style="--d:240">
+          {title}
+        </h1>
+        <p class="lede" data-enter style="--d:420">
+          {t(locale, 'hero.lede')}
+        </p>
+        <div class="ctas" data-enter style="--d:560">
+          <Button href={localizedPath(locale, '/cotizar')} size="lg">
+            {t(locale, 'nav.quote')}
+          </Button>
+          <Button href={localizedPath(locale, '/seguimiento')} variant="ghost" size="lg">
+            {t(locale, 'nav.track')}
+          </Button>
+        </div>
+      </div>
+      <a href="#servicios" class="discover" data-enter style="--d:900">
+        <span class="sr-only">{t(locale, 'hero.scroll')}</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6 9.5 12 15.5 18 9.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </a>
+    </section>
+    <p class="split font-display">
+      <span class="w left">{t(locale, 'hero.splitLeft')}</span>
+      <span class="w right">{t(locale, 'hero.splitRight')}</span>
     </p>
-    <h1 id="hero-title" class="sr-only">
-      {t(locale, 'hero.title')}
-    </h1>
-    <div class="logo">
-      <LiquidHero client:load label={t(locale, 'hero.logoAlt')} />
-    </div>
-    <p class="lede" data-enter style="--d:1600">
-      {t(locale, 'hero.lede')}
-    </p>
-    <div class="ctas" data-enter style="--d:1800">
-      <Button href={localizedPath(locale, '/cotizar')} size="lg">
-        {t(locale, 'nav.quote')}
-        <Arrow diagonal />
-      </Button>
-      <Button href={localizedPath(locale, '/seguimiento')} variant="ghost" size="lg">
-        {t(locale, 'nav.track')}
-      </Button>
-    </div>
   </div>
-  <a href="#servicios" class="discover" data-enter style="--d:2200">
-    <span>{t(locale, 'hero.scroll')}</span>
-    <span class="track" aria-hidden="true">
-      <span class="run"></span>
-    </span>
-  </a>
-</section>
+  <div class="horizon" aria-hidden="true"></div>
+</div>
+
+<script>
+  // Zoom de salida: al bajar, el hero se aleja como una pantalla más pequeña y el horizonte
+  // curvo de la sección siguiente sube con su brillo (src/lib/heroZoom.ts).
+  import { splitWords, stickyProgress, zoomFrame } from '../../lib/heroZoom';
+
+  const stage = document.querySelector<HTMLElement>('[data-zoom]');
+  const zoomHero = stage?.querySelector<HTMLElement>('.hero');
+  if (stage && zoomHero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.dataset.zoom = 'on';
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const p = stickyProgress(stage.getBoundingClientRect(), innerHeight);
+      const { scale, radius } = zoomFrame(p);
+      const words = splitWords(p);
+      stage.style.setProperty('--p', p.toFixed(4));
+      stage.style.setProperty('--s', scale.toFixed(4));
+      stage.style.setProperty('--wo', words.opacity.toFixed(3));
+      stage.style.setProperty('--ws', words.shift.toFixed(3));
+      zoomHero.style.scale = p > 0 ? scale.toFixed(4) : '';
+      zoomHero.style.borderRadius = p > 0 ? `${radius.toFixed(2)}px` : '';
+      zoomHero.toggleAttribute('data-zoomed', p > 0);
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+  import { brand } from '../../lib/brand';
+  import { damp, pulsePhase } from '../hero/motion';
+  import { drawWave, hexToRgb, waveDots } from '../hero/particles';
+
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const sea = hero?.querySelector<HTMLCanvasElement>('canvas.sea');
+  const ctx = sea?.getContext('2d');
+  if (hero && sea && ctx) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const white = hexToRgb(brand.text);
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+
+    const draw = (time: number) => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const W = Math.max(1, Math.round(sea.clientWidth * dpr));
+      const H = Math.max(1, Math.round(sea.clientHeight * dpr));
+      if (sea.width !== W || sea.height !== H) {
+        sea.width = W;
+        sea.height = H;
+      }
+      ctx.clearRect(0, 0, W, H);
+      const local = pointer.on ? { x: pointer.x * dpr, y: pointer.y * dpr } : null;
+      const pulse = reduced ? null : pulsePhase(time);
+      // Monocromo: la onda y el cursor no tiñen, iluminan (mismo blanco, más alfa y tamaño).
+      drawWave(
+        ctx,
+        waveDots({ width: W, height: H, time, pointer: local, dpr, pulse }),
+        white,
+        white,
+      );
+    };
+
+    if (reduced) {
+      draw(6);
+      addEventListener('resize', () => draw(6));
+      sea.dataset.state = 'still';
+    } else {
+      hero.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = sea.getBoundingClientRect();
+          pointer.tx = e.clientX - r.left;
+          pointer.ty = e.clientY - r.top;
+          if (!pointer.on) {
+            pointer.x = pointer.tx;
+            pointer.y = pointer.ty;
+          }
+          pointer.on = true;
+        },
+        { passive: true },
+      );
+      hero.addEventListener('pointerleave', () => (pointer.on = false));
+      let visible = true;
+      new IntersectionObserver(([entry]) => (visible = !!entry?.isIntersecting)).observe(hero);
+      const start = performance.now();
+      let last = start;
+      const loop = () => {
+        requestAnimationFrame(loop);
+        const now = performance.now();
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        if (!visible || document.hidden) return;
+        pointer.x = damp(pointer.x, pointer.tx, 6, dt);
+        pointer.y = damp(pointer.y, pointer.ty, 6, dt);
+        draw((now - start) / 1000);
+      };
+      requestAnimationFrame(loop);
+      sea.dataset.state = 'running';
+    }
+  }
+</script>
 
 <style>
+  /* Escenario del zoom («split expand» al revés): el hero queda fijo, se aleja hasta ser una
+     pantalla pequeña y dos palabras se abren a sus lados. Solo con JS y movimiento permitido. */
+  .hero-stage {
+    position: relative;
+  }
+  .hero-stage[data-zoom='on'] {
+    height: calc(100svh + 140svh);
+    overflow-x: clip;
+  }
+  .hero-stage[data-zoom='on'] .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .hero-stage[data-zoom='on'] .hero {
+    min-height: 0;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: 50% 50%;
+  }
+  .hero[data-zoomed] {
+    box-shadow:
+      0 0 0 1px var(--line-strong),
+      0 40px 100px -30px color-mix(in srgb, var(--color-text) 16%, transparent);
+  }
+  .split {
+    display: none;
+  }
+  /* Cada palabra se apoya en el borde del hero alejado: el hero mide el 100 % del ancho por la
+     escala --s, así que su borde está a 50 % · (1 ± --s) del contenedor. */
+  .hero-stage[data-zoom='on'] .split {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    font-size: clamp(1.9rem, 6.4vw, 7rem);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .w {
+    position: absolute;
+    top: 50%;
+    white-space: nowrap;
+    opacity: var(--wo, 0);
+  }
+  .w.left {
+    right: calc(50% * (1 + var(--s, 1)) + clamp(0.6rem, 1.6vw, 1.75rem));
+    translate: calc(var(--ws, 1) * -30vw) -50%;
+  }
+  .w.right {
+    left: calc(50% * (1 + var(--s, 1)) + clamp(0.6rem, 1.6vw, 1.75rem));
+    color: var(--color-text-dim);
+    translate: calc(var(--ws, 1) * 30vw) -50%;
+  }
+  /* Horizonte curvo con borde de luz blanca, como un amanecer en blanco y negro. Sube con el
+     scroll sobre el hero ya alejado y se aplana al llegar. */
+  .horizon {
+    display: none;
+  }
+  .hero-stage[data-zoom='on'] .horizon {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: 1;
+    display: block;
+    width: 240vw;
+    height: 40svh;
+    translate: -50% 0;
+    border-radius: 50% 50% 0 0 / calc((1 - var(--p, 0)) * 9rem + 3rem)
+      calc((1 - var(--p, 0)) * 9rem + 3rem) 0 0;
+    background: linear-gradient(var(--color-ink) 60%, transparent);
+    box-shadow:
+      0 -1px 0 color-mix(in srgb, var(--color-text) 70%, transparent),
+      0 -10px 30px -6px color-mix(in srgb, var(--color-text) 28%, transparent),
+      0 -60px 120px -20px color-mix(in srgb, var(--color-text) 14%, transparent);
+    pointer-events: none;
+  }
   .hero {
     position: relative;
     isolation: isolate;
-    min-height: max(100svh, 52rem);
+    display: grid;
+    min-height: max(100svh, 44rem);
     overflow: clip;
   }
-  .dots {
+  .sea {
     position: absolute;
     inset: auto 0 0;
     z-index: -1;
     display: block;
     width: 100%;
-    height: 58%;
+    height: 62%;
     pointer-events: none;
+    mask: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
   }
   .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10rem var(--gutter) 7.5rem;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1.75rem;
+    padding: 8rem var(--gutter) 10rem;
     text-align: center;
   }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin: 0;
-    color: color-mix(in srgb, var(--color-text) 80%, transparent);
-    font: 500 0.8125rem/1.4 var(--font-mono);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-  }
-  .dot {
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-  }
-  .logo {
-    position: relative;
-    width: min(48.75rem, 100%);
-    height: 30rem;
-    margin-top: 0.25rem;
-  }
-  .lede {
-    max-width: 40rem;
+  .over {
     margin: 0;
     color: var(--color-text-dim);
-    font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+    font-size: clamp(0.72rem, 2.6vw, 0.8125rem);
+    font-weight: 500;
+    letter-spacing: clamp(0.14em, 0.6vw, 0.3em);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    max-width: 11ch;
+    font-size: clamp(4rem, 13.5vw, 13.5rem);
+    font-weight: 900;
+    line-height: 0.86;
+    text-wrap: balance;
+  }
+  .lede {
+    max-width: 38ch;
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
     line-height: 1.5;
     text-wrap: pretty;
   }
@@ -101,77 +289,48 @@ const { locale } = Astro.props as { locale: Locale };
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.875rem;
-    margin-top: 2.25rem;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
   .discover {
     position: absolute;
-    bottom: 1.6rem;
-    inset-inline: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    width: fit-content;
-    margin-inline: auto;
+    bottom: 1.75rem;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    translate: -50% 0;
     color: var(--color-text-dim);
-    font: 500 0.75rem/1 var(--font-mono);
-    letter-spacing: 0.32em;
-    text-decoration: none;
-    text-transform: uppercase;
     transition: color 0.2s ease;
+  }
+  .discover svg {
+    width: 1.5rem;
+    animation: bob 2.4s var(--ease-in-out) infinite;
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 0.3rem;
+    }
   }
   @media (hover: hover) and (pointer: fine) {
     .discover:hover {
       color: var(--color-text);
     }
   }
-  .track {
-    display: block;
-    width: 1px;
-    height: 1.75rem;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--color-text) 18%, transparent);
-  }
-  .run {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--color-accent);
-    animation: run 2.4s ease-in-out infinite;
-  }
-  @keyframes run {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
   /* Entrada única al cargar, en CSS puro: también corre sin JavaScript. */
   [data-enter] {
-    animation: enter 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: enter 1.1s var(--ease-out) both;
     animation-delay: calc(var(--d) * 1ms);
   }
-  .dots[data-enter] {
+  .sea[data-enter] {
     animation-name: fade;
-    animation-duration: 1.6s;
+    animation-duration: 2s;
   }
   @keyframes enter {
     from {
       opacity: 0;
-      translate: 0 1.125rem;
-      filter: blur(6px);
+      translate: 0 1.5rem;
     }
   }
   @keyframes fade {
@@ -181,22 +340,19 @@ const { locale } = Astro.props as { locale: Locale };
   }
   @media (prefers-reduced-motion: reduce) {
     [data-enter],
-    .dots[data-enter],
-    .run {
+    .sea[data-enter],
+    .discover svg {
       animation: none;
     }
   }
   @media (max-width: 560px) {
-    .content {
-      padding-top: 8.125rem;
+    .ctas {
+      flex-direction: column;
+      width: 100%;
+      max-width: 22rem;
     }
-    .logo {
-      height: 22.5rem;
-    }
-    .eyebrow {
-      gap: 0.6rem;
-      font-size: 0.625rem;
-      letter-spacing: 0.22em;
+    .ctas :global(.btn) {
+      justify-content: center;
     }
   }
 </style>

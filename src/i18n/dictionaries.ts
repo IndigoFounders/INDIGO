@@ -28,11 +28,12 @@ const es = {
     madeIn: 'Diseñado y desarrollado por INDIGO en La Paz, Bolivia.',
   },
   hero: {
-    title: 'Software con propósito.',
+    title: 'Construimos lo que imaginas',
+    splitLeft: 'Hecho',
+    splitRight: 'a medida',
     subtitle: 'Estudio de software · La Paz, Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
-    logoAlt: 'Logo de INDIGO en cristal líquido',
   },
   stats: {
     label: 'INDIGO en cifras',
@@ -95,14 +96,18 @@ const es = {
         'Asistentes con tus datos · Lectura y clasificación de documentos · Resúmenes y análisis · Integración segura con tu sistema',
     },
   },
+  horizon: { line1: 'Del boceto', line2: 'a producción' },
   work: {
     title: 'Ideas que ya se pueden ver.',
-    concept: 'Concepto',
-    note: 'Exploraciones de diseño propias. No representan clientes ni encargos.',
+    client: 'Cliente',
+    newTab: 'se abre en una pestaña nueva',
+    apex: {
+      kind: 'Landing de convocatoria',
+      title: 'APEX IP Innovation Corp',
+      text: 'Programa de patentes en robótica: la convocatoria, las áreas, las etapas de evaluación y el registro con código.',
+      visit: 'Ver el sitio',
+    },
     cta: 'Pensemos en tu producto',
-    workspace: { kind: 'Plataforma web', title: 'Claridad para el trabajo diario' },
-    mobile: { kind: 'Experiencia móvil', title: 'Lo esencial, siempre a mano' },
-    portal: { kind: 'Portal de clientes', title: 'El avance de un proyecto, con un código' },
   },
   build: {
     title: 'De la idea al lanzamiento.',
@@ -142,12 +147,6 @@ const es = {
   },
   stack: {
     eyebrow: 'Con qué lo construimos',
-    design: 'Diseño',
-    frontend: 'Interfaz',
-    backend: 'Servidor',
-    data: 'Datos',
-    ai: 'IA',
-    ops: 'Entrega y calidad',
   },
   why: {
     title: 'Por qué nos eligen.',
@@ -284,11 +283,12 @@ const en: Dictionary = {
     madeIn: 'Designed and built by INDIGO in La Paz, Bolivia.',
   },
   hero: {
-    title: 'Software with purpose.',
+    title: 'We build what you imagine',
+    splitLeft: 'Made',
+    splitRight: 'to measure',
     subtitle: 'Software studio · La Paz, Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
-    logoAlt: 'INDIGO logo in liquid glass',
   },
   stats: {
     label: 'INDIGO in numbers',
@@ -351,14 +351,18 @@ const en: Dictionary = {
         'Assistants grounded in your data · Document reading and classification · Summaries and analysis · Secure integration with your system',
     },
   },
+  horizon: { line1: 'From sketch', line2: 'to production' },
   work: {
     title: 'Ideas you can already see.',
-    concept: 'Concept',
-    note: 'Our own design explorations. They do not represent clients or commissions.',
+    client: 'Client',
+    newTab: 'opens in a new tab',
+    apex: {
+      kind: 'Call-for-applications landing',
+      title: 'APEX IP Innovation Corp',
+      text: 'A robotics patent program: the call, focus areas, evaluation stages and sign-up with a code.',
+      visit: 'Visit the site',
+    },
     cta: "Let's think about your product",
-    workspace: { kind: 'Web platform', title: 'Clarity for everyday work' },
-    mobile: { kind: 'Mobile experience', title: 'The essentials, always at hand' },
-    portal: { kind: 'Client portal', title: "A project's progress, with one code" },
   },
   build: {
     title: 'From idea to launch.',
@@ -398,12 +402,6 @@ const en: Dictionary = {
   },
   stack: {
     eyebrow: 'What we build it with',
-    design: 'Design',
-    frontend: 'Interface',
-    backend: 'Server',
-    data: 'Data',
-    ai: 'AI',
-    ops: 'Delivery and quality',
   },
   why: {
     title: 'Why clients choose us.',

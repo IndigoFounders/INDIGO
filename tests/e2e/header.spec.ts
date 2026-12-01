@@ -1,28 +1,30 @@
 import { expect, test } from '@playwright/test';
 
-const bar = '.site-header .bar';
-
-test('la barra de navegación flota separada del borde y es redondeada', async ({ page }) => {
+test('la barra flota separada de los bordes, con esquinas redondeadas', async ({ page }) => {
   await page.goto('/es/');
-  await page.mouse.wheel(0, 1500);
-  const box = await page.locator(bar).boundingBox();
+  const bar = page.locator('.site-header .bar');
+  const box = (await bar.boundingBox())!;
   const viewport = page.viewportSize()!;
-  expect(box!.y).toBeGreaterThan(4);
-  expect(box!.x).toBeGreaterThan(4);
-  expect(box!.x + box!.width).toBeLessThan(viewport.width - 4);
-  const radius = await page
-    .locator(bar)
-    .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
-  expect(radius).toBeGreaterThanOrEqual(24);
+  expect(box.x).toBeGreaterThanOrEqual(8);
+  expect(box.y).toBeGreaterThanOrEqual(8);
+  expect(box.width).toBeLessThanOrEqual(viewport.width - 16);
+  const radius = await bar.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+  expect(radius).toBeGreaterThanOrEqual(16);
+  const header = page.locator('.site-header');
+  await expect(header).not.toHaveAttribute('data-scrolled', 'true');
+  await page.evaluate(() => scrollTo(0, 1200));
+  await expect(header).toHaveAttribute('data-scrolled', 'true');
 });
 
-test('el reflejo de la barra sigue al cursor', async ({ page, hasTouch }) => {
+test('sobre una sección clara el texto de la barra pasa a oscuro', async ({ page }) => {
   await page.goto('/es/');
-  const box = (await page.locator(bar).boundingBox())!;
-  await page.mouse.move(box.x + 120, box.y + 10);
-  const rx = () => page.locator(bar).evaluate((el) => el.style.getPropertyValue('--rx'));
-  if (hasTouch) expect(await rx()).toBe('');
-  else await expect.poll(rx).toBe('120px');
+  const header = page.locator('.site-header');
+  await page.locator('#trabajo').evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
+  await expect(header).toHaveAttribute('data-tone', 'light');
+  await page
+    .locator('#servicios')
+    .evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
+  await expect(header).toHaveAttribute('data-tone', 'dark');
 });
 
 test('el menú móvil abierto cubre la pantalla bajo la barra', async ({ page, isMobile }) => {
@@ -102,3 +104,47 @@ for (const width of [960, 1080, 1200, 1440]) {
     expect(await actions.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   });
 }
+
+test('al hacer scroll la barra es vidrio líquido: deja ver el fondo desenfocado', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  await page.evaluate(() => scrollTo(0, innerHeight * 3));
+  await expect(page.locator('.site-header')).toHaveAttribute('data-scrolled', 'true');
+  const glass = await page.locator('.site-header .bar').evaluate((el) => {
+    const s = getComputedStyle(el, '::before');
+    return { bg: s.backgroundColor, filter: s.backdropFilter };
+  });
+  // Vidrio claro, casi sin tinte y con desenfoque y saturación detrás.
+  const alpha = Number(glass.bg.match(/[\d.]+(?=\))/)?.[0] ?? 1);
+  expect(alpha).toBeLessThanOrEqual(0.2);
+  expect(glass.filter).toMatch(/saturate/);
+});
+
+test('tras la entrada, ninguna animación retenida le quita el desenfoque al vidrio', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  await page.waitForTimeout(1200);
+  // Una animación de opacidad que sigue aplicada vuelve al header raíz del fondo y el
+  // backdrop-filter ya no ve lo que pasa por detrás.
+  const held = await page.locator('.site-header').evaluate((el) => el.getAnimations().length);
+  expect(held).toBe(0);
+});
+
+test('el vidrio deforma el fondo como una lupa, sin esmerilarlo', async ({ page }) => {
+  await page.goto('/es/');
+  const bar = page.locator('.site-header .bar');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-refract', 'on');
+  const filter = await bar.evaluate((el) => getComputedStyle(el, '::before').backdropFilter);
+  expect(filter).toMatch(/url\(/);
+  // Desenfoque mínimo: lo que se ve detrás está curvado, no borroso.
+  const blur = Number(filter.match(/blur\(([\d.]+)px\)/)?.[1] ?? 0);
+  expect(blur).toBeLessThanOrEqual(1);
+  // La lente ocupa toda la altura de la barra, no solo un filo.
+  const scale = await page
+    .locator('#liquid-glass feDisplacementMap')
+    .first()
+    .evaluate((el) => Math.abs(Number(el.getAttribute('scale'))));
+  expect(scale).toBeGreaterThanOrEqual(60);
+});

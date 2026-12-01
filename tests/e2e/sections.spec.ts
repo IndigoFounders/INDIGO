@@ -34,11 +34,31 @@ test('el proceso tiene cinco etapas en orden', async ({ page }) => {
   await expect(steps.last()).toContainText('Entrega');
 });
 
-test('los conceptos de trabajo se presentan como conceptos, no como clientes', async ({ page }) => {
+test('el trabajo muestra el sitio real del cliente en una ventana de Safari', async ({ page }) => {
   await page.goto('/es/');
   const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
-  await expect(work.getByRole('article')).toHaveCount(3);
-  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(3);
+  await expect(work.getByRole('article')).toHaveCount(1);
+  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(0);
+  const client = work.getByRole('article');
+  await expect(client.getByRole('heading', { name: 'APEX IP Innovation Corp' })).toBeVisible();
+  await expect(client.getByText('Cliente', { exact: true })).toBeVisible();
+  // La ventana imita Safari de macOS: barra con semáforo, campo de dirección y la página.
+  const safari = client.locator('.safari');
+  await expect(safari).toBeVisible();
+  await expect(safari.locator('.lights i')).toHaveCount(3);
+  await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
+  // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
+  // sin barras grises de relleno.
+  // Safari de macOS actual: una sola fila, con las pestañas dentro del campo de dirección.
+  await expect(safari.locator('.address .tab')).toHaveCount(2);
+  await expect(safari.locator('.address .tab.active')).toContainText('apex-ip-innovation-corp');
+  await expect(safari.locator('.address .tab:not(.active)')).toContainText('APEX IP Innovation');
+  await expect(safari.locator('.bar')).toHaveCount(0);
+  await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
+  const link = client.getByRole('link', { name: /Ver el sitio/ });
+  await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
 });
 
 test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {
@@ -77,4 +97,22 @@ test('las secciones sin etiqueta no muestran un punto naranja huérfano', async 
   }
   // La que sí la tiene la sigue mostrando.
   await expect(page.locator('.standard .head .eyebrow')).toHaveCount(1);
+});
+
+test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) => {
+  await page.goto('/es/');
+  await expect(page.locator('main .phone')).toHaveCount(0);
+  await expect(page.locator('main .device')).toHaveCount(0);
+});
+
+test('las disciplinas son una lista a todo el ancho, sin números de adorno', async ({ page }) => {
+  await page.goto('/es/');
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
+  const groups = services.getByRole('group');
+  const widths = await groups.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().width),
+  );
+  const list = await groups.first().evaluate((el) => el.parentElement!.clientWidth);
+  for (const w of widths) expect(w).toBeGreaterThan(list * 0.98);
+  await expect(groups.filter({ hasText: /\b0[1-6]\b/ })).toHaveCount(0);
 });

@@ -66,7 +66,7 @@ const links = sectionLinks;
       <feDisplacementMap
         in="SourceGraphic"
         in2="map"
-        scale="-34"
+        scale="60"
         xChannelSelector="R"
         yChannelSelector="G"
         result="dr"
@@ -79,7 +79,7 @@ const links = sectionLinks;
       <feDisplacementMap
         in="SourceGraphic"
         in2="map"
-        scale="-40"
+        scale="63"
         xChannelSelector="R"
         yChannelSelector="G"
         result="dg"
@@ -92,7 +92,7 @@ const links = sectionLinks;
       <feDisplacementMap
         in="SourceGraphic"
         in2="map"
-        scale="-46"
+        scale="66"
         xChannelSelector="R"
         yChannelSelector="G"
         result="db"
@@ -155,7 +155,7 @@ const links = sectionLinks;
       const paint = () => {
         const { width, height } = bar.getBoundingClientRect();
         const radius = parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0;
-        const map = displacementMap({ width, height, radius, edge: Math.min(18, height / 2) });
+        const map = displacementMap({ width, height, radius, edge: height / 2 });
         canvas.width = map.width;
         canvas.height = map.height;
         canvas.getContext('2d')?.putImageData(new ImageData(map.data, map.width), 0, 0);
@@ -227,7 +227,8 @@ const links = sectionLinks;
     border-radius: 1.25rem;
   }
   /* Vidrio líquido claro: casi sin tinte, un poco de brillo y saturación, filo de luz arriba y
-     sombra suave debajo. En Chromium se suma la refracción del borde (#liquid-glass). */
+     sombra suave debajo. En Chromium la barra es una lente (#liquid-glass): curva y agranda lo que pasa por detrás,
+     sin esmerilarlo; en Safari y Firefox, que no lo permiten, queda un desenfoque mínimo. */
   .bar::before {
     position: absolute;
     inset: 0;
@@ -240,12 +241,12 @@ const links = sectionLinks;
       inset 0 -8px 16px -12px color-mix(in srgb, var(--color-text) 25%, transparent),
       0 12px 32px -14px color-mix(in srgb, var(--color-ink) 55%, transparent);
     content: '';
-    -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
-    backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
+    -webkit-backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
+    backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
     pointer-events: none;
   }
   [data-refract='on'] .bar::before {
-    backdrop-filter: url(#liquid-glass) blur(5px) saturate(1.7) brightness(1.06);
+    backdrop-filter: url(#liquid-glass) saturate(1.5) brightness(1.08);
   }
   /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
      cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil. */

@@ -118,7 +118,6 @@ test('al hacer scroll la barra es vidrio líquido: deja ver el fondo desenfocado
   // Vidrio claro, casi sin tinte y con desenfoque y saturación detrás.
   const alpha = Number(glass.bg.match(/[\d.]+(?=\))/)?.[0] ?? 1);
   expect(alpha).toBeLessThanOrEqual(0.2);
-  expect(glass.filter).toMatch(/blur/);
   expect(glass.filter).toMatch(/saturate/);
 });
 
@@ -131,4 +130,21 @@ test('tras la entrada, ninguna animación retenida le quita el desenfoque al vid
   // backdrop-filter ya no ve lo que pasa por detrás.
   const held = await page.locator('.site-header').evaluate((el) => el.getAnimations().length);
   expect(held).toBe(0);
+});
+
+test('el vidrio deforma el fondo como una lupa, sin esmerilarlo', async ({ page }) => {
+  await page.goto('/es/');
+  const bar = page.locator('.site-header .bar');
+  await expect(page.locator('.site-header')).toHaveAttribute('data-refract', 'on');
+  const filter = await bar.evaluate((el) => getComputedStyle(el, '::before').backdropFilter);
+  expect(filter).toMatch(/url\(/);
+  // Desenfoque mínimo: lo que se ve detrás está curvado, no borroso.
+  const blur = Number(filter.match(/blur\(([\d.]+)px\)/)?.[1] ?? 0);
+  expect(blur).toBeLessThanOrEqual(1);
+  // La lente ocupa toda la altura de la barra, no solo un filo.
+  const scale = await page
+    .locator('#liquid-glass feDisplacementMap')
+    .first()
+    .evaluate((el) => Math.abs(Number(el.getAttribute('scale'))));
+  expect(scale).toBeGreaterThanOrEqual(60);
 });

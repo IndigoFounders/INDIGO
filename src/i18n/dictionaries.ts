@@ -141,12 +141,6 @@ const es = {
   },
   stack: {
     eyebrow: 'Con qué lo construimos',
-    design: 'Diseño',
-    frontend: 'Interfaz',
-    backend: 'Servidor',
-    data: 'Datos',
-    ai: 'IA',
-    ops: 'Entrega y calidad',
   },
   why: {
     title: 'Por qué nos eligen.',
@@ -396,12 +390,6 @@ const en: Dictionary = {
   },
   stack: {
     eyebrow: 'What we build it with',
-    design: 'Design',
-    frontend: 'Interface',
-    backend: 'Server',
-    data: 'Data',
-    ai: 'AI',
-    ops: 'Delivery and quality',
   },
   why: {
     title: 'Why clients choose us.',

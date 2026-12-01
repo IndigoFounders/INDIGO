@@ -46,3 +46,21 @@ describe('hexToRgb', () => {
     expect(hexToRgb('#ff5a1f')).toEqual([255, 90, 31]);
   });
 });
+
+describe('pulso de señal', () => {
+  it('una onda naranja recorre el mar desde el centro sin necesidad del cursor', () => {
+    const dots = frame({ pulse: 0.4 });
+    expect(dots.some((d) => d.warm > 0.4)).toBe(true);
+    // La onda es un anillo: la mayoría de los puntos siguen sin teñir.
+    expect(dots.filter((d) => d.warm > 0.1).length).toBeLessThan(dots.length / 4);
+  });
+
+  it('la onda se aleja del centro con el tiempo', () => {
+    const center = 600;
+    const ring = (pulse: number) => {
+      const warm = frame({ pulse }).filter((d) => d.warm > 0.3);
+      return warm.reduce((s, d) => s + Math.abs(d.x - center), 0) / warm.length;
+    };
+    expect(ring(0.6)).toBeGreaterThan(ring(0.2));
+  });
+});

@@ -151,6 +151,50 @@
       translate: 3px 0;
     }
   }
+  /*
+   * Superficie de vidrio oscuro con foco de luz: un brillo suave que sigue al cursor y un borde
+   * que se enciende en naranja cerca de él. Va con [data-spotlight] (src/scripts/spotlight.ts).
+   */
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::before,
+  .spot::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    content: '';
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out);
+    pointer-events: none;
+  }
+  .spot::before {
+    background: radial-gradient(
+      24rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-text) 6%, transparent),
+      transparent 65%
+    );
+  }
+  .spot::after {
+    z-index: 0;
+    padding: 1px;
+    background: radial-gradient(
+      14rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-accent) 75%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(black 0 0) content-box exclude,
+      linear-gradient(black 0 0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spot:hover::before,
+    .spot:hover::after {
+      opacity: 1;
+    }
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }

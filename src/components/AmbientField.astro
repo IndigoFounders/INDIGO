@@ -1,0 +1,93 @@
+---
+// Fondo de toda la página: un volumen de partículas que la cámara atraviesa al hacer scroll y que
+// se inclina con el cursor. Se ve en las secciones oscuras (las claras y la naranja lo tapan).
+---
+
+<canvas class="ambient" aria-hidden="true" data-state="idle"></canvas>
+
+<script>
+  import { brand } from '../lib/brand';
+  import { createField, projectField } from '../lib/ambient';
+  import { damp } from './hero/motion';
+  import { hexToRgb } from './hero/particles';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.ambient');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = matchMedia('(max-width: 700px)').matches;
+    const field = createField(small ? 170 : 340, 11);
+    const [tr, tg, tb] = hexToRgb(brand.text);
+    const [ar, ag, ab] = hexToRgb(brand.base);
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    const draw = (time: number) => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const W = Math.round(innerWidth * dpr);
+      const H = Math.round(innerHeight * dpr);
+      if (canvas.width !== W || canvas.height !== H) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+      ctx.clearRect(0, 0, W, H);
+      const dots = projectField(field, {
+        width: W,
+        height: H,
+        scroll: scrollY,
+        time,
+        pointer: [pointer.x, pointer.y],
+        dpr,
+      });
+      for (const d of dots) {
+        ctx.fillStyle = d.warm
+          ? `rgb(${ar} ${ag} ${ab} / ${d.alpha})`
+          : `rgb(${tr} ${tg} ${tb} / ${d.alpha * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    if (reduced) {
+      draw(0);
+      addEventListener('resize', () => draw(0));
+      canvas.dataset.state = 'still';
+    } else {
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        addEventListener(
+          'pointermove',
+          (e) => {
+            pointer.tx = (e.clientX / innerWidth) * 2 - 1;
+            pointer.ty = (e.clientY / innerHeight) * 2 - 1;
+          },
+          { passive: true },
+        );
+      }
+      const start = performance.now();
+      let last = start;
+      const loop = () => {
+        requestAnimationFrame(loop);
+        const now = performance.now();
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        if (document.hidden) return;
+        pointer.x = damp(pointer.x, pointer.tx, 2.2, dt);
+        pointer.y = damp(pointer.y, pointer.ty, 2.2, dt);
+        draw((now - start) / 1000);
+      };
+      requestAnimationFrame(loop);
+      canvas.dataset.state = 'running';
+    }
+  }
+</script>
+
+<style>
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+</style>

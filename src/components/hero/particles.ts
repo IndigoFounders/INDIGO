@@ -22,12 +22,24 @@ interface WaveInput {
   /** Cursor en píxeles del lienzo, o null si no está sobre el hero. */
   pointer: { x: number; y: number } | null;
   dpr: number;
+  /**
+   * Fase (0..1) de la onda de señal que sale del logo y recorre el mar, o null sin onda.
+   * Es el «pulso» naranja que hace sentir vivo al hero aunque nadie mueva el cursor.
+   */
+  pulse?: number | null;
 }
 
 const COLS = 150;
 const ROWS = 46;
 
-export function waveDots({ width: W, height: H, time, pointer, dpr }: WaveInput): WaveDot[] {
+export function waveDots({
+  width: W,
+  height: H,
+  time,
+  pointer,
+  dpr,
+  pulse = null,
+}: WaveInput): WaveDot[] {
   const dots: WaveDot[] = [];
   const f = W * 0.55;
   const rad2 = (140 * dpr) ** 2;
@@ -51,14 +63,22 @@ export function waveDots({ width: W, height: H, time, pointer, dpr }: WaveInput)
         m = Math.exp(-(dx * dx + dy * dy) / rad2);
         sy -= m * 26 * dpr;
       }
-      const alpha = Math.min(1, 0.72 * fade + m * 0.25);
+      // Onda de señal: un anillo en el plano del mar (X, z) que crece desde el frente del logo.
+      let ring = 0;
+      if (pulse !== null) {
+        const radius = 1 + pulse * 22;
+        const dist = Math.hypot(X, (z - 2.2) * 1.4);
+        ring = Math.exp(-(((dist - radius) / 1.8) ** 2)) * (1 - pulse);
+        sy -= ring * 10 * dpr * (4 / z);
+      }
+      const alpha = Math.min(1, 0.72 * fade + m * 0.25 + ring * 0.55);
       if (sy < 0 || sy > H || alpha <= 0) continue;
       dots.push({
         x,
         y: sy,
-        size: Math.max(0.6, Math.min(2.2, 4.5 / z)) * dpr * (1 + m * 0.6),
+        size: Math.max(0.6, Math.min(2.2, 4.5 / z)) * dpr * (1 + m * 0.6 + ring * 1.3),
         alpha,
-        warm: Math.min(1, m * 0.8),
+        warm: Math.min(1, m * 0.8 + ring),
         row: j,
       });
     }

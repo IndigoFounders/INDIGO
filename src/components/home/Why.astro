@@ -31,12 +31,39 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
       </ol>
     </div>
 
-    <figure class="side after" aria-hidden="true">
+    <figure class="side after" aria-hidden="true" data-assemble>
       <figcaption>{t(locale, 'why.after')}</figcaption>
       <Fragment set:html={markSvg({ idPrefix: 'why' })} />
     </figure>
   </div>
 </section>
+
+<script>
+  // Momento de la sección: con el scroll, el logo armado gira en 3D hasta quedar de frente.
+  import { sectionProgress } from '../../lib/scrollLight';
+
+  const el = document.querySelector<HTMLElement>('[data-assemble]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-assemble');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const p = sectionProgress(el.getBoundingClientRect(), innerHeight * 0.9);
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>
 
 <style>
   .why {
@@ -99,8 +126,20 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
     stroke-dasharray: 6 6;
   }
   .after {
+    --p: 1;
     justify-items: end;
     text-align: right;
+    perspective: 900px;
+  }
+  /* Gira desde tres cuartos hasta quedar de frente; la sombra se asienta con él. */
+  :global(.js-assemble) .after :global(svg) {
+    transform: rotateY(calc((1 - var(--p)) * -48deg)) rotateX(calc((1 - var(--p)) * 14deg))
+      translateY(calc((1 - var(--p)) * 2.5rem));
+    filter: drop-shadow(
+      calc((1 - var(--p)) * 2.2rem) 1.6rem 1.8rem
+        color-mix(in srgb, var(--color-accent-deep) calc(18% + var(--p) * 14%), transparent)
+    );
+    will-change: transform;
   }
   @media (min-width: 1024px) {
     .inner {

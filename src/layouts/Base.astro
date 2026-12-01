@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AmbientField from '../components/AmbientField.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { locales, localizedPath, t, type Locale } from '../i18n';
@@ -40,5 +41,9 @@ const ogImage = new URL('/brand/og-image.png', Astro.site);
     <SiteHeader locale={locale} path={path} />
     <slot />
     <SiteFooter locale={locale} />
+    <AmbientField />
+    <script>
+      import '../scripts/spotlight';
+    </script>
   </body>
 </html>

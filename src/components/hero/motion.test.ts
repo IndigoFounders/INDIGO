@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { adaptScale, damp, introProgress, pointerTarget, sceneMode, toLinear } from './motion';
+import {
+  adaptScale,
+  damp,
+  introProgress,
+  pointerTarget,
+  pulsePhase,
+  sceneMode,
+  toLinear,
+} from './motion';
 
 describe('sceneMode', () => {
   it('sin WebGL muestra la imagen fija', () => {
@@ -64,5 +72,26 @@ describe('toLinear', () => {
     expect(r).toBeCloseTo(1);
     expect(g).toBe(0);
     expect(b).toBeCloseTo(Math.pow(128 / 255, 2.2));
+  });
+});
+
+describe('pulsePhase', () => {
+  it('no hay onda durante la intro del logo', () => {
+    expect(pulsePhase(0)).toBeNull();
+    expect(pulsePhase(2)).toBeNull();
+  });
+
+  it('cuando el logo ya se formó, la onda sale y avanza de 0 a 1', () => {
+    const a = pulsePhase(3)!;
+    const b = pulsePhase(4.5)!;
+    expect(a).toBeGreaterThanOrEqual(0);
+    expect(b).toBeGreaterThan(a);
+    expect(b).toBeLessThanOrEqual(1);
+  });
+
+  it('se repite con pausas entre una onda y la siguiente', () => {
+    const phases = Array.from({ length: 200 }, (_, i) => pulsePhase(3 + i * 0.1));
+    expect(phases.some((p) => p === null)).toBe(true);
+    expect(phases.filter((p) => p !== null && p < 0.05).length).toBeGreaterThan(1);
   });
 });

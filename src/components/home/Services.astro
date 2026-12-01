@@ -19,7 +19,9 @@ const stats = [
       {stats.map(([value, key]) => (
         <div>
           <dt>{t(locale, key)}</dt>
-          <dd class="font-display tabular">{value}</dd>
+          <dd class="font-display tabular" data-count={value}>
+            {value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -61,6 +63,33 @@ const stats = [
     ))}
   </div>
 </section>
+
+<script>
+  // Las cifras cuentan desde cero la primera vez que entran en pantalla (900 ms, curva que frena).
+  import { countLabel } from '../../lib/countUp';
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          const target = el.dataset.count!;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const p = (now - start) / 900;
+            el.textContent = countLabel(target, p);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll('[data-count]').forEach((el) => observer.observe(el));
+  }
+</script>
 
 <style>
   .services {

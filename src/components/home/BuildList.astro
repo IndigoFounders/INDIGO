@@ -15,6 +15,29 @@ const stack = [
   ['stack.ai', 'LLM · TensorFlow · RAG'],
   ['stack.ops', 'Docker · GitHub Actions · Vercel · Vitest · Playwright'],
 ] as const;
+// Íconos reales (skill-icons, licencia MIT en public/tech/LICENSE.txt). Sin ícono, solo el nombre.
+const icons: Record<string, string> = {
+  Figma: 'figma',
+  Astro: 'astro',
+  React: 'react',
+  Svelte: 'svelte',
+  'Tailwind CSS': 'tailwind',
+  TypeScript: 'typescript',
+  'Node.js': 'nodejs',
+  NestJS: 'nestjs',
+  FastAPI: 'fastapi',
+  Python: 'python',
+  Kotlin: 'kotlin',
+  PostgreSQL: 'postgresql',
+  Supabase: 'supabase',
+  MongoDB: 'mongodb',
+  Prisma: 'prisma',
+  TensorFlow: 'tensorflow',
+  Docker: 'docker',
+  'GitHub Actions': 'github-actions',
+  Vercel: 'vercel',
+  Vitest: 'vitest',
+};
 ---
 
 <section class="build wrap" aria-labelledby="build-title">
@@ -67,7 +90,19 @@ const stack = [
           <dt>{t(locale, key)}</dt>
           <dd>
             {tools.split(' · ').map((tool) => (
-              <span class="chip">{tool}</span>
+              <span class="chip">
+                {icons[tool] && (
+                  <img
+                    src={`/tech/${icons[tool]}.svg`}
+                    alt=""
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                {tool}
+              </span>
             ))}
           </dd>
         </div>
@@ -95,7 +130,11 @@ const stack = [
         words.forEach((w, i) => w.style.setProperty('--l', String(lightLevel(i, words.length, p))));
       }
       for (const el of fills) {
-        el.style.setProperty('--p', String(sectionProgress(el.getBoundingClientRect(), vh * 1.4)));
+        const p = sectionProgress(el.getBoundingClientRect(), vh * 1.4);
+        el.style.setProperty('--p', String(p));
+        // Cada etapa se enciende cuando la línea llega a ella.
+        const items = el.querySelectorAll<HTMLElement>(':scope > li');
+        items.forEach((li, i) => (li.dataset.lit = String(p * items.length > i + 0.15)));
       }
     };
     const request = () => {
@@ -195,6 +234,30 @@ const stack = [
   .num {
     color: var(--color-text-dim);
     font: 500 0.75rem/1 var(--font-mono);
+    transition: color 0.4s var(--ease-out);
+  }
+  /* Etapa aún no alcanzada por la línea: apagada. Al encenderse, el nodo emite un halo. */
+  .node {
+    transition:
+      background-color 0.4s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
+  }
+  :global(.js-light) .steps li:not([data-lit='true']) .node {
+    background: var(--color-text-faint);
+  }
+  :global(.js-light) .steps li:not([data-lit='true']) h3 {
+    color: var(--color-text-dim);
+  }
+  .steps h3 {
+    transition: color 0.4s var(--ease-out);
+  }
+  .steps li[data-lit='true'] .node {
+    box-shadow:
+      0 0 0 0.35rem color-mix(in srgb, var(--color-accent) 18%, transparent),
+      0 0 1.4rem color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+  .steps li[data-lit='true'] .num {
+    color: var(--color-accent);
   }
   .steps h3 {
     margin: 0;
@@ -289,11 +352,35 @@ const stack = [
     margin: 0;
   }
   .chip {
-    padding: 0.5rem 0.85rem;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.45rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 99px;
     background: color-mix(in srgb, var(--color-text) 3%, transparent);
     font-size: 0.85rem;
+    transition:
+      border-color 0.25s var(--ease-out),
+      background-color 0.25s var(--ease-out);
+  }
+  .chip:has(img) {
+    padding-left: 0.45rem;
+  }
+  .chip img {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    /* Borde fino para que el ícono, con su propio fondo, no se pegue al vidrio. */
+    border-radius: 0.3rem;
+    outline: 1px solid color-mix(in srgb, white 10%, transparent);
+    outline-offset: -1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover {
+      border-color: var(--line-strong);
+      background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .word {

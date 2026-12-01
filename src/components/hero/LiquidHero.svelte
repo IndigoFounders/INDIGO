@@ -9,6 +9,7 @@
     damp,
     introProgress,
     pointerTarget,
+    pulsePhase,
     sceneMode,
     toLinear,
     type SceneMode,
@@ -57,7 +58,13 @@
           };
         }
         ctx.clearRect(0, 0, W, H);
-        drawWave(ctx, waveDots({ width: W, height: H, time, pointer: local, dpr }), base, accent);
+        const pulse = reducedMotion ? null : pulsePhase(time);
+        drawWave(
+          ctx,
+          waveDots({ width: W, height: H, time, pointer: local, dpr, pulse }),
+          base,
+          accent,
+        );
       }
       if (!glass) return;
       const intro = reducedMotion ? 1 : introProgress(time);

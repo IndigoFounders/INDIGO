@@ -148,3 +148,14 @@ test('el vidrio deforma el fondo como una lupa, sin esmerilarlo', async ({ page 
     .evaluate((el) => Math.abs(Number(el.getAttribute('scale'))));
   expect(scale).toBeGreaterThanOrEqual(60);
 });
+
+test('sobre una sección clara el selector de idioma sigue a la vista', async ({ page }) => {
+  await page.goto('/es/');
+  const header = page.locator('.site-header');
+  await page.locator('#trabajo').evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
+  await expect(header).toHaveAttribute('data-tone-r', 'light');
+  // El idioma no activo era blanco sobre blanco: el selector debe invertirse como el resto.
+  await expect
+    .poll(() => page.locator('.lang-switch').evaluate((el) => getComputedStyle(el).filter))
+    .toBe('invert(1)');
+});

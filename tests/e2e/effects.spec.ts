@@ -112,6 +112,25 @@ test('las etapas del proceso se encienden a medida que la línea las alcanza', a
   await expect(steps.first()).toHaveAttribute('data-lit', 'true');
 });
 
+test('la línea del proceso empieza en la etapa 1 y no se adelanta a lo que se lee', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'en escritorio la fila entera cabe en pantalla');
+  await page.goto('/es/');
+  const list = page.getByRole('list', { name: 'Etapas del proceso' });
+  const steps = list.getByRole('listitem');
+  // La primera etapa llega a la mitad de la pantalla: ella se enciende, la cuarta todavía no.
+  await steps.first().evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    scrollBy(0, r.top - innerHeight * 0.5);
+  });
+  await expect(steps.first()).toHaveAttribute('data-lit', 'true');
+  await expect(steps.nth(3)).toHaveAttribute('data-lit', 'false');
+  const fill = () => list.evaluate((el) => Number(el.style.getPropertyValue('--p')));
+  await expect.poll(fill).toBeLessThan(0.25);
+});
+
 test('en «Por qué nos eligen» el logo armado gira en 3D hasta quedar de frente con el scroll', async ({
   page,
   isMobile,

@@ -1,6 +1,6 @@
 ---
-// «De la idea al lanzamiento»: lo que construimos en letras gigantes que se encienden al leer,
-// la línea de proceso que se llena con el scroll y el stack.
+// «De la idea al lanzamiento»: lo que construimos como una lista sobria a escala de lectura, la
+// línea de proceso que se llena al ritmo de la lectura y el stack.
 import { t, type Locale } from '../../i18n';
 import SectionTitle from './SectionTitle.astro';
 
@@ -61,21 +61,11 @@ const rows = [
     <p class="lede">{t(locale, 'build.lede')}</p>
   </div>
 
-  <p class="words font-display" data-light>
-    {items.map((item, i) => (
-      <>
-        <span class="word" style={`--i:${i}`}>
-          {item}
-        </span>
-        {i < items.length - 1 && (
-          <span class="sep" aria-hidden="true">
-            {' '}
-            ·{' '}
-          </span>
-        )}
-      </>
+  <ul class="kinds">
+    {items.map((item) => (
+      <li>{item}</li>
     ))}
-  </p>
+  </ul>
 </section>
 
 <section id="proceso" class="process wrap" aria-labelledby="process-title">
@@ -121,11 +111,12 @@ const rows = [
 </section>
 
 <script>
-  import { lightLevel, sectionProgress } from '../../lib/scrollLight';
+  import { timelineFill } from '../../lib/scrollLight';
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lists = [...document.querySelectorAll<HTMLElement>('[data-light]')];
   const fills = [...document.querySelectorAll<HTMLElement>('[data-fill]')];
+  // Mismo corte que el CSS: desde 900 px las etapas van en fila.
+  const wide = matchMedia('(min-width: 900px)');
 
   if (!reduced) {
     document.documentElement.classList.add('js-light');
@@ -133,17 +124,19 @@ const rows = [
     const update = () => {
       queued = false;
       const vh = innerHeight;
-      for (const list of lists) {
-        const words = list.querySelectorAll<HTMLElement>('.word');
-        const p = sectionProgress(list.getBoundingClientRect(), vh);
-        words.forEach((w, i) => w.style.setProperty('--l', String(lightLevel(i, words.length, p))));
-      }
       for (const el of fills) {
-        const p = sectionProgress(el.getBoundingClientRect(), vh * 1.4);
+        const vertical = !wide.matches;
+        const rect = el.getBoundingClientRect();
+        const p = timelineFill(rect, vh, vertical ? 'vertical' : 'horizontal');
         el.style.setProperty('--p', String(p));
-        // Cada etapa se enciende cuando la línea llega a ella.
+        // Cada etapa se enciende cuando la línea llega a su nodo.
         const items = el.querySelectorAll<HTMLElement>(':scope > li');
-        items.forEach((li, i) => (li.dataset.lit = String(p * items.length > i + 0.15)));
+        items.forEach((li, i) => {
+          const reached = vertical
+            ? li.getBoundingClientRect().top - rect.top <= p * rect.height + 1
+            : p * items.length > i + 0.15;
+          li.dataset.lit = String(p > 0 && reached);
+        });
       }
     };
     const request = () => {
@@ -177,18 +170,25 @@ const rows = [
     color: var(--color-text-dim);
     line-height: 1.55;
   }
-  .words {
+  /* Lista sobria: tres columnas de líneas finas en escritorio, una en móvil. */
+  .kinds {
+    display: grid;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
     margin: 0;
-    font-size: clamp(2.6rem, 7vw, 7rem);
-    font-weight: 900;
-    line-height: 0.92;
+    padding: 0;
+    list-style: none;
   }
-  .sep {
-    color: var(--color-text-faint);
+  .kinds li {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+    color: var(--color-text);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.3;
   }
-  :global(.js-light) .word {
-    color: color-mix(in srgb, var(--color-text) calc(var(--l, 0) * 100%), var(--color-text-faint));
-    transition: color 0.25s linear;
+  @media (min-width: 900px) {
+    .kinds {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .process {
@@ -417,11 +417,6 @@ const rows = [
     }
     .tool[aria-hidden='true'] {
       display: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .word {
-      transition: none;
     }
   }
 </style>

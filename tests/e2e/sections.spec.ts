@@ -125,3 +125,17 @@ test('el sitio habla de Bolivia, no de La Paz, y el crecimiento parte de Bolivia
   await expect(stops.first()).toContainText('Bolivia');
   await expect(stops).toHaveCount(4);
 });
+
+test('lo que construimos es una lista tranquila, sin letras gigantes que se encienden', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  const region = page.getByRole('region', { name: 'De la idea al lanzamiento.' });
+  const items = region.getByRole('list').getByRole('listitem');
+  await expect(items).toHaveCount(9);
+  await expect(items.first()).toHaveText('Landing pages');
+  // Texto a escala de lectura, no de titular.
+  const size = await items.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeLessThanOrEqual(24);
+  await expect(region.locator('[data-light]')).toHaveCount(0);
+});

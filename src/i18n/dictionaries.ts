@@ -32,7 +32,6 @@ const es = {
     splitLeft: 'Hecho',
     splitRight: 'a medida',
     subtitle: 'Estudio de software · Bolivia',
-    lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
   },
   stats: {
@@ -309,7 +308,6 @@ const en: Dictionary = {
     splitLeft: 'Made',
     splitRight: 'to measure',
     subtitle: 'Software studio · Bolivia',
-    lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
   },
   stats: {

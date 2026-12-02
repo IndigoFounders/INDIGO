@@ -55,3 +55,10 @@ test('el botón principal es blanco sobre negro, sin color de acento', async ({ 
   expect(bg).toBe('rgb(255, 255, 255)');
   expect(fg).toBe('rgb(0, 0, 0)');
 });
+
+test('el hero va directo del titular a los botones, sin párrafo de bajada', async ({ page }) => {
+  await page.goto('/es/');
+  const hero = page.getByRole('region', { name: /Construimos lo que imaginas/i });
+  await expect(hero.getByText(/Diseñamos y desarrollamos/)).toHaveCount(0);
+  await expect(hero.getByRole('link', { name: /Cotizar/ })).toBeVisible();
+});

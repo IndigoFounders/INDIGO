@@ -154,8 +154,37 @@ test('sobre una sección clara el selector de idioma sigue a la vista', async ({
   const header = page.locator('.site-header');
   await page.locator('#trabajo').evaluate((el) => scrollTo(0, (el as HTMLElement).offsetTop + 200));
   await expect(header).toHaveAttribute('data-tone-r', 'light');
-  // El idioma no activo era blanco sobre blanco: el selector debe invertirse como el resto.
+  // El idioma no activo era blanco sobre blanco: sobre fondo claro debe verse oscuro.
+  const inactive = page.locator('.lang-switch a:not([aria-current])');
   await expect
-    .poll(() => page.locator('.lang-switch').evaluate((el) => getComputedStyle(el).filter))
-    .toBe('invert(1)');
+    .poll(() =>
+      inactive.evaluate((el) => {
+        const [r = 255, g = 255, b = 255] = getComputedStyle(el).color.match(/\d+/g)!.map(Number);
+        return (r + g + b) / 3;
+      }),
+    )
+    .toBeLessThan(128);
+});
+
+test('el selector de idioma y el botón de cotizar son alargados y suaves, sin vidrio', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'el botón de cotizar de la barra se oculta en móvil');
+  await page.goto('/es/');
+  for (const selector of ['.lang-switch', '.lang-switch .knob', '.site-header .cta']) {
+    const el = page.locator(selector).first();
+    const { radius, height, width } = await el.evaluate((n) => ({
+      radius: parseFloat(getComputedStyle(n).borderTopLeftRadius),
+      ...n.getBoundingClientRect().toJSON(),
+    }));
+    // Ni caja (0,3 rem) ni círculo: esquinas suaves y más ancho que alto.
+    expect(radius, selector).toBeGreaterThanOrEqual(6);
+    expect(radius, selector).toBeLessThan(height / 2 - 2);
+    expect(width, selector).toBeGreaterThan(height * 1.3);
+  }
+  const knobFilter = await page
+    .locator('.lang-switch .knob')
+    .evaluate((n) => getComputedStyle(n).backdropFilter);
+  expect(knobFilter).toBe('none');
 });

@@ -16,9 +16,7 @@ test('el pie muestra marca, redes, enlaces y firma', async ({ page }) => {
     'href',
     '/es/#servicios',
   );
-  await expect(
-    footer.getByText('Diseñado y desarrollado por INDIGO en La Paz, Bolivia.'),
-  ).toBeVisible();
+  await expect(footer.getByText('Diseñado y desarrollado por INDIGO en Bolivia.')).toBeVisible();
 });
 
 test('el nombre gigante es decorativo y queda recortado por el borde', async ({ page }) => {
@@ -26,7 +24,7 @@ test('el nombre gigante es decorativo y queda recortado por el borde', async ({ 
   const giant = page.locator('.footer-wordmark');
   await expect(giant).toHaveAttribute('aria-hidden', 'true');
   await expect(
-    page.getByRole('contentinfo').getByText('Designed and built by INDIGO in La Paz, Bolivia.'),
+    page.getByRole('contentinfo').getByText('Designed and built by INDIGO in Bolivia.'),
   ).toBeVisible();
 
   const [box, footer] = await Promise.all([

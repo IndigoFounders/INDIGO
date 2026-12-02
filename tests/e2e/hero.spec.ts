@@ -14,7 +14,7 @@ test('el hero muestra el titular y los dos caminos', async ({ page }) => {
     'href',
     '/es/seguimiento',
   );
-  await expect(hero.getByText('Estudio de software · La Paz, Bolivia')).toBeVisible();
+  await expect(hero.getByText('Estudio de software · Bolivia')).toBeVisible();
 });
 
 test('el titular del hero va en mayúsculas condensadas', async ({ page }) => {

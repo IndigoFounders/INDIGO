@@ -34,31 +34,27 @@ test('el proceso tiene cinco etapas en orden', async ({ page }) => {
   await expect(steps.last()).toContainText('Entrega');
 });
 
-test('el trabajo muestra el sitio real del cliente en una ventana de Safari', async ({ page }) => {
+test('el trabajo muestra un concepto genérico en una ventana de Safari, sin nombrar a APEX', async ({
+  page,
+}) => {
+  for (const path of ['/es/', '/en/']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText(/apex/i);
+  }
   await page.goto('/es/');
   const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
   await expect(work.getByRole('article')).toHaveCount(1);
-  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(0);
-  const client = work.getByRole('article');
-  await expect(client.getByRole('heading', { name: 'APEX IP Innovation Corp' })).toBeVisible();
-  await expect(client.getByText('Cliente', { exact: true })).toBeVisible();
-  // La ventana imita Safari de macOS: barra con semáforo, campo de dirección y la página.
-  const safari = client.locator('.safari');
+  const concept = work.getByRole('article');
+  // Lo que no es de un cliente se marca «Concepto» y no enlaza a ningún sitio externo.
+  await expect(concept.getByText('Concepto', { exact: true })).toBeVisible();
+  await expect(concept.getByRole('heading', { level: 3 })).toContainText('Norte');
+  await expect(concept.locator('a[target="_blank"]')).toHaveCount(0);
+  // La ventana imita Safari de macOS: una sola fila, con las pestañas dentro del campo.
+  const safari = concept.locator('.safari');
   await expect(safari).toBeVisible();
   await expect(safari.locator('.lights i')).toHaveCount(3);
-  await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
-  // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
-  // sin barras grises de relleno.
-  // Safari de macOS actual: una sola fila, con las pestañas dentro del campo de dirección.
   await expect(safari.locator('.address .tab')).toHaveCount(2);
-  await expect(safari.locator('.address .tab.active')).toContainText('apex-ip-innovation-corp');
-  await expect(safari.locator('.address .tab:not(.active)')).toContainText('APEX IP Innovation');
-  await expect(safari.locator('.bar')).toHaveCount(0);
-  await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
-  const link = client.getByRole('link', { name: /Ver el sitio/ });
-  await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
-  await expect(link).toHaveAttribute('target', '_blank');
-  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(safari.locator('.address .tab.active')).toContainText('norte');
 });
 
 test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {
@@ -115,4 +111,57 @@ test('las disciplinas son una lista a todo el ancho, sin números de adorno', as
   const list = await groups.first().evaluate((el) => el.parentElement!.clientWidth);
   for (const w of widths) expect(w).toBeGreaterThan(list * 0.98);
   await expect(groups.filter({ hasText: /\b0[1-6]\b/ })).toHaveCount(0);
+});
+
+test('el sitio habla de Bolivia, no de La Paz, y el crecimiento parte de Bolivia', async ({
+  page,
+}) => {
+  for (const path of ['/es/', '/en/']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText('La Paz');
+  }
+  await page.goto('/es/');
+  const stops = page.locator('.route li');
+  await expect(stops.first()).toContainText('Bolivia');
+  await expect(stops).toHaveCount(4);
+});
+
+test('lo que construimos se agrupa en tres frentes, cada uno con una muestra de interfaz', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  const region = page.getByRole('region', { name: 'De la idea al lanzamiento.' });
+  const groups = region.getByRole('article');
+  await expect(groups).toHaveCount(3);
+  for (const [i, name] of ['Web', 'Sistemas', 'Apps e IA'].entries()) {
+    await expect(groups.nth(i).getByRole('heading', { level: 3 })).toHaveText(name);
+    // Cada frente lleva una muestra de interfaz, decorativa para lectores de pantalla.
+    await expect(groups.nth(i).locator('.sample[aria-hidden="true"]')).toBeVisible();
+  }
+  // Los nueve tipos de producto siguen ahí, a escala de lectura y sin letras que se encienden.
+  const items = region.getByRole('listitem');
+  await expect(items).toHaveCount(9);
+  await expect(items.first()).toHaveText('Landing pages');
+  const size = await items.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeLessThanOrEqual(20);
+  await expect(region.locator('[data-light]')).toHaveCount(0);
+});
+
+test('el concepto del trabajo se ve como una página real, con fotos y sus créditos', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  const safari = page.locator('#trabajo .safari');
+  await safari.scrollIntoViewIfNeeded();
+  const photos = safari.locator('.viewport img');
+  expect(await photos.count()).toBeGreaterThanOrEqual(5);
+  // Todas cargan de verdad (nada de marcos vacíos).
+  for (const img of await photos.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  // Las fotos son de Wikimedia Commons con licencia libre: se nombra a sus autores.
+  await expect(safari.locator('.credits')).toContainText('Wikimedia Commons');
 });

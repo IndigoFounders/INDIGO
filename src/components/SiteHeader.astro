@@ -250,16 +250,16 @@ const links = sectionLinks;
   }
   /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
      cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil.
-     :global() porque el selector de idioma es un componente Svelte sin el ámbito de Astro. */
+     El selector de idioma no se invierte: tiene su propia versión clara (LanguageSwitch.svelte). */
   .brand,
   .links,
-  .actions > :global(:not(.menu)),
+  .cta,
   .menu :global(.toggle) {
     transition: filter 0.3s ease;
   }
   [data-tone-l='light'] .brand,
   [data-tone-c='light'] .links,
-  [data-tone-r='light'] .actions > :global(:not(.menu)),
+  [data-tone-r='light'] .cta,
   [data-tone-r='light'] .menu :global(.toggle) {
     filter: invert(1);
   }
@@ -333,8 +333,8 @@ const links = sectionLinks;
     align-items: center;
     gap: 0.45rem;
     height: 2.25rem;
-    padding: 0 0.95rem;
-    border-radius: 0.3rem;
+    padding: 0 1.25rem;
+    border-radius: 0.6rem;
     background: var(--color-text);
     color: var(--color-ink);
     font-size: 0.85rem;

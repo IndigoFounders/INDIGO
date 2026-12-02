@@ -3,7 +3,7 @@ const es = {
     name: 'INDIGO',
     tagline: 'Ingeniería con criterio. Software con propósito.',
     description:
-      'Estudio de desarrollo de software en La Paz, Bolivia. Sistemas a medida, sitios web y productos digitales.',
+      'Estudio de desarrollo de software en Bolivia. Sistemas a medida, sitios web y productos digitales.',
   },
   nav: {
     quote: 'Cotizar proyecto',
@@ -21,23 +21,23 @@ const es = {
     close: 'Cerrar menú',
   },
   footer: {
-    location: 'La Paz, Bolivia',
+    location: 'Bolivia',
     rights: 'Todos los derechos reservados.',
     nav: 'Pie de página',
     instagram: 'INDIGO en Instagram (se abre en una pestaña nueva)',
-    madeIn: 'Diseñado y desarrollado por INDIGO en La Paz, Bolivia.',
+    madeIn: 'Diseñado y desarrollado por INDIGO en Bolivia.',
   },
   hero: {
     title: 'Construimos lo que imaginas',
     splitLeft: 'Hecho',
     splitRight: 'a medida',
-    subtitle: 'Estudio de software · La Paz, Bolivia',
+    subtitle: 'Estudio de software · Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
   },
   stats: {
     label: 'INDIGO en cifras',
-    note: 'Desde La Paz, Bolivia, para clientes que trabajan en español o en inglés.',
+    note: 'Desde Bolivia, para clientes que trabajan en español o en inglés.',
     disciplines: 'Disciplinas',
     stages: 'Etapas con entregables',
     team: 'Equipo, del diseño al soporte',
@@ -99,21 +99,43 @@ const es = {
   horizon: { line1: 'Del boceto', line2: 'a producción' },
   work: {
     title: 'Ideas que ya se pueden ver.',
-    client: 'Cliente',
-    newTab: 'se abre en una pestaña nueva',
-    apex: {
-      kind: 'Landing de convocatoria',
-      title: 'APEX IP Innovation Corp',
-      text: 'Programa de patentes en robótica: la convocatoria, las áreas, las etapas de evaluación y el registro con código.',
-      visit: 'Ver el sitio',
+    concept: 'Concepto',
+    norte: {
+      kind: 'Sitio de reservas de viajes',
+      title: 'Norte Viajes',
+      text: 'Una agencia de viajes por Islandia, las Feroe y Lofoten imaginada por nosotros: destinos, rutas, diario y reservas en un solo lugar.',
     },
     cta: 'Pensemos en tu producto',
   },
   build: {
     title: 'De la idea al lanzamiento.',
     lede: 'Lo que construimos, cómo llegamos ahí y las herramientas en las que confiamos.',
-    items:
-      'Landing pages · Sitios corporativos · Tiendas online · Sistemas de gestión · Paneles y reportes · Apps para iOS y Android · Automatizaciones · Asistentes con IA · Plataformas a medida',
+    web: {
+      title: 'Web',
+      text: 'Para que te encuentren, te entiendan y te compren.',
+      items: 'Landing pages · Sitios corporativos · Tiendas online',
+    },
+    systems: {
+      title: 'Sistemas',
+      text: 'Para ordenar el trabajo de todos los días y ver los números claros.',
+      items: 'Sistemas de gestión · Paneles y reportes · Plataformas a medida',
+    },
+    smart: {
+      title: 'Apps e IA',
+      text: 'Para estar en el bolsillo de tus clientes y ahorrarte horas.',
+      items: 'Apps para iOS y Android · Automatizaciones · Asistentes con IA',
+    },
+    sample: {
+      shop: 'Tienda',
+      add: 'Agregar',
+      sales: 'Ventas de la semana',
+      order: 'Pedido',
+      paid: 'Pagado',
+      pending: 'Pendiente',
+      ask: '¿Cuándo llega mi pedido?',
+      answer: 'Sale hoy. Te aviso cuando esté en camino.',
+      done: 'Factura enviada',
+    },
   },
   process: {
     title: 'Un proceso sin cajas negras.',
@@ -213,7 +235,7 @@ const es = {
     vision: 'Visión',
     visionText:
       'Ser el referente en ingeniería de software en Bolivia, reconocidos por la calidad de lo que construimos y la confianza que generamos.',
-    route: 'La Paz · Bolivia · Latinoamérica · América · El mundo',
+    route: 'Bolivia · Latinoamérica · América · El mundo',
     routeLabel: 'Hacia dónde crecemos',
     routeNote: 'Una aspiración progresiva, no presencia actual.',
   },
@@ -258,7 +280,7 @@ const en: Dictionary = {
     name: 'INDIGO',
     tagline: 'Engineering with judgment. Software with purpose.',
     description:
-      'Software development studio in La Paz, Bolivia. Custom systems, websites and digital products.',
+      'Software development studio in Bolivia. Custom systems, websites and digital products.',
   },
   nav: {
     quote: 'Get a quote',
@@ -276,23 +298,23 @@ const en: Dictionary = {
     close: 'Close menu',
   },
   footer: {
-    location: 'La Paz, Bolivia',
+    location: 'Bolivia',
     rights: 'All rights reserved.',
     nav: 'Footer',
     instagram: 'INDIGO on Instagram (opens in a new tab)',
-    madeIn: 'Designed and built by INDIGO in La Paz, Bolivia.',
+    madeIn: 'Designed and built by INDIGO in Bolivia.',
   },
   hero: {
     title: 'We build what you imagine',
     splitLeft: 'Made',
     splitRight: 'to measure',
-    subtitle: 'Software studio · La Paz, Bolivia',
+    subtitle: 'Software studio · Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
   },
   stats: {
     label: 'INDIGO in numbers',
-    note: 'From La Paz, Bolivia, for clients who work in Spanish or English.',
+    note: 'From Bolivia, for clients who work in Spanish or English.',
     disciplines: 'Disciplines',
     stages: 'Stages with deliverables',
     team: 'Team, from design to support',
@@ -354,21 +376,43 @@ const en: Dictionary = {
   horizon: { line1: 'From sketch', line2: 'to production' },
   work: {
     title: 'Ideas you can already see.',
-    client: 'Client',
-    newTab: 'opens in a new tab',
-    apex: {
-      kind: 'Call-for-applications landing',
-      title: 'APEX IP Innovation Corp',
-      text: 'A robotics patent program: the call, focus areas, evaluation stages and sign-up with a code.',
-      visit: 'Visit the site',
+    concept: 'Concept',
+    norte: {
+      kind: 'Travel booking site',
+      title: 'Norte Travel',
+      text: 'A travel agency for Iceland, the Faroes and Lofoten that we imagined: destinations, routes, a journal and bookings in one place.',
     },
     cta: "Let's think about your product",
   },
   build: {
     title: 'From idea to launch.',
     lede: 'What we build, how we get there and the tools we trust along the way.',
-    items:
-      'Landing pages · Corporate websites · Online stores · Management systems · Dashboards and reports · iOS and Android apps · Automations · AI assistants · Custom platforms',
+    web: {
+      title: 'Web',
+      text: 'So people find you, understand you and buy from you.',
+      items: 'Landing pages · Corporate websites · Online stores',
+    },
+    systems: {
+      title: 'Systems',
+      text: 'To organise everyday work and see the numbers clearly.',
+      items: 'Management systems · Dashboards and reports · Custom platforms',
+    },
+    smart: {
+      title: 'Apps & AI',
+      text: 'To be in your customers’ pocket and save you hours.',
+      items: 'iOS and Android apps · Automations · AI assistants',
+    },
+    sample: {
+      shop: 'Store',
+      add: 'Add',
+      sales: 'Sales this week',
+      order: 'Order',
+      paid: 'Paid',
+      pending: 'Pending',
+      ask: 'When will my order arrive?',
+      answer: 'It ships today. I’ll let you know when it’s on its way.',
+      done: 'Invoice sent',
+    },
   },
   process: {
     title: 'A process with no black boxes.',
@@ -468,7 +512,7 @@ const en: Dictionary = {
     vision: 'Vision',
     visionText:
       'To be the benchmark for software engineering in Bolivia, known for the quality of what we build and the trust we earn.',
-    route: 'La Paz · Bolivia · Latin America · The Americas · The world',
+    route: 'Bolivia · Latin America · The Americas · The world',
     routeLabel: 'Where we are growing',
     routeNote: 'A step-by-step aspiration, not current presence.',
   },

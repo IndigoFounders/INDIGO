@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lightLevel, sectionProgress } from './scrollLight';
+import { lightLevel, sectionProgress, timelineFill } from './scrollLight';
 
 describe('lightLevel', () => {
   it('todo apagado al inicio y todo encendido al final', () => {
@@ -30,5 +30,20 @@ describe('sectionProgress', () => {
     const mid = sectionProgress({ top: 450, height: 600 }, viewport);
     expect(mid).toBeGreaterThan(0);
     expect(mid).toBeLessThan(1);
+  });
+});
+
+describe('timelineFill', () => {
+  it('en vertical la línea llega justo hasta la línea de lectura (60 % de la ventana)', () => {
+    // La lista empieza más abajo de la línea de lectura: nada lleno.
+    expect(timelineFill({ top: 700, height: 2000 }, 1000, 'vertical')).toBe(0);
+    // Su inicio cruzó la lectura por 200 px de 2000: 10 %.
+    expect(timelineFill({ top: 400, height: 2000 }, 1000, 'vertical')).toBeCloseTo(0.1);
+    expect(timelineFill({ top: -1800, height: 2000 }, 1000, 'vertical')).toBe(1);
+  });
+  it('en horizontal se llena mientras la fila sube del 85 % al 40 % de la ventana', () => {
+    expect(timelineFill({ top: 900, height: 400 }, 1000, 'horizontal')).toBe(0);
+    expect(timelineFill({ top: 625, height: 400 }, 1000, 'horizontal')).toBeCloseTo(0.5);
+    expect(timelineFill({ top: 300, height: 400 }, 1000, 'horizontal')).toBe(1);
   });
 });

@@ -1,11 +1,21 @@
 ---
-// «De la idea al lanzamiento»: lo que construimos en letras gigantes que se encienden al leer,
-// la línea de proceso que se llena con el scroll y el stack.
+// «De la idea al lanzamiento»: lo que construimos en tres frentes (web, sistemas, apps e IA), cada
+// uno con una muestra de interfaz hecha en HTML; la línea de proceso que se llena al ritmo de la
+// lectura y el stack.
 import { t, type Locale } from '../../i18n';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
-const items = t(locale, 'build.items').split(' · ');
+const groups = (['web', 'systems', 'smart'] as const).map((id) => ({
+  id,
+  title: t(locale, `build.${id}.title`),
+  text: t(locale, `build.${id}.text`),
+  items: t(locale, `build.${id}.items`).split(' · '),
+}));
+type SampleKey =
+  'shop' | 'add' | 'sales' | 'order' | 'paid' | 'pending' | 'ask' | 'answer' | 'done';
+const sample = (key: SampleKey) => t(locale, `build.sample.${key}`);
+const bars = [38, 52, 45, 70, 62, 88, 76];
 const steps = ['discovery', 'design', 'build', 'validate', 'deliver'] as const;
 // Dos filas del carrusel, en sentidos opuestos. Íconos reales (skill-icons, licencia MIT en
 // public/tech/LICENSE.txt): [nombre, archivo].
@@ -61,21 +71,72 @@ const rows = [
     <p class="lede">{t(locale, 'build.lede')}</p>
   </div>
 
-  <p class="words font-display" data-light>
-    {items.map((item, i) => (
-      <>
-        <span class="word" style={`--i:${i}`}>
-          {item}
-        </span>
-        {i < items.length - 1 && (
-          <span class="sep" aria-hidden="true">
-            {' '}
-            ·{' '}
-          </span>
-        )}
-      </>
+  <div class="groups">
+    {groups.map((group) => (
+      <article class="group spot" data-spotlight>
+        <div class:list={['sample', group.id]} aria-hidden="true">
+          {group.id === 'web' && (
+            <>
+              <div class="dots">
+                <i />
+                <i />
+                <i />
+              </div>
+              <b class="shop">{sample('shop')}</b>
+              <div class="tiles">
+                {[0, 1, 2].map((i) => (
+                  <div class="tile">
+                    <span class="pic" style={`--i:${i}`} />
+                    <span class="line" />
+                    <span class="add">{sample('add')}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {group.id === 'systems' && (
+            <>
+              <small>{sample('sales')}</small>
+              <div class="bars">
+                {bars.map((h, i) => (
+                  <span style={`--h:${h}%;--i:${i}`} />
+                ))}
+              </div>
+              <div class="rows">
+                <div>
+                  <span>{sample('order')} 1042</span>
+                  <em>{sample('paid')}</em>
+                </div>
+                <div>
+                  <span>{sample('order')} 1043</span>
+                  <em class="soft">{sample('pending')}</em>
+                </div>
+              </div>
+            </>
+          )}
+          {group.id === 'smart' && (
+            <>
+              <span class="bubble me">{sample('ask')}</span>
+              <span class="bubble bot">{sample('answer')}</span>
+              <span class="chip">
+                <svg viewBox="0 0 16 16">
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg>
+                {sample('done')}
+              </span>
+            </>
+          )}
+        </div>
+        <h3 class="font-display">{group.title}</h3>
+        <p>{group.text}</p>
+        <ul>
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
     ))}
-  </p>
+  </div>
 </section>
 
 <section id="proceso" class="process wrap" aria-labelledby="process-title">
@@ -121,11 +182,12 @@ const rows = [
 </section>
 
 <script>
-  import { lightLevel, sectionProgress } from '../../lib/scrollLight';
+  import { timelineFill } from '../../lib/scrollLight';
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lists = [...document.querySelectorAll<HTMLElement>('[data-light]')];
   const fills = [...document.querySelectorAll<HTMLElement>('[data-fill]')];
+  // Mismo corte que el CSS: desde 900 px las etapas van en fila.
+  const wide = matchMedia('(min-width: 900px)');
 
   if (!reduced) {
     document.documentElement.classList.add('js-light');
@@ -133,17 +195,19 @@ const rows = [
     const update = () => {
       queued = false;
       const vh = innerHeight;
-      for (const list of lists) {
-        const words = list.querySelectorAll<HTMLElement>('.word');
-        const p = sectionProgress(list.getBoundingClientRect(), vh);
-        words.forEach((w, i) => w.style.setProperty('--l', String(lightLevel(i, words.length, p))));
-      }
       for (const el of fills) {
-        const p = sectionProgress(el.getBoundingClientRect(), vh * 1.4);
+        const vertical = !wide.matches;
+        const rect = el.getBoundingClientRect();
+        const p = timelineFill(rect, vh, vertical ? 'vertical' : 'horizontal');
         el.style.setProperty('--p', String(p));
-        // Cada etapa se enciende cuando la línea llega a ella.
+        // Cada etapa se enciende cuando la línea llega a su nodo.
         const items = el.querySelectorAll<HTMLElement>(':scope > li');
-        items.forEach((li, i) => (li.dataset.lit = String(p * items.length > i + 0.15)));
+        items.forEach((li, i) => {
+          const reached = vertical
+            ? li.getBoundingClientRect().top - rect.top <= p * rect.height + 1
+            : p * items.length > i + 0.15;
+          li.dataset.lit = String(p > 0 && reached);
+        });
       }
     };
     const request = () => {
@@ -177,18 +241,231 @@ const rows = [
     color: var(--color-text-dim);
     line-height: 1.55;
   }
-  .words {
-    margin: 0;
-    font-size: clamp(2.6rem, 7vw, 7rem);
-    font-weight: 900;
-    line-height: 0.92;
+  /* Tres frentes en tarjetas oscuras con foco de luz; arriba de cada una, una muestra de
+     interfaz en HTML (no una imagen) que reacciona al pasar el cursor. */
+  .groups {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
-  .sep {
-    color: var(--color-text-faint);
+  @media (min-width: 900px) {
+    .groups {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
-  :global(.js-light) .word {
-    color: color-mix(in srgb, var(--color-text) calc(var(--l, 0) * 100%), var(--color-text-faint));
-    transition: color 0.25s linear;
+  .group {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--color-ink-raised);
+  }
+  .group > :not(.sample) {
+    margin-inline: 0.75rem;
+  }
+  .group h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 800;
+    line-height: 0.9;
+  }
+  .group p {
+    max-width: 30ch;
+    margin-block: 0;
+    color: var(--color-text-dim);
+    line-height: 1.55;
+  }
+  .group ul {
+    display: grid;
+    margin-block: 0.75rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .group li {
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .sample {
+    position: relative;
+    height: 15rem;
+    overflow: hidden;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--color-ink);
+    font-size: 0.72rem;
+  }
+  /* Web: una tienda mínima. */
+  .dots {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 0.9rem;
+  }
+  .dots i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .shop {
+    display: block;
+    margin-bottom: 0.75rem;
+    font: 800 1rem/1 var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+  .tile {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .pic {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.4rem;
+    background: linear-gradient(
+      calc(135deg + var(--i) * 40deg),
+      color-mix(in srgb, var(--color-text) calc(30% - var(--i) * 6%), transparent),
+      color-mix(in srgb, var(--color-text) 6%, transparent)
+    );
+    transition: scale 0.5s var(--ease-out);
+  }
+  .line {
+    width: 70%;
+    height: 0.35rem;
+    border-radius: 1rem;
+    background: var(--line-strong);
+  }
+  .add {
+    justify-self: start;
+    padding: 0.3rem 0.55rem;
+    border-radius: 99rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 0.6rem;
+    font-weight: 700;
+  }
+  /* Sistemas: barras de ventas y pedidos. */
+  .systems small {
+    color: var(--color-text-dim);
+  }
+  .bars {
+    display: flex;
+    gap: 0.4rem;
+    align-items: end;
+    height: 5rem;
+    margin-block: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .bars span {
+    flex: 1;
+    height: var(--h);
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: color-mix(in srgb, var(--color-text) calc(25% + var(--i) * 8%), transparent);
+    transform-origin: bottom;
+    transition: scale 0.6s var(--ease-out) calc(var(--i) * 40ms);
+  }
+  .rows {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .rows div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  }
+  .rows em {
+    padding: 0.15rem 0.45rem;
+    border-radius: 99rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .rows em.soft {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--color-text-dim);
+  }
+  /* Apps e IA: una conversación con un asistente y una automatización resuelta. */
+  .smart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .bubble {
+    max-width: 80%;
+    padding: 0.55rem 0.8rem;
+    border-radius: 1rem;
+    line-height: 1.35;
+    transition: translate 0.5s var(--ease-out);
+  }
+  .bubble.me {
+    align-self: end;
+    border-bottom-right-radius: 0.3rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+  }
+  .bubble.bot {
+    align-self: start;
+    border-bottom-left-radius: 0.3rem;
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
+  }
+  .chip {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    align-self: start;
+    margin-top: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 99rem;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--color-text-dim);
+  }
+  .chip svg {
+    width: 0.8rem;
+    height: 0.8rem;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bars span {
+      scale: 1 0.7;
+    }
+    .group:hover .bars span {
+      scale: 1;
+    }
+    .group:hover .pic {
+      scale: 1.04;
+    }
+    .group:hover .bubble.me {
+      translate: -0.25rem 0;
+    }
+    .group:hover .bubble.bot {
+      translate: 0.25rem 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bars span,
+    .pic,
+    .bubble {
+      transition: none;
+    }
   }
 
   .process {
@@ -417,11 +694,6 @@ const rows = [
     }
     .tool[aria-hidden='true'] {
       display: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .word {
-      transition: none;
     }
   }
 </style>

@@ -116,3 +116,16 @@ test('las disciplinas son una lista a todo el ancho, sin números de adorno', as
   for (const w of widths) expect(w).toBeGreaterThan(list * 0.98);
   await expect(groups.filter({ hasText: /\b0[1-6]\b/ })).toHaveCount(0);
 });
+
+test('el sitio habla de Bolivia, no de La Paz, y el crecimiento parte de Bolivia', async ({
+  page,
+}) => {
+  for (const path of ['/es/', '/en/']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText('La Paz');
+  }
+  await page.goto('/es/');
+  const stops = page.locator('.route li');
+  await expect(stops.first()).toContainText('Bolivia');
+  await expect(stops).toHaveCount(4);
+});

@@ -3,7 +3,7 @@ const es = {
     name: 'INDIGO',
     tagline: 'Ingeniería con criterio. Software con propósito.',
     description:
-      'Estudio de desarrollo de software en La Paz, Bolivia. Sistemas a medida, sitios web y productos digitales.',
+      'Estudio de desarrollo de software en Bolivia. Sistemas a medida, sitios web y productos digitales.',
   },
   nav: {
     quote: 'Cotizar proyecto',
@@ -21,23 +21,23 @@ const es = {
     close: 'Cerrar menú',
   },
   footer: {
-    location: 'La Paz, Bolivia',
+    location: 'Bolivia',
     rights: 'Todos los derechos reservados.',
     nav: 'Pie de página',
     instagram: 'INDIGO en Instagram (se abre en una pestaña nueva)',
-    madeIn: 'Diseñado y desarrollado por INDIGO en La Paz, Bolivia.',
+    madeIn: 'Diseñado y desarrollado por INDIGO en Bolivia.',
   },
   hero: {
     title: 'Construimos lo que imaginas',
     splitLeft: 'Hecho',
     splitRight: 'a medida',
-    subtitle: 'Estudio de software · La Paz, Bolivia',
+    subtitle: 'Estudio de software · Bolivia',
     lede: 'Diseñamos y desarrollamos webs, sistemas y aplicaciones a medida para negocios que quieren trabajar mejor.',
     scroll: 'Descubre más',
   },
   stats: {
     label: 'INDIGO en cifras',
-    note: 'Desde La Paz, Bolivia, para clientes que trabajan en español o en inglés.',
+    note: 'Desde Bolivia, para clientes que trabajan en español o en inglés.',
     disciplines: 'Disciplinas',
     stages: 'Etapas con entregables',
     team: 'Equipo, del diseño al soporte',
@@ -213,7 +213,7 @@ const es = {
     vision: 'Visión',
     visionText:
       'Ser el referente en ingeniería de software en Bolivia, reconocidos por la calidad de lo que construimos y la confianza que generamos.',
-    route: 'La Paz · Bolivia · Latinoamérica · América · El mundo',
+    route: 'Bolivia · Latinoamérica · América · El mundo',
     routeLabel: 'Hacia dónde crecemos',
     routeNote: 'Una aspiración progresiva, no presencia actual.',
   },
@@ -258,7 +258,7 @@ const en: Dictionary = {
     name: 'INDIGO',
     tagline: 'Engineering with judgment. Software with purpose.',
     description:
-      'Software development studio in La Paz, Bolivia. Custom systems, websites and digital products.',
+      'Software development studio in Bolivia. Custom systems, websites and digital products.',
   },
   nav: {
     quote: 'Get a quote',
@@ -276,23 +276,23 @@ const en: Dictionary = {
     close: 'Close menu',
   },
   footer: {
-    location: 'La Paz, Bolivia',
+    location: 'Bolivia',
     rights: 'All rights reserved.',
     nav: 'Footer',
     instagram: 'INDIGO on Instagram (opens in a new tab)',
-    madeIn: 'Designed and built by INDIGO in La Paz, Bolivia.',
+    madeIn: 'Designed and built by INDIGO in Bolivia.',
   },
   hero: {
     title: 'We build what you imagine',
     splitLeft: 'Made',
     splitRight: 'to measure',
-    subtitle: 'Software studio · La Paz, Bolivia',
+    subtitle: 'Software studio · Bolivia',
     lede: 'We design and build custom websites, systems and apps for businesses that want to work better.',
     scroll: 'Discover more',
   },
   stats: {
     label: 'INDIGO in numbers',
-    note: 'From La Paz, Bolivia, for clients who work in Spanish or English.',
+    note: 'From Bolivia, for clients who work in Spanish or English.',
     disciplines: 'Disciplines',
     stages: 'Stages with deliverables',
     team: 'Team, from design to support',
@@ -468,7 +468,7 @@ const en: Dictionary = {
     vision: 'Vision',
     visionText:
       'To be the benchmark for software engineering in Bolivia, known for the quality of what we build and the trust we earn.',
-    route: 'La Paz · Bolivia · Latin America · The Americas · The world',
+    route: 'Bolivia · Latin America · The Americas · The world',
     routeLabel: 'Where we are growing',
     routeNote: 'A step-by-step aspiration, not current presence.',
   },

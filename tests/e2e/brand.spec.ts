@@ -7,7 +7,7 @@ test('el encabezado lleva al inicio y ofrece cotizar', async ({ page }) => {
     'href',
     '/es/',
   );
-  await expect(page.getByRole('contentinfo')).toContainText('La Paz, Bolivia');
+  await expect(page.getByRole('contentinfo')).toContainText('Bolivia');
 });
 
 test('la página declara favicon, ícono de Apple e imagen para redes en dorado', async ({

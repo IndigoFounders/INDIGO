@@ -1,8 +1,7 @@
 ---
-// Trabajo: el sitio real que hicimos para APEX IP Innovation Corp, dentro de una ventana de
-// Safari. Al bajar por la sección, la página interior se desplaza como si alguien la recorriera.
+// Trabajo: «Norte», un concepto propio (aún no mostramos trabajos de clientes), dentro de una
+// ventana de Safari. Al bajar por la sección, la página interior se desplaza como si alguien la recorriera.
 import { localizedPath, t, type Locale } from '../../i18n';
-import Arrow from '../ui/Arrow.astro';
 import Button from '../ui/Button.svelte';
 import Safari from './mock/Safari.astro';
 import SectionTitle from './SectionTitle.astro';
@@ -13,29 +12,19 @@ const { locale } = Astro.props as { locale: Locale };
 <section id="trabajo" class="work on-paper" aria-labelledby="work-title">
   <div class="wrap inner">
     <SectionTitle id="work-title" title={t(locale, 'work.title')} />
-    <article class="client">
+    <article class="concept">
       <div class="window" data-browse>
         <Safari />
       </div>
       <footer>
         <div class="meta">
-          <span class="badge">{t(locale, 'work.client')}</span>
-          <h3>{t(locale, 'work.apex.title')}</h3>
+          <span class="badge">{t(locale, 'work.concept')}</span>
+          <h3>{t(locale, 'work.norte.title')}</h3>
           <p>
-            {t(locale, 'work.apex.kind')} · {t(locale, 'work.apex.text')}
+            {t(locale, 'work.norte.kind')} · {t(locale, 'work.norte.text')}
           </p>
         </div>
         <div class="actions">
-          <a
-            class="visit link-draw"
-            href="https://apex-ip-innovation-corp.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t(locale, 'work.apex.visit')}
-            <Arrow diagonal />
-            <span class="sr-only">({t(locale, 'work.newTab')})</span>
-          </a>
           <Button href={localizedPath(locale, '/cotizar')}>{t(locale, 'work.cta')}</Button>
         </div>
       </footer>
@@ -80,7 +69,7 @@ const { locale } = Astro.props as { locale: Locale };
     display: grid;
     gap: clamp(2.5rem, 6vw, 4.5rem);
   }
-  .client {
+  .concept {
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.5rem);
   }
@@ -133,12 +122,5 @@ const { locale } = Astro.props as { locale: Locale };
     flex-wrap: wrap;
     gap: 1.25rem 1.75rem;
     align-items: center;
-  }
-  .visit {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    color: var(--color-paper-ink);
-    font-weight: 600;
   }
 </style>

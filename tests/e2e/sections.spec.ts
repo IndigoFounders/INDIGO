@@ -34,31 +34,27 @@ test('el proceso tiene cinco etapas en orden', async ({ page }) => {
   await expect(steps.last()).toContainText('Entrega');
 });
 
-test('el trabajo muestra el sitio real del cliente en una ventana de Safari', async ({ page }) => {
+test('el trabajo muestra un concepto genérico en una ventana de Safari, sin nombrar a APEX', async ({
+  page,
+}) => {
+  for (const path of ['/es/', '/en/']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText(/apex/i);
+  }
   await page.goto('/es/');
   const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
   await expect(work.getByRole('article')).toHaveCount(1);
-  await expect(work.getByText('Concepto', { exact: true })).toHaveCount(0);
-  const client = work.getByRole('article');
-  await expect(client.getByRole('heading', { name: 'APEX IP Innovation Corp' })).toBeVisible();
-  await expect(client.getByText('Cliente', { exact: true })).toBeVisible();
-  // La ventana imita Safari de macOS: barra con semáforo, campo de dirección y la página.
-  const safari = client.locator('.safari');
+  const concept = work.getByRole('article');
+  // Lo que no es de un cliente se marca «Concepto» y no enlaza a ningún sitio externo.
+  await expect(concept.getByText('Concepto', { exact: true })).toBeVisible();
+  await expect(concept.getByRole('heading', { level: 3 })).toContainText('Norte');
+  await expect(concept.locator('a[target="_blank"]')).toHaveCount(0);
+  // La ventana imita Safari de macOS: una sola fila, con las pestañas dentro del campo.
+  const safari = concept.locator('.safari');
   await expect(safari).toBeVisible();
   await expect(safari.locator('.lights i')).toHaveCount(3);
-  await expect(safari.locator('.address')).toContainText('apex-ip-innovation-corp.vercel.app');
-  // Como una ventana de verdad: pestaña con el título del sitio y la página con su texto real,
-  // sin barras grises de relleno.
-  // Safari de macOS actual: una sola fila, con las pestañas dentro del campo de dirección.
   await expect(safari.locator('.address .tab')).toHaveCount(2);
-  await expect(safari.locator('.address .tab.active')).toContainText('apex-ip-innovation-corp');
-  await expect(safari.locator('.address .tab:not(.active)')).toContainText('APEX IP Innovation');
-  await expect(safari.locator('.bar')).toHaveCount(0);
-  await expect(safari.getByText('¿Quién puede postular?')).toHaveCount(1);
-  const link = client.getByRole('link', { name: /Ver el sitio/ });
-  await expect(link).toHaveAttribute('href', 'https://apex-ip-innovation-corp.vercel.app');
-  await expect(link).toHaveAttribute('target', '_blank');
-  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(safari.locator('.address .tab.active')).toContainText('norte');
 });
 
 test('el final ofrece los dos caminos: cotizar o seguir el proyecto', async ({ page }) => {

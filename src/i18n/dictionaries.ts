@@ -99,13 +99,11 @@ const es = {
   horizon: { line1: 'Del boceto', line2: 'a producción' },
   work: {
     title: 'Ideas que ya se pueden ver.',
-    client: 'Cliente',
-    newTab: 'se abre en una pestaña nueva',
-    apex: {
-      kind: 'Landing de convocatoria',
-      title: 'APEX IP Innovation Corp',
-      text: 'Programa de patentes en robótica: la convocatoria, las áreas, las etapas de evaluación y el registro con código.',
-      visit: 'Ver el sitio',
+    concept: 'Concepto',
+    norte: {
+      kind: 'Sitio de reservas',
+      title: 'Norte Expediciones',
+      text: 'Una agencia de expediciones de altura imaginada por nosotros: rutas, refugios, temporada y reservas en un solo lugar.',
     },
     cta: 'Pensemos en tu producto',
   },
@@ -354,13 +352,11 @@ const en: Dictionary = {
   horizon: { line1: 'From sketch', line2: 'to production' },
   work: {
     title: 'Ideas you can already see.',
-    client: 'Client',
-    newTab: 'opens in a new tab',
-    apex: {
-      kind: 'Call-for-applications landing',
-      title: 'APEX IP Innovation Corp',
-      text: 'A robotics patent program: the call, focus areas, evaluation stages and sign-up with a code.',
-      visit: 'Visit the site',
+    concept: 'Concept',
+    norte: {
+      kind: 'Booking site',
+      title: 'Norte Expeditions',
+      text: 'A high-altitude expedition agency we imagined: routes, mountain huts, season and bookings in one place.',
     },
     cta: "Let's think about your product",
   },

@@ -166,7 +166,7 @@ test('sobre una sección clara el selector de idioma sigue a la vista', async ({
     .toBeLessThan(128);
 });
 
-test('el selector de idioma y el botón de cotizar son píldoras, no cajas', async ({
+test('el selector de idioma y el botón de cotizar son alargados y suaves, sin vidrio', async ({
   page,
   isMobile,
 }) => {
@@ -174,10 +174,17 @@ test('el selector de idioma y el botón de cotizar son píldoras, no cajas', asy
   await page.goto('/es/');
   for (const selector of ['.lang-switch', '.lang-switch .knob', '.site-header .cta']) {
     const el = page.locator(selector).first();
-    const { radius, height } = await el.evaluate((n) => ({
+    const { radius, height, width } = await el.evaluate((n) => ({
       radius: parseFloat(getComputedStyle(n).borderTopLeftRadius),
-      height: n.getBoundingClientRect().height,
+      ...n.getBoundingClientRect().toJSON(),
     }));
-    expect(radius, selector).toBeGreaterThanOrEqual(height / 2 - 1);
+    // Ni caja (0,3 rem) ni círculo: esquinas suaves y más ancho que alto.
+    expect(radius, selector).toBeGreaterThanOrEqual(6);
+    expect(radius, selector).toBeLessThan(height / 2 - 2);
+    expect(width, selector).toBeGreaterThan(height * 1.3);
   }
+  const knobFilter = await page
+    .locator('.lang-switch .knob')
+    .evaluate((n) => getComputedStyle(n).backdropFilter);
+  expect(knobFilter).toBe('none');
 });

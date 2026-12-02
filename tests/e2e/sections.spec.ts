@@ -126,16 +126,42 @@ test('el sitio habla de Bolivia, no de La Paz, y el crecimiento parte de Bolivia
   await expect(stops).toHaveCount(4);
 });
 
-test('lo que construimos es una lista tranquila, sin letras gigantes que se encienden', async ({
+test('lo que construimos se agrupa en tres frentes, cada uno con una muestra de interfaz', async ({
   page,
 }) => {
   await page.goto('/es/');
   const region = page.getByRole('region', { name: 'De la idea al lanzamiento.' });
-  const items = region.getByRole('list').getByRole('listitem');
+  const groups = region.getByRole('article');
+  await expect(groups).toHaveCount(3);
+  for (const [i, name] of ['Web', 'Sistemas', 'Apps e IA'].entries()) {
+    await expect(groups.nth(i).getByRole('heading', { level: 3 })).toHaveText(name);
+    // Cada frente lleva una muestra de interfaz, decorativa para lectores de pantalla.
+    await expect(groups.nth(i).locator('.sample[aria-hidden="true"]')).toBeVisible();
+  }
+  // Los nueve tipos de producto siguen ahí, a escala de lectura y sin letras que se encienden.
+  const items = region.getByRole('listitem');
   await expect(items).toHaveCount(9);
   await expect(items.first()).toHaveText('Landing pages');
-  // Texto a escala de lectura, no de titular.
   const size = await items.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  expect(size).toBeLessThanOrEqual(24);
+  expect(size).toBeLessThanOrEqual(20);
   await expect(region.locator('[data-light]')).toHaveCount(0);
+});
+
+test('el concepto del trabajo se ve como una página real, con fotos y sus créditos', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  const safari = page.locator('#trabajo .safari');
+  await safari.scrollIntoViewIfNeeded();
+  const photos = safari.locator('.viewport img');
+  expect(await photos.count()).toBeGreaterThanOrEqual(5);
+  // Todas cargan de verdad (nada de marcos vacíos).
+  for (const img of await photos.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  // Las fotos son de Wikimedia Commons con licencia libre: se nombra a sus autores.
+  await expect(safari.locator('.credits')).toContainText('Wikimedia Commons');
 });

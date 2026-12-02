@@ -1,13 +1,18 @@
 ---
 // Ventana de Safari (macOS actual, modo oscuro) con «Norte», un concepto propio: el sitio de
-// reservas de una agencia de expediciones de altura. No es de un cliente, por eso Work.astro lo
+// reservas de una agencia de viajes por Islandia, las Feroe y Lofoten. No es de un cliente, por eso Work.astro lo
 // marca «Concepto». Se cuida lo que hace creíble una ventana real: una sola fila de vidrio con las
 // pestañas dentro del campo de dirección y la página pasando por debajo, barra de desplazamiento
 // flotante y sombra de ventana de macOS. El semáforo va en gris, como el de una ventana sin foco,
 // para no salir del blanco y negro. El texto de la página (solo en español) se desplaza con el
 // scroll (--t lo pone Work.astro).
-const routes = ['Glaciar', 'Cresta', 'Valle', 'Lago'];
-const stages = ['Elegir ruta', 'Reservar', 'Aclimatar', 'Ascenso', 'Regreso'];
+// Fotos de Wikimedia Commons con licencia libre (autores y licencias en public/norte/CREDITOS.txt
+// y en el pie de la página simulada). Se muestran en blanco y negro, como todo el sitio.
+const trips = [
+  { name: 'Islandia', note: 'Fiordos del Oeste', days: '10 días', img: 'islandia' },
+  { name: 'Islas Feroe', note: 'Acantilados y aldeas', days: '7 días', img: 'feroe' },
+  { name: 'Lofoten', note: 'Picos sobre el mar', days: '8 días', img: 'lofoten' },
+];
 ---
 
 <div class="safari" aria-hidden="true">
@@ -38,11 +43,11 @@ const stages = ['Elegir ruta', 'Reservar', 'Aclimatar', 'Ascenso', 'Regreso'];
             <path d="M4 14c2-5 10-5 12 0M7 14c1-2.5 5-2.5 6 0"></path>
           </svg>
         </span>
-        <span class="label">Rutas de altura | Norte Expediciones</span>
+        <span class="label">Viajes al norte | Norte</span>
       </span>
       <span class="tab active">
         <span class="favicon">N</span>
-        <span class="label host">norte-expediciones.com</span>
+        <span class="label host">norteviajes.com</span>
         <svg viewBox="0 0 20 20" class="reader">
           <path d="M4 6h12M4 10h12M4 14h8"></path>
         </svg>
@@ -63,116 +68,90 @@ const stages = ['Elegir ruta', 'Reservar', 'Aclimatar', 'Ascenso', 'Regreso'];
   </div>
   <div class="viewport">
     <div class="page" data-inner>
-      <nav>
-        <b>NORTE</b>
-        <span class="links">
-          <span>Rutas</span>
-          <span>Refugios</span>
-          <span>Temporada</span>
-          <span>Contacto</span>
-        </span>
-        <span class="btn">Reservar</span>
-      </nav>
       <header class="cover">
-        <div class="copy">
-          <span class="tag">Temporada 2027 · Cordillera Real</span>
-          <strong>Sube con quien conoce la montaña</strong>
-          <p>
-            Rutas guiadas de altura con equipo, refugio y logística resueltos. Elige la fecha y
-            nosotros nos ocupamos del resto.
-          </p>
-          <span class="row">
-            <span class="btn">Reservar</span>
-            <span class="ghost-btn">Ver rutas</span>
+        <img src="/norte/valle.webp" alt="" loading="lazy" decoding="async" />
+        <nav>
+          <b>NORTE</b>
+          <span class="links">
+            <span>Destinos</span>
+            <span>Rutas</span>
+            <span>Diario</span>
+            <span>Contacto</span>
           </span>
+          <span class="btn">Reservar</span>
+        </nav>
+        <div class="copy">
+          <span class="tag">Temporada 2027</span>
+          <strong>Viaja al norte, sin prisa</strong>
+          <p>Rutas en grupos pequeños por los paisajes más quietos de Europa.</p>
         </div>
-        <svg class="art" viewBox="0 0 240 200" fill="none">
-          <g class="dim">
-            <path d="M30 150c30-8 50-40 80-44s50 30 100 36"></path>
-            <path d="M44 130c24-6 40-36 66-40s42 24 84 30"></path>
-            <path d="M62 110c18-6 30-30 48-34s30 18 62 24"></path>
-            <path d="M84 90c10-4 18-20 26-22s18 10 36 16"></path>
-            <path d="M20 186H220M20 182v8M220 182v8"></path>
-          </g>
-          <g class="draw">
-            <path d="M10 170L70 96l22 22 38-70 34 52 18-20 48 90"></path>
-            <path d="M120 66l10-18 10 16-6 4-4-6-6 8z"></path>
-            <path d="M40 170l24-30 18 14 26-36 20 22" stroke-dasharray="3 5"></path>
-            <circle cx="130" cy="48" r="3"></circle>
-            <path d="M130 48V30l12 5-12 5"></path>
-          </g>
-        </svg>
-        <dl class="block">
-          <div>
-            <dt>Ruta</dt>
-            <dd>01</dd>
-          </div>
-          <div>
-            <dt>Hoja</dt>
-            <dd>1 de 4</dd>
-          </div>
-          <div>
-            <dt>Escala</dt>
-            <dd>1:50 000</dd>
-          </div>
-        </dl>
+        <div class="search">
+          <span>
+            <small>Destino</small>Islas Feroe
+          </span>
+          <span>
+            <small>Fechas</small>12 – 19 jun
+          </span>
+          <span>
+            <small>Viajeros</small>2 adultos
+          </span>
+          <span class="btn">Buscar</span>
+        </div>
       </header>
-      <section class="split">
-        <div>
-          <span class="tag">01 · La experiencia</span>
-          <strong>Todo resuelto antes de subir</strong>
-        </div>
-        <p>
-          Guías certificados, equipo técnico y noches de aclimatación incluidas. Tú solo llegas con
-          ganas de caminar.
-        </p>
-      </section>
-      <section class="split">
-        <div>
-          <span class="tag">02 · Antes de reservar</span>
-          <strong>¿Qué necesitas?</strong>
-        </div>
-        <ul>
-          <li>Buena condición física y ganas de madrugar</li>
-          <li>Ropa de abrigo; el equipo técnico lo ponemos nosotros</li>
-          <li>Unos días en altura para aclimatarte</li>
-        </ul>
-      </section>
       <section>
-        <span class="tag">03 · Rutas</span>
-        <strong>Cada ruta, un paisaje</strong>
-        <div class="areas">
-          {routes.map((route, i) => (
-            <div>
-              <svg viewBox="0 0 60 40" fill="none">
-                <path d={`M6 34L${20 + i * 3} ${18 - i * 2}l6 6 8-${10 - i}L54 34`}></path>
-                <path d={`M${10 + i * 4} 38H${50 - i * 4}`}></path>
-              </svg>
-              {route}
-            </div>
+        <div class="section-head">
+          <strong>Destinos</strong>
+          <span class="more">Ver todos</span>
+        </div>
+        <div class="trips">
+          {trips.map((trip) => (
+            <article>
+              <img src={`/norte/${trip.img}.webp`} alt="" loading="lazy" decoding="async" />
+              <span class="days">{trip.days}</span>
+              <b>{trip.name}</b>
+              <small>{trip.note}</small>
+            </article>
           ))}
         </div>
       </section>
+      <section class="feature">
+        <img src="/norte/carretera.webp" alt="" loading="lazy" decoding="async" />
+        <div>
+          <span class="tag">Por carretera</span>
+          <strong>La ruta la eliges tú</strong>
+          <p>
+            Coche, alojamientos y un mapa con paradas recomendadas. Tú decides cuánto quedarte en
+            cada lugar.
+          </p>
+          <span class="ghost-btn">Armar mi ruta</span>
+        </div>
+      </section>
       <section>
-        <span class="tag">04</span>
-        <strong>Cómo funciona</strong>
-        <ol class="stages">
-          {stages.map((stage, i) => (
-            <li>
-              <b>0{i + 1}</b>
-              {stage}
-            </li>
-          ))}
-        </ol>
+        <div class="section-head">
+          <strong>Diario de viaje</strong>
+          <span class="more">Leer más</span>
+        </div>
+        <div class="journal">
+          <article>
+            <img src="/norte/costa.webp" alt="" loading="lazy" decoding="async" />
+            <b>Qué llevar para una semana de lluvia y viento</b>
+          </article>
+          <article>
+            <img src="/norte/oleaje.webp" alt="" loading="lazy" decoding="async" />
+            <b>La costa este de Islandia, tramo a tramo</b>
+          </article>
+        </div>
       </section>
       <section class="closing">
-        <span class="tag">05 · Reserva</span>
-        <strong>La cumbre empieza con una fecha</strong>
+        <strong>El próximo verano empieza hoy</strong>
         <span class="btn">Reservar</span>
       </section>
       <footer>
-        <span>© 2027 Norte Expediciones</span>
-        <span>Concepto de Indigo</span>
+        <span>© 2027 Norte · Concepto de Indigo</span>
+        <span class="credits">
+          Fotos: Barry Marsh (dominio público); Vincent van Zeijst, Ximonic y Eric Kilby (CC BY-SA);
+          Sanshiro Kubota (CC BY) · Wikimedia Commons, en blanco y negro
+        </span>
       </footer>
     </div>
     <span class="scrollbar"></span>
@@ -340,7 +319,7 @@ const stages = ['Elegir ruta', 'Reservar', 'Aclimatar', 'Ascenso', 'Regreso'];
       font-size: 0.72rem;
     }
   }
-  /* La página ocupa la ventana entera; arranca bajo la barra y se desliza por detrás. */
+  /* La página ocupa la ventana entera; la portada arranca bajo la barra y se desliza por detrás. */
   .viewport {
     position: relative;
     height: clamp(26rem, 52vw, 44rem);
@@ -359,227 +338,249 @@ const stages = ['Elegir ruta', 'Reservar', 'Aclimatar', 'Ascenso', 'Regreso'];
   }
   .page {
     display: grid;
-    gap: clamp(3rem, 6vw, 5.5rem);
-    padding: 3.6rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
-    background:
-      linear-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px) 0
-        0 / 1.5rem 1.5rem,
-      linear-gradient(
-          90deg,
-          color-mix(in srgb, var(--color-text) 5%, transparent) 1px,
-          transparent 1px
-        )
-        0 0 / 1.5rem 1.5rem;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: 1.25rem;
     will-change: translate;
   }
-  nav {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    justify-content: space-between;
-    height: 3.25rem;
-    border-bottom: 1px solid var(--color-ink-line);
-    font-size: 0.75rem;
-  }
-  nav b {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    letter-spacing: 0.08em;
-  }
-  nav b span {
-    margin-left: 0.3rem;
-    color: var(--color-text-dim);
-  }
-  .links {
-    display: flex;
-    gap: 1.5rem;
-    color: var(--color-text-dim);
-  }
-  @media (max-width: 640px) {
-    .links {
-      display: none;
-    }
+  /* Fotos en blanco y negro, como el resto del sitio. */
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.08);
   }
   .btn,
   .ghost-btn {
-    padding: 0.5rem 0.85rem;
-    border-radius: 0.25rem;
+    justify-self: start;
+    padding: 0.55rem 0.95rem;
+    border-radius: 99rem;
     background: var(--color-text);
     color: var(--color-ink);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 700;
+    white-space: nowrap;
   }
   .ghost-btn {
     background: none;
     box-shadow: inset 0 0 0 1px var(--color-text-faint);
     color: var(--color-text);
   }
-  .row {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-  }
-  .cover {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 1rem;
-    align-items: center;
-    min-height: clamp(16rem, 32vw, 28rem);
-  }
-  .copy,
-  section,
-  section > div {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: start;
-    align-content: start;
-  }
   .tag {
     color: var(--color-text-dim);
-    font: 600 0.6rem/1.2 var(--font-mono);
-    letter-spacing: 0.18em;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   strong {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3.8vw, 3.6rem);
     font-weight: 900;
     line-height: 0.9;
     text-transform: uppercase;
   }
-  section strong {
-    font-size: clamp(1.25rem, 2.6vw, 2.4rem);
-  }
-  p,
-  ul {
-    max-width: 40ch;
+  p {
+    max-width: 38ch;
     margin: 0;
     color: var(--color-text-dim);
-    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
+    font-size: clamp(0.75rem, 1.1vw, 0.95rem);
     line-height: 1.5;
   }
-  ul {
+
+  /* Portada a sangre: foto, menú encima y el buscador de viajes apoyado en el borde inferior. */
+  .cover {
+    position: relative;
     display: grid;
-    gap: 0.5rem;
-    padding: 0;
-    list-style: none;
-  }
-  ul li {
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--color-ink-line);
-  }
-  .split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     gap: 1.5rem;
-    justify-items: stretch;
+    min-height: clamp(26rem, 52vw, 44rem);
+    padding: 3.6rem clamp(1rem, 3.5vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+    isolation: isolate;
   }
-  @media (max-width: 640px) {
-    .cover,
-    .split {
-      grid-template-columns: 1fr;
-    }
-    .art {
-      max-width: 14rem;
-    }
-    .block {
-      display: none;
-    }
-  }
-  .art {
-    width: 100%;
-    height: auto;
-  }
-  .draw {
-    stroke: var(--color-text);
-    stroke-width: 1.6;
-  }
-  .dim {
-    stroke: var(--color-text-faint);
-    stroke-width: 0.8;
-  }
-  .block {
+  .cover > img {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    inset: 0;
+    z-index: -1;
+  }
+  .cover::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-ink) 55%, transparent),
+      transparent 35%,
+      color-mix(in srgb, var(--color-ink) 70%, transparent)
+    );
+    content: '';
+  }
+  nav {
     display: flex;
-    margin: 0;
-    border: 1px solid var(--color-ink-line);
-    font: 0.55rem/1 var(--font-mono);
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    font-size: 0.75rem;
   }
-  .block div {
+  nav b {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.22em;
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .copy {
     display: grid;
-    gap: 0.2rem;
-    padding: 0.35rem 0.55rem;
+    gap: 0.8rem;
+    align-content: end;
   }
-  .block div + div {
+  .copy strong {
+    max-width: 12ch;
+    font-size: clamp(2rem, 5.6vw, 5rem);
+  }
+  .copy p,
+  .copy .tag {
+    color: var(--color-text);
+  }
+  .search {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 0.25rem;
+    align-items: center;
+    max-width: 44rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.5rem;
+    border-radius: 99rem;
+    background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-size: 0.78rem;
+  }
+  .search > span:not(.btn) {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.2rem 0.9rem;
+  }
+  .search > span:not(.btn) + span:not(.btn) {
     border-left: 1px solid var(--color-ink-line);
   }
-  .block dt {
-    color: var(--color-text-dim);
-    text-transform: uppercase;
-  }
-  .block dd {
-    margin: 0;
-  }
-  .areas {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-  .areas div {
-    display: grid;
-    gap: 0.5rem;
-    justify-items: center;
-    padding: 1rem 0.5rem;
-    border: 1px solid var(--color-ink-line);
-    color: var(--color-text-dim);
-    font-size: 0.68rem;
-  }
-  .areas svg {
-    width: 3rem;
-    height: 2rem;
-    stroke: var(--color-text);
-  }
-  .stages {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.5rem;
-    width: 100%;
-    margin: 0.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .stages li {
-    display: grid;
-    gap: 0.3rem;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--color-text-faint);
+  small {
     color: var(--color-text-dim);
     font-size: 0.62rem;
   }
-  .stages b {
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-size: 1.3rem;
+
+  section {
+    display: grid;
+    gap: 1.25rem;
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
+  }
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .section-head strong,
+  .feature strong,
+  .closing strong {
+    font-size: clamp(1.4rem, 3vw, 2.6rem);
+  }
+  .more {
+    color: var(--color-text-dim);
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .trips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.6rem, 1.5vw, 1.25rem);
+  }
+  .trips article {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+  }
+  .trips img {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.5rem;
+    border-radius: 0.6rem;
+  }
+  .days {
+    color: var(--color-text-dim);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .feature {
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+  .feature img {
+    aspect-ratio: 3 / 2;
+    border-radius: 0.6rem;
+  }
+  .feature > div {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .journal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.6rem, 1.5vw, 1.25rem);
+  }
+  .journal article {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .journal img {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.6rem;
   }
   .closing {
     justify-items: center;
-    padding-block: 2rem;
+    gap: 1rem;
+    padding-block: 1.5rem;
     text-align: center;
   }
-  .closing strong {
-    max-width: 14ch;
+  .closing .btn {
+    justify-self: center;
   }
   footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
+    margin-inline: clamp(1rem, 3.5vw, 3rem);
     padding-top: 1rem;
     border-top: 1px solid var(--color-ink-line);
     color: var(--color-text-dim);
-    font-size: 0.62rem;
+    font-size: 0.6rem;
+  }
+  .credits {
+    max-width: 48ch;
+  }
+  @media (max-width: 640px) {
+    .links,
+    .search > span:nth-child(3) {
+      display: none;
+    }
+    .search {
+      grid-template-columns: 1fr 1fr auto;
+      border-radius: 1rem;
+    }
+    .search > span:not(.btn) {
+      padding-inline: 0.5rem;
+    }
+    .trips,
+    .feature,
+    .journal {
+      grid-template-columns: 1fr;
+    }
+    .trips img {
+      aspect-ratio: 16 / 10;
+    }
   }
 </style>

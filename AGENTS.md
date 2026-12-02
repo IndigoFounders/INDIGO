@@ -43,8 +43,8 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Home:** estructura de estudio premium en `src/components/home/`, con ritmo negro → claro →
   blanco: hero (titular gigante centrado «Construimos lo que imaginas» sobre una ola de puntos
   blancos en canvas 2D con un pulso de luz; al bajar se aleja a una pantalla pequeña entre «Hecho» y
-  «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), cifras y disciplinas, trabajo en claro (el concepto propio «Norte» dentro de una ventana de Safari; APEX aún no se muestra por acuerdo entre socios), «De la
-  idea al lanzamiento» (lista sobria de lo que construimos, sin letras gigantes), proceso, stack, «Por qué nos
+  «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), cifras y disciplinas, trabajo en claro (el concepto propio «Norte», agencia de viajes con fotos libres de Wikimedia Commons en `public/norte/` y sus créditos, dentro de una ventana de Safari; APEX aún no se muestra por acuerdo entre socios), «De la
+  idea al lanzamiento» (tres frentes —web, sistemas, apps e IA— en tarjetas con una muestra de interfaz en HTML), proceso, stack, «Por qué nos
   eligen», bloque blanco, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
   disciplinas). Barra flotante y redondeada de vidrio líquido claro (selector de idioma y botón de cotizar con esquinas suaves, sin vidrio) (refracción con borde de colores en Chromium vía `lib/glass.ts`; el texto se invierte sobre secciones claras), con
   píldora que sigue al cursor y selector ES/EN; pie con el nombre gigante

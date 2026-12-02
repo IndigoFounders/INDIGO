@@ -101,17 +101,41 @@ const es = {
     title: 'Ideas que ya se pueden ver.',
     concept: 'Concepto',
     norte: {
-      kind: 'Sitio de reservas',
-      title: 'Norte Expediciones',
-      text: 'Una agencia de expediciones de altura imaginada por nosotros: rutas, refugios, temporada y reservas en un solo lugar.',
+      kind: 'Sitio de reservas de viajes',
+      title: 'Norte Viajes',
+      text: 'Una agencia de viajes por Islandia, las Feroe y Lofoten imaginada por nosotros: destinos, rutas, diario y reservas en un solo lugar.',
     },
     cta: 'Pensemos en tu producto',
   },
   build: {
     title: 'De la idea al lanzamiento.',
     lede: 'Lo que construimos, cómo llegamos ahí y las herramientas en las que confiamos.',
-    items:
-      'Landing pages · Sitios corporativos · Tiendas online · Sistemas de gestión · Paneles y reportes · Apps para iOS y Android · Automatizaciones · Asistentes con IA · Plataformas a medida',
+    web: {
+      title: 'Web',
+      text: 'Para que te encuentren, te entiendan y te compren.',
+      items: 'Landing pages · Sitios corporativos · Tiendas online',
+    },
+    systems: {
+      title: 'Sistemas',
+      text: 'Para ordenar el trabajo de todos los días y ver los números claros.',
+      items: 'Sistemas de gestión · Paneles y reportes · Plataformas a medida',
+    },
+    smart: {
+      title: 'Apps e IA',
+      text: 'Para estar en el bolsillo de tus clientes y ahorrarte horas.',
+      items: 'Apps para iOS y Android · Automatizaciones · Asistentes con IA',
+    },
+    sample: {
+      shop: 'Tienda',
+      add: 'Agregar',
+      sales: 'Ventas de la semana',
+      order: 'Pedido',
+      paid: 'Pagado',
+      pending: 'Pendiente',
+      ask: '¿Cuándo llega mi pedido?',
+      answer: 'Sale hoy. Te aviso cuando esté en camino.',
+      done: 'Factura enviada',
+    },
   },
   process: {
     title: 'Un proceso sin cajas negras.',
@@ -354,17 +378,41 @@ const en: Dictionary = {
     title: 'Ideas you can already see.',
     concept: 'Concept',
     norte: {
-      kind: 'Booking site',
-      title: 'Norte Expeditions',
-      text: 'A high-altitude expedition agency we imagined: routes, mountain huts, season and bookings in one place.',
+      kind: 'Travel booking site',
+      title: 'Norte Travel',
+      text: 'A travel agency for Iceland, the Faroes and Lofoten that we imagined: destinations, routes, a journal and bookings in one place.',
     },
     cta: "Let's think about your product",
   },
   build: {
     title: 'From idea to launch.',
     lede: 'What we build, how we get there and the tools we trust along the way.',
-    items:
-      'Landing pages · Corporate websites · Online stores · Management systems · Dashboards and reports · iOS and Android apps · Automations · AI assistants · Custom platforms',
+    web: {
+      title: 'Web',
+      text: 'So people find you, understand you and buy from you.',
+      items: 'Landing pages · Corporate websites · Online stores',
+    },
+    systems: {
+      title: 'Systems',
+      text: 'To organise everyday work and see the numbers clearly.',
+      items: 'Management systems · Dashboards and reports · Custom platforms',
+    },
+    smart: {
+      title: 'Apps & AI',
+      text: 'To be in your customers’ pocket and save you hours.',
+      items: 'iOS and Android apps · Automations · AI assistants',
+    },
+    sample: {
+      shop: 'Store',
+      add: 'Add',
+      sales: 'Sales this week',
+      order: 'Order',
+      paid: 'Paid',
+      pending: 'Pending',
+      ask: 'When will my order arrive?',
+      answer: 'It ships today. I’ll let you know when it’s on its way.',
+      done: 'Invoice sent',
+    },
   },
   process: {
     title: 'A process with no black boxes.',

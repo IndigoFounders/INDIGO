@@ -43,7 +43,6 @@ brand/legacy/   Logos de la versión anterior (no se publican; el wordmark blanc
 scripts/        Generador de recursos de marca
 .github/        CI/CD y agentes
 ```
-
 ## CI/CD
 
 | Workflow            | Cuándo                         | Qué hace                                                  |

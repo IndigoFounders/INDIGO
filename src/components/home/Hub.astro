@@ -125,6 +125,14 @@ const paths = [
   .primary .text {
     color: var(--color-ink);
   }
+  /* Seguir un proyecto: el segundo camino, en el índigo de la marca. */
+  .path:not(.primary) .surface {
+    border-color: transparent;
+    background: var(--color-indigo);
+  }
+  .path:not(.primary) .text {
+    color: color-mix(in srgb, var(--color-text) 85%, var(--color-indigo));
+  }
   .go {
     position: absolute;
     top: clamp(1.5rem, 3vw, 2.5rem);

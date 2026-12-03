@@ -40,6 +40,20 @@ describe('Button', () => {
   });
 });
 
+describe('Button índigo', () => {
+  it('acepta la variante índigo para el segundo camino del sitio', () => {
+    render(Button, {
+      children: text('Seguir mi proyecto'),
+      href: '/es/seguimiento',
+      variant: 'indigo',
+    });
+    expect(screen.getByRole('link', { name: 'Seguir mi proyecto' })).toHaveAttribute(
+      'data-variant',
+      'indigo',
+    );
+  });
+});
+
 describe('Button tamaño', () => {
   it('es mediano por defecto y acepta el tamaño grande del hero', () => {
     const { unmount } = render(Button, { children: text('A') });

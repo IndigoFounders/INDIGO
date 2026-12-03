@@ -30,6 +30,18 @@ export const brand = {
   shadow,
 } as const;
 /**
+ * El único color de la marca: índigo espectral, el índigo que Newton puso en el arcoíris entre el
+ * azul y el violeta. Tres pasos porque ningún índigo oscuro se lee sobre negro: `light` para
+ * texto y brillo sobre lo oscuro, `base` sobre lo claro y en botones, `deep` para superficies.
+ * Deben coincidir con --color-indigo* en global.css.
+ */
+export const indigo = {
+  light: '#869bff',
+  base: '#4000ff',
+  deep: '#2b009c',
+} as const;
+
+/**
  * Acento de la interfaz (debe coincidir con --color-accent en global.css). En la dirección
  * «Monolito» no hay color: el acento es el blanco más claro de la paleta.
  */

@@ -1,12 +1,12 @@
 ---
 // Fondo de toda la página: un volumen de partículas que la cámara atraviesa al hacer scroll y que
-// se inclina con el cursor. Se ve en las secciones oscuras (las claras y la naranja lo tapan).
+// se inclina con el cursor. Se ve en las secciones oscuras (las claras lo tapan). Algunas brillan en índigo.
 ---
 
 <canvas class="ambient" aria-hidden="true" data-state="idle"></canvas>
 
 <script>
-  import { brand } from '../lib/brand';
+  import { brand, indigo } from '../lib/brand';
   import { createField, projectField } from '../lib/ambient';
   import { damp } from './hero/motion';
   import { hexToRgb } from './hero/particles';
@@ -18,7 +18,7 @@
     const small = matchMedia('(max-width: 700px)').matches;
     const field = createField(small ? 170 : 340, 11);
     const [tr, tg, tb] = hexToRgb(brand.text);
-    const [ar, ag, ab] = hexToRgb(brand.base);
+    const [ar, ag, ab] = hexToRgb(indigo.light);
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const draw = (time: number) => {

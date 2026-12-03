@@ -87,16 +87,10 @@ test('los íconos del stack van en gris y toman su color bajo el puntero', async
   await expect.poll(filter).toBe('none');
 });
 
-test('las tarjetas del equipo y del propósito siguen al cursor con un foco de luz', async ({
-  page,
-  hasTouch,
-}) => {
+test('las tarjetas del equipo siguen al cursor con un foco de luz', async ({ page, hasTouch }) => {
   test.skip(hasTouch, 'sin hover en pantallas táctiles');
   await page.goto('/es/');
-  for (const card of [
-    page.locator('#equipo li').first(),
-    page.locator('#proposito article').first(),
-  ]) {
+  for (const card of [page.locator('#equipo li').first()]) {
     await card.scrollIntoViewIfNeeded();
     const box = (await card.boundingBox())!;
     await page.mouse.move(box.x + 30, box.y + 20);

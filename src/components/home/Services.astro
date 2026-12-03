@@ -25,13 +25,11 @@ const stats = [
         </div>
       ))}
     </dl>
-    <p class="note">{t(locale, 'stats.note')}</p>
   </div>
 
   <div class="wrap body">
     <div class="intro">
       <SectionTitle id="services-title" title={t(locale, 'services.title')} />
-      <p class="lede">{t(locale, 'services.lede')}</p>
     </div>
 
     <div class="list">
@@ -39,7 +37,6 @@ const stats = [
         <details name="disciplines" class="row">
           <summary>
             <span class="name font-display">{t(locale, `services.${id}.title`)}</span>
-            <span class="sub">{t(locale, `services.${id}.sub`)}</span>
             <span class="toggle" aria-hidden="true"></span>
           </summary>
           <div class="detail">
@@ -126,12 +123,6 @@ const stats = [
     font-size: clamp(4rem, 12vw, 10rem);
     line-height: 0.8;
   }
-  .note {
-    max-width: 34ch;
-    margin: 0;
-    color: var(--color-text-dim);
-    font-size: 0.95rem;
-  }
   .body {
     display: grid;
     gap: clamp(2.5rem, 6vw, 4.5rem);
@@ -142,13 +133,6 @@ const stats = [
     justify-content: space-between;
     align-items: end;
     gap: 2rem;
-  }
-  .lede {
-    max-width: 30ch;
-    margin: 0;
-    color: var(--color-text-dim);
-    font-size: 1.05rem;
-    line-height: 1.5;
   }
   /* Índice de disciplinas: filas a todo el ancho separadas por una línea. Al pasar el cursor,
      un plano blanco sube desde la línea inferior e invierte la fila; abierta, queda en blanco. */
@@ -194,12 +178,6 @@ const stats = [
     font-size: clamp(2.5rem, 6vw, 5.25rem);
     line-height: 0.88;
   }
-  .sub {
-    grid-row: 2;
-    color: var(--color-text-dim);
-    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-    transition: color 0.35s var(--ease-out);
-  }
   .toggle {
     position: relative;
     grid-row: 1 / span 2;
@@ -230,17 +208,10 @@ const stats = [
     summary {
       grid-template-columns: minmax(0, 1fr) minmax(0, 18rem) auto;
     }
-    .sub {
-      grid-row: 1;
-      grid-column: 2;
-    }
     .toggle {
       grid-row: 1;
       grid-column: 3;
     }
-  }
-  .row[open] .sub {
-    color: var(--color-paper-dim);
   }
   /* Con el plano blanco detrás, la fila gana sangría para que el texto no toque el borde. */
   .row[open] {
@@ -253,9 +224,6 @@ const stats = [
     }
     .row:not([open]):hover::before {
       clip-path: inset(0);
-    }
-    .row:not([open]):hover .sub {
-      color: var(--color-paper-dim);
     }
   }
   .detail {

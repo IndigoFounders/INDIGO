@@ -112,6 +112,21 @@ test('las etapas del proceso se encienden a medida que la línea las alcanza', a
   await expect(steps.first()).toHaveAttribute('data-lit', 'true');
 });
 
+test('la línea del proceso y las etapas encendidas van en índigo', async ({ page }) => {
+  await page.goto('/es/');
+  const list = page.getByRole('list', { name: 'Etapas del proceso' });
+  const steps = list.getByRole('listitem');
+  await steps.first().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 1200);
+  await expect(steps.first()).toHaveAttribute('data-lit', 'true');
+  const indigoLight = 'rgb(134, 155, 255)';
+  const line = await list.evaluate((el) => getComputedStyle(el, '::after').backgroundColor);
+  expect(line).toBe(indigoLight);
+  const node = steps.first().locator('.node');
+  await expect(node).toHaveCSS('background-color', indigoLight);
+  await expect(steps.first().locator('.num')).toHaveCSS('color', indigoLight);
+});
+
 test('la línea del proceso empieza en la etapa 1 y no se adelanta a lo que se lee', async ({
   page,
   isMobile,

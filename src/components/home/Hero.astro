@@ -259,6 +259,33 @@ const [titleHead, titleLast] = [title.slice(0, cut + 1), title.slice(cut + 1)];
     pointer-events: none;
     mask: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
   }
+  /* Resplandor índigo detrás de la ola: el color se ve aunque los puntos sean finos. */
+  .hero::before {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -2;
+    height: 70%;
+    background:
+      radial-gradient(
+        60% 45% at 50% 62%,
+        color-mix(in srgb, var(--color-indigo) 38%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        90% 30% at 50% 70%,
+        color-mix(in srgb, var(--color-indigo-light) 14%, transparent),
+        transparent 75%
+      );
+    content: '';
+    pointer-events: none;
+  }
+  /* En pantallas angostas la ola queda más arriba: el resplandor la sigue. */
+  @media (max-width: 700px) {
+    .hero::before {
+      inset: 30% 0 auto;
+      height: 45%;
+    }
+  }
   .content {
     display: grid;
     justify-items: center;

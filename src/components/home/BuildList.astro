@@ -499,7 +499,7 @@ const rows = [
     width: 0.6rem;
     height: 0.6rem;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-indigo-light);
   }
   .steps::before,
   .steps::after {
@@ -512,7 +512,8 @@ const rows = [
     content: '';
   }
   .steps::after {
-    background: var(--color-accent);
+    background: var(--color-indigo-light);
+    box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-indigo-light) 60%, transparent);
     transform: scaleY(var(--p));
     transform-origin: top;
   }
@@ -538,11 +539,11 @@ const rows = [
   }
   .steps li[data-lit='true'] .node {
     box-shadow:
-      0 0 0 0.35rem color-mix(in srgb, var(--color-accent) 18%, transparent),
-      0 0 1.4rem color-mix(in srgb, var(--color-accent) 70%, transparent);
+      0 0 0 0.35rem color-mix(in srgb, var(--color-indigo-light) 22%, transparent),
+      0 0 1.4rem color-mix(in srgb, var(--color-indigo) 80%, transparent);
   }
   .steps li[data-lit='true'] .num {
-    color: var(--color-accent);
+    color: var(--color-indigo-light);
   }
   .steps h3 {
     margin: 0;

@@ -61,8 +61,8 @@ const { locale } = Astro.props as { locale: Locale };
     height: 100svh;
     overflow: hidden;
   }
-  /* El suelo: un círculo enorme color papel. Su borde lleva una banda gris por dentro y un
-     halo blanco por fuera, como el amanecer del clip pero sin color. */
+  /* El suelo: un círculo enorme color papel. Su borde lleva una banda gris por dentro, una línea
+     blanca y un halo índigo por fuera, como un amanecer. */
   .earth {
     position: absolute;
     top: calc(100% - var(--rise, 0) * 118%);
@@ -79,8 +79,8 @@ const { locale } = Astro.props as { locale: Locale };
     );
     box-shadow:
       0 0 0 1.5px color-mix(in srgb, var(--color-text) 85%, transparent),
-      0 0 40px 10px color-mix(in srgb, var(--color-text) 35%, transparent),
-      0 0 180px 70px color-mix(in srgb, var(--color-text) 12%, transparent);
+      0 0 40px 10px color-mix(in srgb, var(--color-indigo-light) 45%, transparent),
+      0 0 180px 70px color-mix(in srgb, var(--color-indigo) 22%, transparent);
   }
   .words {
     position: absolute;

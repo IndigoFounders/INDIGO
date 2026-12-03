@@ -138,12 +138,9 @@ test('lo que construimos se agrupa en tres frentes, cada uno con una muestra de 
     // Cada frente lleva una muestra de interfaz, decorativa para lectores de pantalla.
     await expect(groups.nth(i).locator('.sample[aria-hidden="true"]')).toBeVisible();
   }
-  // Los nueve tipos de producto siguen ahí, a escala de lectura y sin letras que se encienden.
-  const items = region.getByRole('listitem');
-  await expect(items).toHaveCount(9);
-  await expect(items.first()).toHaveText('Landing pages');
-  const size = await items.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  expect(size).toBeLessThanOrEqual(20);
+  // Cada frente se explica en una línea: la muestra de interfaz hace el resto.
+  await expect(groups.nth(0).getByRole('paragraph')).toHaveCount(1);
+  await expect(region.getByRole('listitem')).toHaveCount(0);
   await expect(region.locator('[data-light]')).toHaveCount(0);
 });
 

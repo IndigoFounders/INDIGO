@@ -5,7 +5,7 @@
   type Props = {
     children: Snippet;
     href?: string;
-    variant?: 'primary' | 'ghost';
+    variant?: 'primary' | 'ghost' | 'indigo';
     size?: 'md' | 'lg';
     type?: HTMLButtonAttributes['type'];
     disabled?: boolean;
@@ -62,7 +62,13 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
-  /* Principal: blanco sólido, texto negro. Secundario: vidrio gris. Como una ficha de producto. */
+  /* Principal: blanco sólido, texto negro. Secundario: vidrio gris. Índigo: el segundo camino del
+     sitio (seguir un proyecto), el único botón con color. Como una ficha de producto. */
+  [data-variant='indigo'] {
+    border: 0;
+    background: var(--color-indigo);
+    color: var(--color-text);
+  }
   [data-variant='primary'] {
     border: 0;
     background: var(--color-text);
@@ -71,6 +77,9 @@
   @media (hover: hover) and (pointer: fine) {
     [data-variant='primary']:hover:not(:disabled) {
       background: var(--color-accent-light);
+    }
+    [data-variant='indigo']:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-indigo) 82%, var(--color-text));
     }
     [data-variant='ghost']:hover:not(:disabled) {
       background: color-mix(in srgb, var(--color-text) 20%, transparent);

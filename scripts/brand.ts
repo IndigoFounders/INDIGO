@@ -18,7 +18,7 @@ await sharp(icon)
   .png()
   .toFile(new URL('brand/apple-touch-icon.png', out).pathname);
 
-// Imagen para redes (1200×630): negro, un halo dorado tenue, el "i" y el wordmark blanco.
+// Imagen para redes (1200×630): negro, un halo índigo tenue, el "i" y el wordmark blanco.
 const [W, H] = [1200, 630];
 const background = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="${brand.deep}" stop-opacity=".55"/><stop offset="1" stop-color="${brand.ink}" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="${brand.ink}"/><rect width="100%" height="100%" fill="url(#g)"/></svg>`,

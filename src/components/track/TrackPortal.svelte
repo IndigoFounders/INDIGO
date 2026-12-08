@@ -48,7 +48,8 @@
       void look(true);
       return;
     }
-    code = sessionStorage.getItem(LAST) ?? '';
+    // Si la persona ya empezó a escribir antes de que cargara la isla, no se pisa lo escrito.
+    if (!code) code = sessionStorage.getItem(LAST) ?? input?.value ?? '';
   });
 
   async function look(silent = false) {

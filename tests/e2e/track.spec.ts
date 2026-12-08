@@ -7,7 +7,7 @@ async function open(page: Page, locale = 'es') {
   await page.goto(`/${locale}/seguimiento`);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 }
 
 test('el enlace «Seguir mi proyecto» de la home lleva al seguimiento', async ({ page }) => {

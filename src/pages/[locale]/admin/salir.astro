@@ -1,0 +1,11 @@
+---
+import { isLocale } from '../../../i18n';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+if (!isLocale(locale) || Astro.request.method !== 'POST')
+  return new Response(null, { status: 405 });
+await Astro.locals.admin?.auth.signOut();
+return Astro.redirect(`/${locale}/admin/ingresar`, 303);
+---

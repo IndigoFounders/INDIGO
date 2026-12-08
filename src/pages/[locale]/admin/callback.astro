@@ -1,0 +1,20 @@
+---
+// Destino del enlace mágico: abre la sesión y entra al panel.
+import { isLocale } from '../../../i18n';
+import { adminServices } from '../../../server/admin/config';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+if (!isLocale(locale)) return new Response(null, { status: 404 });
+
+const config = adminServices(Astro, process.env, {
+  production: import.meta.env.PROD,
+  siteUrl: (Astro.site ?? Astro.url).origin,
+});
+const ok = config.ok && (await config.services.auth.completeLogin(Astro.url.searchParams));
+return Astro.redirect(
+  ok ? `/${locale}/admin/cotizaciones` : `/${locale}/admin/ingresar?fallo=1`,
+  303,
+);
+---

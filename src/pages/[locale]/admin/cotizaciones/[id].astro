@@ -1,0 +1,133 @@
+---
+// Detalle de una cotización: todo lo que escribió el cliente, estado y notas internas.
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import { isLocale, t } from '../../../../i18n';
+import { parseAdminForm } from '../../../../server/admin/forms';
+import { quoteStatuses } from '../../../../server/admin/ports';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+const admin = Astro.locals.admin;
+if (!isLocale(locale) || !admin) return new Response(null, { status: 404 });
+const id = Astro.params.id ?? '';
+const self = `/${locale}/admin/cotizaciones/${id}`;
+
+let invalid = false;
+if (Astro.request.method === 'POST') {
+  const form = parseAdminForm(await Astro.request.formData());
+  if (form.ok && form.value.intent === 'quote') {
+    await admin.repo.updateQuote(id, {
+      status: form.value.status,
+      adminNotes: form.value.adminNotes,
+    });
+    return Astro.redirect(`${self}?guardado=1`, 303);
+  }
+  invalid = true;
+}
+
+const quote = await admin.repo.getQuote(id);
+if (!quote) return new Response(null, { status: 404 });
+const saved = Astro.url.searchParams.has('guardado');
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' });
+const label = (key: string, value: string) =>
+  value ? t(locale, `quote.${key}.${value}` as 'quote.types.web') : t(locale, 'admin.empty');
+const rows: [string, string][] = [
+  [t(locale, 'admin.quotes.received'), date.format(new Date(quote.createdAt))],
+  [t(locale, 'quote.review.needs'), quote.projectTypes.map((p) => label('types', p)).join(', ')],
+  [t(locale, 'quote.review.stage'), label('stages', quote.stage)],
+  [t(locale, 'quote.plan.timeline'), label('timelines', quote.timeline)],
+  [t(locale, 'quote.plan.budget'), label('budgets', quote.budget)],
+  [t(locale, 'quote.contact.email'), quote.email],
+  [t(locale, 'quote.contact.company'), quote.company || t(locale, 'admin.empty')],
+  [t(locale, 'quote.contact.phone'), quote.phone || t(locale, 'admin.empty')],
+  [t(locale, 'admin.quotes.language'), quote.locale.toUpperCase()],
+];
+---
+
+<AdminLayout locale={locale} title={quote.name} section="quotes">
+  <a class="back" href={`/${locale}/admin/cotizaciones`}>
+    {t(locale, 'admin.quotes.back')}
+  </a>
+  <h1>{quote.name}</h1>
+  {saved && (
+    <p class="notice" role="status">
+      {t(locale, 'admin.saved')}
+    </p>
+  )}
+  {invalid && (
+    <p class="notice error" role="alert">
+      {t(locale, 'admin.invalid')}
+    </p>
+  )}
+
+  <div class="layout">
+    <section class="card" aria-labelledby="problem-title">
+      <h2 id="problem-title">{t(locale, 'quote.review.problem')}</h2>
+      <p class="problem">{quote.problem}</p>
+      <dl>
+        {rows.map(([term, value]) => (
+          <>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <form method="post" class="card stack">
+      <input type="hidden" name="intent" value="quote" />
+      <label>
+        {t(locale, 'admin.statuses.label')}
+        <select name="status">
+          {quoteStatuses.map((s) => (
+            <option value={s} selected={quote.status === s}>
+              {t(locale, `admin.statuses.${s}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t(locale, 'admin.quotes.notes')}
+        <textarea name="adminNotes" aria-describedby="notes-hint">{quote.adminNotes}</textarea>
+      </label>
+      <p id="notes-hint" class="dim">
+        {t(locale, 'admin.quotes.notesHint')}
+      </p>
+      <button class="btn" type="submit">
+        {t(locale, 'admin.save')}
+      </button>
+      {quote.projectId && (
+        <a class="btn quiet link" href={`/${locale}/admin/proyectos/${quote.projectId}`}>
+          {t(locale, 'admin.quotes.project')}
+        </a>
+      )}
+    </form>
+  </div>
+</AdminLayout>
+
+<style>
+  .back {
+    color: var(--color-text-dim);
+  }
+  .layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .problem {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+  }
+</style>

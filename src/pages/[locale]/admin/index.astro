@@ -1,0 +1,9 @@
+---
+import { isLocale } from '../../../i18n';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+if (!isLocale(locale)) return new Response(null, { status: 404 });
+return Astro.redirect(`/${locale}/admin/cotizaciones`, 302);
+---

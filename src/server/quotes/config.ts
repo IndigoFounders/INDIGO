@@ -1,7 +1,8 @@
 // Arma los servicios del cotizador desde las variables de entorno. En producción exige las claves
 // (mejor un error claro que cotizaciones perdidas); en desarrollo y e2e usa dobles en memoria.
 import { createClient } from '@supabase/supabase-js';
-import { createMemoryQuoteStore, createMemoryRateLimiter } from './doubles';
+import { getDevDb, devHash } from '../dev';
+import { createMemoryRateLimiter } from './doubles';
 import { createHasher } from './hash';
 import type { HumanCheck, Mailer } from './ports';
 import { createResendMailer } from './resend';
@@ -25,18 +26,11 @@ export const quoteRateLimit = { max: 5, windowSeconds: 60 * 60 };
 
 const anyone: HumanCheck = { verify: async () => true };
 
-const logMailer: Mailer = {
+export const logMailer: Mailer = {
   async send(email) {
     console.info(`[correo de prueba] Para: ${email.to} · ${email.subject}\n${email.text}`);
   },
 };
-
-// Un solo almacén por proceso para que `astro dev` recuerde lo enviado mientras corre (y el
-// seguimiento en desarrollo encuentre esos proyectos).
-let devStore: ReturnType<typeof createMemoryQuoteStore> | undefined;
-export const getDevQuoteStore = () => (devStore ??= createMemoryQuoteStore());
-
-export const devHashSecret = 'solo-desarrollo';
 
 export function quoteDepsFromEnv(
   env: Env,
@@ -68,16 +62,15 @@ export function quoteDepsFromEnv(
     };
   }
 
-  const hash = createHasher(env.CODE_HASH_SECRET ?? devHashSecret);
   return {
     ok: true,
     deps: {
-      store: getDevQuoteStore(),
+      store: getDevDb(),
       limiter: createMemoryRateLimiter(100),
       mailer: logMailer,
       humanCheck,
-      hashCode: hash,
-      hashIp: (ip) => hash(`ip:${ip}`),
+      hashCode: devHash,
+      hashIp: (ip) => devHash(`ip:${ip}`),
       notifyTo: env.QUOTE_NOTIFY_EMAIL ?? 'equipo@localhost',
       siteUrl,
     },

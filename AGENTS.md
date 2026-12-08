@@ -72,6 +72,12 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   límite por IP con pausa corta y larga, normaliza el código y busca por su hash. Los archivos
   privados salen con enlaces firmados de 10 minutos. En desarrollo, el código `IND-7Q4K-2M9X` abre
   un proyecto de demostración.
+- **Panel** (`/<idioma>/admin`): páginas de servidor con formularios (sin islas) en
+  `pages/[locale]/admin/`, protegidas por `src/middleware.ts`. Ingreso con enlace mágico de
+  Supabase Auth solo para correos de la tabla `admins` (`server/admin/auth.ts`); el repositorio
+  (`server/admin/supabase.ts`) usa service_role después de esa verificación. Cada formulario lleva
+  `intent` y se valida en `server/admin/forms.ts`. En desarrollo todo vive en
+  `server/dev/memoryDb.ts` y entra `admin@indigo.test` con el enlace que se muestra en pantalla.
 - **Dirección del sitio:** sin dominio propio; `lib/siteUrl.ts` toma la de Vercel o `SITE_URL`.
 - **Accesibilidad:** WCAG 2.2 AA; `prefers-reduced-motion` respetado en toda animación.
 - Español en código de dominio, comentarios y commits; identificadores en inglés.

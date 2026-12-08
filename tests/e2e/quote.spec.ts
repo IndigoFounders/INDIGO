@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/es/cotizar');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 });
 
 test('el botón de la home lleva al cotizador', async ({ page }) => {
@@ -79,7 +79,7 @@ test('guarda el borrador en el navegador', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'App móvil' }).check();
   await next(page);
   await page.reload();
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.getByText('Paso 2 de 6')).toBeVisible();
   await page.getByRole('button', { name: 'Atrás' }).click();
   await expect(page.getByRole('checkbox', { name: 'App móvil' })).toBeChecked();

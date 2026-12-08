@@ -1,0 +1,70 @@
+---
+// Bandeja de cotizaciones, filtrable por estado.
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import { fill, isLocale, t } from '../../../../i18n';
+import { quoteStatuses, type QuoteStatus } from '../../../../server/admin/ports';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+const admin = Astro.locals.admin;
+if (!isLocale(locale) || !admin) return new Response(null, { status: 404 });
+
+const requested = Astro.url.searchParams.get('estado');
+const status = (quoteStatuses as readonly string[]).includes(requested ?? '')
+  ? (requested as QuoteStatus)
+  : undefined;
+const quotes = await admin.repo.listQuotes(status);
+const base = `/${locale}/admin/cotizaciones`;
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+---
+
+<AdminLayout locale={locale} title={t(locale, 'admin.quotes.title')} section="quotes">
+  <h1>{t(locale, 'admin.quotes.title')}</h1>
+  <nav class="chips" aria-label={t(locale, 'admin.quotes.filter')}>
+    <a href={base} aria-current={!status ? 'true' : undefined}>
+      {t(locale, 'admin.statuses.all')}
+    </a>
+    {quoteStatuses.map((s) => (
+      <a href={`${base}?estado=${s}`} aria-current={status === s ? 'true' : undefined}>
+        {t(locale, `admin.statuses.${s}`)}
+      </a>
+    ))}
+  </nav>
+  {quotes.length === 0 ? (
+    <p class="dim">{t(locale, 'admin.quotes.empty')}</p>
+  ) : (
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'admin.quotes.client')}</th>
+            <th scope="col">{t(locale, 'admin.quotes.types')}</th>
+            <th scope="col">{t(locale, 'admin.statuses.label')}</th>
+            <th scope="col">{t(locale, 'admin.quotes.received')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quotes.map((q) => (
+            <tr>
+              <td>
+                <a
+                  href={`${base}/${q.id}`}
+                  aria-label={fill(t(locale, 'admin.quotes.open'), { name: q.name })}
+                >
+                  {q.name}
+                </a>
+                <p class="dim">{[q.company, q.email].filter(Boolean).join(' · ')}</p>
+              </td>
+              <td>
+                {q.projectTypes.map((type) => t(locale, `quote.types.${type as 'web'}`)).join(', ')}
+              </td>
+              <td>{t(locale, `admin.statuses.${q.status}`)}</td>
+              <td class="dim">{date.format(new Date(q.createdAt))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>

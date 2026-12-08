@@ -1,0 +1,100 @@
+---
+// Ingreso al panel con enlace mágico. La respuesta es la misma tenga o no acceso el correo.
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import { isLocale, t } from '../../../i18n';
+import { adminServices } from '../../../server/admin/config';
+import { z } from 'zod';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+if (!isLocale(locale)) return new Response(null, { status: 404 });
+
+const config = adminServices(Astro, process.env, {
+  production: import.meta.env.PROD,
+  siteUrl: (Astro.site ?? Astro.url).origin,
+});
+
+let state: 'idle' | 'sent' | 'invalid' | 'failed' | 'off' = config.ok ? 'idle' : 'off';
+if (Astro.url.searchParams.has('fallo')) state = 'failed';
+let devLink: string | undefined;
+
+if (config.ok && Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const email = z.email().safeParse(String(form.get('email') ?? '').trim());
+  if (!email.success) state = 'invalid';
+  else {
+    const origin = (import.meta.env.PROD && Astro.site ? Astro.site : Astro.url).origin;
+    ({ devLink } = await config.services.auth.requestLink(
+      email.data,
+      `${origin}/${locale}/admin/callback`,
+    ));
+    state = 'sent';
+  }
+}
+---
+
+<AdminLayout locale={locale} title={t(locale, 'admin.login.title')} signedIn={false}>
+  <section class="login">
+    <h1>{t(locale, 'admin.login.title')}</h1>
+    <p class="dim">{t(locale, 'admin.login.lead')}</p>
+    {state === 'off' && (
+      <p class="notice error" role="alert">
+        {t(locale, 'admin.login.notConfigured')}
+      </p>
+    )}
+    {state === 'failed' && (
+      <p class="notice error" role="alert">
+        {t(locale, 'admin.login.failed')}
+      </p>
+    )}
+    {state === 'sent' ? (
+      <div class="stack">
+        <p class="notice" role="status">
+          {t(locale, 'admin.login.sent')}
+        </p>
+        {devLink && <a href={devLink}>{t(locale, 'admin.login.devLink')}</a>}
+      </div>
+    ) : (
+      state !== 'off' && (
+        <form method="post" class="stack">
+          <label>
+            {t(locale, 'admin.login.email')}
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-invalid={state === 'invalid' ? 'true' : undefined}
+              aria-describedby={state === 'invalid' ? 'email-error' : undefined}
+            />
+          </label>
+          {state === 'invalid' && (
+            <p id="email-error" class="notice error" role="alert">
+              {t(locale, 'admin.login.invalid')}
+            </p>
+          )}
+          <button class="btn" type="submit">
+            {t(locale, 'admin.login.submit')}
+          </button>
+        </form>
+      )
+    )}
+  </section>
+</AdminLayout>
+
+<style>
+  .login {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 28rem;
+    margin-top: clamp(2rem, 8vw, 5rem);
+  }
+  .stack {
+    display: grid;
+    gap: 1rem;
+  }
+  .stack a {
+    color: var(--color-text);
+  }
+</style>

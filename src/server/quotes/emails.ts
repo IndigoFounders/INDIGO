@@ -1,6 +1,6 @@
 // Correos del cotizador: al cliente (en su idioma, con su código) y al equipo (en español, sin el
 // código). Todo texto sale del diccionario.
-import { fill, localizedPath, t } from '../../i18n';
+import { fill, localizedPath, t, type Locale, type MessageKey } from '../../i18n';
 import { brand, palettes } from '../../lib/brand';
 import type { Quote } from '../../lib/quote/schema';
 
@@ -14,17 +14,42 @@ const paragraphs = (lines: string[]) =>
   lines.map((line) => `<p style="margin:0 0 16px">${escape(line)}</p>`).join('');
 
 export function clientEmail(quote: Quote, code: string, siteUrl: string): Email {
-  const { locale } = quote;
+  return codeEmail(
+    { name: quote.name, email: quote.email, locale: quote.locale },
+    code,
+    siteUrl,
+    'quoteEmail.subject',
+    'quoteEmail.intro',
+  );
+}
+
+/** Correo con un código nuevo, cuando el equipo lo regenera desde el panel. */
+export function newCodeEmail(
+  client: { name: string; email: string; locale: Locale },
+  code: string,
+  siteUrl: string,
+): Email {
+  return codeEmail(client, code, siteUrl, 'quoteEmail.newSubject', 'quoteEmail.newIntro');
+}
+
+function codeEmail(
+  client: { name: string; email: string; locale: Locale },
+  code: string,
+  siteUrl: string,
+  subjectKey: MessageKey,
+  introKey: MessageKey,
+): Email {
+  const { locale } = client;
   const trackUrl = `${siteUrl}${localizedPath(locale, '/seguimiento')}`;
-  const greeting = fill(t(locale, 'quoteEmail.greeting'), { name: quote.name });
-  const intro = t(locale, 'quoteEmail.intro');
+  const greeting = fill(t(locale, 'quoteEmail.greeting'), { name: client.name });
+  const intro = t(locale, introKey);
   const codeLine = t(locale, 'quoteEmail.code');
   const track = t(locale, 'quoteEmail.track');
   const keep = t(locale, 'quoteEmail.keep');
   const sign = t(locale, 'quoteEmail.sign');
   return {
-    to: quote.email,
-    subject: t(locale, 'quoteEmail.subject'),
+    to: client.email,
+    subject: t(locale, subjectKey),
     text: [greeting, '', intro, '', codeLine, code, '', track, trackUrl, '', keep, '', sign].join(
       '\n',
     ),

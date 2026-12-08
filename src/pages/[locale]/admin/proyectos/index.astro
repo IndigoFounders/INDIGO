@@ -1,0 +1,51 @@
+---
+// Lista de proyectos, del más reciente al más antiguo.
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import { fill, isLocale, t } from '../../../../i18n';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+const admin = Astro.locals.admin;
+if (!isLocale(locale) || !admin) return new Response(null, { status: 404 });
+
+const projects = await admin.repo.listProjects();
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+---
+
+<AdminLayout locale={locale} title={t(locale, 'admin.projects.title')} section="projects">
+  <h1>{t(locale, 'admin.projects.title')}</h1>
+  {projects.length === 0 ? (
+    <p class="dim">{t(locale, 'admin.projects.empty')}</p>
+  ) : (
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'admin.projects.name')}</th>
+            <th scope="col">{t(locale, 'admin.projects.phase')}</th>
+            <th scope="col">{t(locale, 'admin.projects.progress')}</th>
+            <th scope="col">{t(locale, 'admin.projects.updated')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td>
+                <a
+                  href={`/${locale}/admin/proyectos/${p.id}`}
+                  aria-label={fill(t(locale, 'admin.projects.open'), { name: p.name })}
+                >
+                  {p.name}
+                </a>
+              </td>
+              <td>{t(locale, `track.phases.${p.currentPhase}`)}</td>
+              <td>{p.progress} %</td>
+              <td class="dim">{date.format(new Date(p.updatedAt))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>

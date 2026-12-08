@@ -1,0 +1,112 @@
+---
+// Equipo: las personas que pueden ser contacto de un proyecto.
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import { fill, isLocale, t } from '../../../i18n';
+import { parseAdminForm } from '../../../server/admin/forms';
+import type { TeamMember } from '../../../server/admin/ports';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+const admin = Astro.locals.admin;
+if (!isLocale(locale) || !admin) return new Response(null, { status: 404 });
+const self = `/${locale}/admin/equipo`;
+
+let invalid = false;
+if (Astro.request.method === 'POST') {
+  const form = parseAdminForm(await Astro.request.formData());
+  if (form.ok && form.value.intent === 'member') {
+    const { id, name, roleEs, roleEn, email, position } = form.value;
+    await admin.repo.saveMember(id, { name, roleEs, roleEn, email, position });
+    return Astro.redirect(`${self}?guardado=1`, 303);
+  }
+  if (form.ok && form.value.intent === 'deleteMember') {
+    await admin.repo.deleteMember(form.value.id);
+    return Astro.redirect(`${self}?guardado=1`, 303);
+  }
+  invalid = true;
+}
+
+const team = await admin.repo.listTeam();
+const saved = Astro.url.searchParams.has('guardado');
+const blank: TeamMember = {
+  id: '',
+  name: '',
+  roleEs: '',
+  roleEn: '',
+  email: null,
+  position: team.length,
+};
+const forms = [
+  ...team.map((m) => ({ member: m, label: fill(t(locale, 'admin.team.edit'), { name: m.name }) })),
+  { member: blank, label: t(locale, 'admin.team.add') },
+];
+---
+
+<AdminLayout locale={locale} title={t(locale, 'admin.team.title')} section="team">
+  <h1>{t(locale, 'admin.team.title')}</h1>
+  <p class="dim">{t(locale, 'admin.team.lead')}</p>
+  {saved && (
+    <p class="notice" role="status">
+      {t(locale, 'admin.saved')}
+    </p>
+  )}
+  {invalid && (
+    <p class="notice error" role="alert">
+      {t(locale, 'admin.invalid')}
+    </p>
+  )}
+  {team.length === 0 && <p class="dim">{t(locale, 'admin.team.empty')}</p>}
+
+  {forms.map(({ member, label }) => (
+    <form method="post" class="card stack" aria-label={label}>
+      <input type="hidden" name="intent" value="member" />
+      <input type="hidden" name="id" value={member.id} />
+      <div class="fields">
+        <label>
+          {t(locale, 'admin.team.name')}
+          <input name="name" required maxlength="200" value={member.name} />
+        </label>
+        <label>
+          {t(locale, 'admin.team.roleEs')}
+          <input name="roleEs" required maxlength="200" value={member.roleEs} />
+        </label>
+        <label>
+          {t(locale, 'admin.team.roleEn')}
+          <input name="roleEn" required maxlength="200" value={member.roleEn} />
+        </label>
+        <label>
+          {t(locale, 'admin.team.email')}
+          <input name="email" type="email" value={member.email ?? ''} />
+        </label>
+        <label>
+          {t(locale, 'admin.team.position')}
+          <input name="position" type="number" min="0" max="999" value={member.position} />
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">
+          {member.id ? t(locale, 'admin.save') : t(locale, 'admin.team.add')}
+        </button>
+        {member.id && (
+          <button
+            class="btn danger"
+            type="submit"
+            name="intent"
+            value="deleteMember"
+            formnovalidate
+          >
+            {t(locale, 'admin.delete')}
+          </button>
+        )}
+      </div>
+    </form>
+  ))}
+</AdminLayout>
+
+<style>
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+</style>

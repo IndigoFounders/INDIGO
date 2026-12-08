@@ -1,0 +1,339 @@
+---
+// Editor de proyecto: datos, fases con fechas, novedades, entregables y código. Cada bloque es un
+// formulario propio (campo `intent`) que vuelve a esta misma página.
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import { fill, isLocale, t } from '../../../../i18n';
+import { parseAdminForm } from '../../../../server/admin/forms';
+import { syncPhases } from '../../../../server/admin/phases';
+import { regenerateCode } from '../../../../server/admin/regenerateCode';
+import { phases } from '../../../../server/tracking/ports';
+
+export const prerender = false;
+
+const locale = Astro.params.locale;
+const admin = Astro.locals.admin;
+if (!isLocale(locale) || !admin) return new Response(null, { status: 404 });
+const id = Astro.params.id ?? '';
+const self = `/${locale}/admin/proyectos/${id}`;
+const { repo } = admin;
+
+let invalid = false;
+let regenerated: { code: string; emailed: boolean } | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = parseAdminForm(await Astro.request.formData());
+  if (!form.ok) invalid = true;
+  else {
+    const v = form.value;
+    switch (v.intent) {
+      case 'project': {
+        const before = await repo.getProject(id);
+        await repo.updateProject(id, v);
+        if (before && before.currentPhase !== v.currentPhase)
+          await syncPhases(repo, before, v.currentPhase);
+        break;
+      }
+      case 'phase':
+        await repo.updatePhase(id, v.phase, v);
+        break;
+      case 'update':
+        await repo.addUpdate(id, v);
+        break;
+      case 'deleteUpdate':
+        await repo.deleteUpdate(id, v.id);
+        break;
+      case 'link':
+        await repo.addLink(id, v);
+        break;
+      case 'file':
+        await repo.addFile(id, {
+          title: v.title,
+          name: v.file.name,
+          type: v.file.type,
+          data: await v.file.arrayBuffer(),
+        });
+        break;
+      case 'deleteItem':
+        await repo.deleteItem(id, v.id);
+        break;
+      case 'regenerate': {
+        const result = await regenerateCode(id, admin.regenerate);
+        if (result.ok) regenerated = result;
+        break;
+      }
+      default:
+        invalid = true;
+    }
+    if (!invalid && !regenerated) return Astro.redirect(`${self}?guardado=1`, 303);
+  }
+}
+
+const project = await repo.getProject(id);
+if (!project) return new Response(null, { status: 404 });
+const team = await repo.listTeam();
+const saved = Astro.url.searchParams.has('guardado');
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+const states = ['pending', 'active', 'done'] as const;
+---
+
+<AdminLayout locale={locale} title={project.name} section="projects">
+  <a class="back" href={`/${locale}/admin/proyectos`}>
+    {t(locale, 'admin.projects.back')}
+  </a>
+  <h1>{project.name}</h1>
+  {project.client && (
+    <p class="dim">
+      {t(locale, 'admin.projects.client')}: {project.client.name} · {project.client.email}
+    </p>
+  )}
+  {saved && (
+    <p class="notice" role="status">
+      {t(locale, 'admin.saved')}
+    </p>
+  )}
+  {invalid && (
+    <p class="notice error" role="alert">
+      {t(locale, 'admin.invalid')}
+    </p>
+  )}
+  {regenerated && (
+    <p class="notice" role="status">
+      {fill(t(locale, 'admin.projects.newCode'), { code: regenerated.code })}{' '}
+      {t(locale, regenerated.emailed ? 'admin.projects.emailed' : 'admin.projects.notEmailed')}
+    </p>
+  )}
+
+  <section class="card" aria-labelledby="general-title">
+    <h2 id="general-title">{t(locale, 'admin.projects.general')}</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="intent" value="project" />
+      <div class="fields">
+        <label>
+          {t(locale, 'admin.projects.name')}
+          <input name="name" required maxlength="200" value={project.name} />
+        </label>
+        <label>
+          {t(locale, 'admin.projects.phase')}
+          <select name="currentPhase">
+            {phases.map((p) => (
+              <option value={p} selected={project.currentPhase === p}>
+                {t(locale, `track.phases.${p}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t(locale, 'admin.projects.progress')}
+          <input
+            name="progress"
+            type="number"
+            min="0"
+            max="100"
+            step="1"
+            value={project.progress}
+          />
+        </label>
+        <label>
+          {t(locale, 'admin.projects.contact')}
+          <select name="contactId">
+            <option value="">{t(locale, 'admin.projects.noContact')}</option>
+            {team.map((m) => (
+              <option value={m.id} selected={project.contactId === m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <button class="btn" type="submit">
+        {t(locale, 'admin.save')}
+      </button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="phases-title">
+    <h2 id="phases-title">{t(locale, 'admin.projects.phases')}</h2>
+    <ol class="rows">
+      {project.phases.map((ph) => (
+        <li>
+          <form method="post" class="phase">
+            <input type="hidden" name="intent" value="phase" />
+            <input type="hidden" name="phase" value={ph.phase} />
+            <span class="phase-name">{t(locale, `track.phases.${ph.phase}`)}</span>
+            <label>
+              {t(locale, 'admin.projects.state')}
+              <select name="state">
+                {states.map((s) => (
+                  <option value={s} selected={ph.state === s}>
+                    {t(locale, `track.states.${s}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t(locale, 'admin.projects.startsOn')}
+              <input type="date" name="startsOn" value={ph.startsOn ?? ''} />
+            </label>
+            <label>
+              {t(locale, 'admin.projects.endsOn')}
+              <input type="date" name="endsOn" value={ph.endsOn ?? ''} />
+            </label>
+            <button
+              class="btn quiet"
+              type="submit"
+              aria-label={fill(t(locale, 'admin.projects.savePhase'), {
+                phase: t(locale, `track.phases.${ph.phase}`),
+              })}
+            >
+              {t(locale, 'admin.save')}
+            </button>
+          </form>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="updates-title">
+    <h2 id="updates-title">{t(locale, 'admin.projects.updates')}</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="intent" value="update" />
+      <label>
+        {t(locale, 'admin.projects.bodyEs')}
+        <textarea name="bodyEs" required maxlength="5000"></textarea>
+      </label>
+      <label>
+        {t(locale, 'admin.projects.bodyEn')}
+        <textarea name="bodyEn" maxlength="5000"></textarea>
+      </label>
+      <button class="btn" type="submit">
+        {t(locale, 'admin.projects.publish')}
+      </button>
+    </form>
+    {project.updates.length === 0 ? (
+      <p class="dim">{t(locale, 'admin.projects.noUpdates')}</p>
+    ) : (
+      <ul class="rows">
+        {project.updates.map((u) => (
+          <li>
+            <div class="update">
+              <span class="dim">{date.format(new Date(u.publishedAt))}</span>
+              <p>{u.bodyEs}</p>
+              {u.bodyEn && <p class="dim">{u.bodyEn}</p>}
+            </div>
+            <form method="post">
+              <input type="hidden" name="intent" value="deleteUpdate" />
+              <input type="hidden" name="id" value={u.id} />
+              <button class="btn danger" type="submit">
+                {t(locale, 'admin.delete')}
+              </button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="card" aria-labelledby="items-title">
+    <h2 id="items-title">{t(locale, 'admin.projects.items')}</h2>
+    {project.items.length === 0 ? (
+      <p class="dim">{t(locale, 'admin.projects.noItems')}</p>
+    ) : (
+      <ul class="rows">
+        {project.items.map((item) => (
+          <li>
+            <span>
+              <span class="dim">
+                {t(locale, item.kind === 'file' ? 'track.view.file' : 'track.view.link')}
+              </span>{' '}
+              {item.kind === 'link' ? (
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </span>
+            <form method="post">
+              <input type="hidden" name="intent" value="deleteItem" />
+              <input type="hidden" name="id" value={item.id} />
+              <button class="btn danger" type="submit">
+                {t(locale, 'admin.delete')}
+              </button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="two">
+      <form method="post" class="stack">
+        <input type="hidden" name="intent" value="link" />
+        <label>
+          {t(locale, 'admin.projects.linkTitle')}
+          <input name="title" required maxlength="200" />
+        </label>
+        <label>
+          {t(locale, 'admin.projects.url')}
+          <input name="url" type="url" required pattern="https?://.+" />
+        </label>
+        <button class="btn quiet" type="submit">
+          {t(locale, 'admin.projects.addLink')}
+        </button>
+      </form>
+      <form method="post" class="stack" enctype="multipart/form-data">
+        <input type="hidden" name="intent" value="file" />
+        <label>
+          {t(locale, 'admin.projects.fileTitle')}
+          <input name="title" required maxlength="200" />
+        </label>
+        <label>
+          {t(locale, 'admin.projects.file')}
+          <input name="file" type="file" required />
+        </label>
+        <button class="btn quiet" type="submit">
+          {t(locale, 'admin.projects.addFile')}
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="code-title">
+    <h2 id="code-title">{t(locale, 'admin.projects.code')}</h2>
+    <p class="dim">{t(locale, 'admin.projects.codeLead')}</p>
+    <form method="post">
+      <input type="hidden" name="intent" value="regenerate" />
+      <button class="btn quiet" type="submit">
+        {t(locale, 'admin.projects.regenerate')}
+      </button>
+    </form>
+  </section>
+</AdminLayout>
+
+<style>
+  .back {
+    color: var(--color-text-dim);
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    align-items: end;
+    gap: 0.75rem 1rem;
+    width: 100%;
+  }
+  .phase-name {
+    align-self: center;
+    font-weight: 600;
+  }
+  .update {
+    display: grid;
+    gap: 0.3rem;
+    max-width: 48rem;
+  }
+  .two {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .rows a {
+    color: var(--color-text);
+  }
+</style>

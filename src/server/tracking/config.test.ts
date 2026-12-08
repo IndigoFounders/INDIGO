@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trackDepsFromEnv } from './config';
-import { demoCode } from './memory';
+import { demoCode } from '../dev/memoryDb';
 
 describe('trackDepsFromEnv', () => {
   it('en producción exige Supabase y la clave de los códigos', () => {

@@ -1,11 +1,10 @@
 // Servicios del seguimiento según el entorno (misma regla que el cotizador).
 import { createClient } from '@supabase/supabase-js';
 import { createMemoryRateLimiter } from '../quotes/doubles';
-import { devHashSecret, getDevQuoteStore } from '../quotes/config';
+import { devHash, getDevDb } from '../dev';
 import { createHasher } from '../quotes/hash';
 import { createSupabaseRateLimiter } from '../quotes/supabase';
 import type { TrackDeps } from './lookupProject';
-import { createMemoryProjectReader } from './memory';
 import { createSupabaseProjectReader } from './supabase';
 
 type Env = Record<string, string | undefined>;
@@ -39,14 +38,13 @@ export function trackDepsFromEnv(
       },
     };
   }
-  const hash = createHasher(env.CODE_HASH_SECRET ?? devHashSecret);
   return {
     ok: true,
     deps: {
-      reader: createMemoryProjectReader(getDevQuoteStore(), hash),
+      reader: getDevDb(),
       limiters: devLimiters,
-      hashCode: hash,
-      hashIp: (ip) => hash(`ip:${ip}`),
+      hashCode: devHash,
+      hashIp: (ip) => devHash(`ip:${ip}`),
     },
   };
 }

@@ -3,25 +3,15 @@ import { t, type Locale } from '../../i18n';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
-const people = [
-  ['cz', 'CZ'],
-  ['dl', 'DL'],
-  ['eb', 'EB'],
-  ['fa', 'FA'],
-] as const;
+const people = ['cz', 'dl', 'eb', 'fa'] as const;
 ---
 
 <section id="equipo" class="team wrap" aria-labelledby="team-title">
-  <div class="intro">
-    <SectionTitle id="team-title" title={t(locale, 'team.title')} />
-  </div>
+  <SectionTitle id="team-title" title={t(locale, 'team.title')} />
   <ul class="people">
-    {people.map(([id, initials]) => (
-      <li class="spot" data-spotlight>
-        <span class="avatar font-display" aria-hidden="true">
-          {initials}
-        </span>
-        <h3>{t(locale, `team.${id}.name`)}</h3>
+    {people.map((id) => (
+      <li>
+        <h3 class="font-display">{t(locale, `team.${id}.name`)}</h3>
         <p class="role">{t(locale, `team.${id}.role`)}</p>
       </li>
     ))}
@@ -34,55 +24,38 @@ const people = [
     gap: clamp(2.5rem, 6vw, 4rem);
     padding-block: clamp(5rem, 12vw, 9rem);
   }
+  /* Los cuatro como una nómina: nombre grande a la izquierda, rol a la derecha, una línea fina. */
   .people {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--line-strong);
   }
   li {
-    display: grid;
-    gap: 0.4rem;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    background: radial-gradient(
-      120% 90% at 50% 120%,
-      var(--color-ink-line),
-      var(--color-ink-raised) 60%
-    );
-  }
-  .avatar {
-    display: grid;
-    justify-items: start;
-    margin-bottom: 3.5rem;
-    color: color-mix(in srgb, var(--color-text) 16%, transparent);
-    font-size: clamp(5rem, 8vw, 7rem);
-    font-weight: 900;
-    line-height: 0.8;
-  }
-  h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 0.95;
-    text-transform: uppercase;
-  }
-  .intro {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: end;
-    gap: 2rem;
+    align-items: baseline;
+    gap: 0.4rem 2rem;
+    padding-block: clamp(1.1rem, 2.4vw, 1.6rem);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    font-weight: 800;
+    line-height: 0.9;
+    text-transform: uppercase;
   }
   .role {
     margin: 0;
     color: var(--color-text-dim);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 1rem;
+  }
+  @media (max-width: 640px) {
+    li {
+      flex-direction: column;
+      align-items: start;
+    }
   }
 </style>

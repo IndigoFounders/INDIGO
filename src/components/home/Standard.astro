@@ -12,11 +12,7 @@ const { locale } = Astro.props as { locale: Locale };
 <section class="standard on-accent" aria-labelledby="standard-title">
   <div class="wrap inner">
     <div class="copy">
-      <SectionTitle
-        id="standard-title"
-        eyebrow={t(locale, 'standard.eyebrow')}
-        title={t(locale, 'standard.title')}
-      />
+      <SectionTitle id="standard-title" title={t(locale, 'standard.title')} />
       <ul class="commitments" aria-label={t(locale, 'standard.label')}>
         {(['tested', 'accessible', 'fast'] as const).map((id) => (
           <li>

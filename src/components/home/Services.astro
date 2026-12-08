@@ -1,32 +1,14 @@
 ---
-// Cifras honestas + las seis disciplinas como índice a todo el ancho que se despliega (<details>).
+// Las seis disciplinas como índice a todo el ancho que se despliega (<details>).
 import { localizedPath, t, type Locale } from '../../i18n';
 import Arrow from '../ui/Arrow.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
 const ids = ['web', 'mobile', 'custom', 'automation', 'design', 'ai'] as const;
-const stats = [
-  ['06', 'stats.disciplines'],
-  ['05', 'stats.stages'],
-  ['01', 'stats.team'],
-] as const;
 ---
 
 <section id="servicios" class="services" aria-labelledby="services-title">
-  <div class="stats wrap">
-    <dl aria-label={t(locale, 'stats.label')}>
-      {stats.map(([value, key]) => (
-        <div>
-          <dt>{t(locale, key)}</dt>
-          <dd class="font-display tabular" data-count={value}>
-            {value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-
   <div class="wrap body">
     <div class="intro">
       <SectionTitle id="services-title" title={t(locale, 'services.title')} />
@@ -59,69 +41,11 @@ const stats = [
   </div>
 </section>
 
-<script>
-  // Las cifras cuentan desde cero la primera vez que entran en pantalla (900 ms, curva que frena).
-  import { countLabel } from '../../lib/countUp';
-
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
-          const el = entry.target as HTMLElement;
-          const target = el.dataset.count!;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const p = (now - start) / 900;
-            el.textContent = countLabel(target, p);
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.6 },
-    );
-    document.querySelectorAll('[data-count]').forEach((el) => observer.observe(el));
-  }
-</script>
-
 <style>
   .services {
     display: grid;
     gap: clamp(5rem, 12vw, 10rem);
     padding-block: clamp(4rem, 10vw, 8rem) clamp(6rem, 12vw, 10rem);
-  }
-  /* Cifras como en una ficha de producto: enormes, centradas y con su etiqueta debajo. */
-  .stats {
-    display: grid;
-    justify-items: center;
-    gap: 2rem;
-    text-align: center;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 5vw, 6rem);
-    width: 100%;
-    max-width: 60rem;
-    margin: 0;
-  }
-  dl div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-  dt {
-    color: var(--color-text-dim);
-    font-size: clamp(0.72rem, 1.2vw, 0.9rem);
-    line-height: 1.35;
-  }
-  dd {
-    margin: 0;
-    font-size: clamp(4rem, 12vw, 10rem);
-    line-height: 0.8;
   }
   .body {
     display: grid;

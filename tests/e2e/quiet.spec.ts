@@ -3,14 +3,14 @@ import { expect, test } from '@playwright/test';
 // La home se lee al pasar: cada sección dice una idea y la apoya con lo mínimo. Se cuentan las
 // palabras visibles, sin las muestras de interfaz decorativas (aria-hidden) ni lo que está plegado.
 const budgets: [string, number][] = [
-  ['Seis disciplinas bajo un mismo techo.', 40],
-  ['Software que responde a una necesidad real.', 32],
-  ['De la idea al lanzamiento.', 35],
+  ['Seis disciplinas bajo un mismo techo', 40],
+  ['Software que responde a una necesidad real', 32],
+  ['De la idea al lanzamiento', 35],
   // Incluye las cinco cifras de etapa y el título del stack.
-  ['Un proceso sin cajas negras.', 50],
-  ['Por qué nos eligen.', 40],
-  ['Un equipo. Un estándar.', 20],
-  ['Cuatro fundadores con un mismo criterio.', 30],
+  ['Un proceso sin cajas negras', 50],
+  ['Por qué nos eligen', 40],
+  ['Un equipo, un estándar', 20],
+  ['Cuatro fundadores con un mismo criterio', 30],
   ['¿Empezamos?', 30],
 ];
 

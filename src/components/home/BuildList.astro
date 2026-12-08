@@ -71,7 +71,7 @@ const rows = [
 
   <div class="groups">
     {groups.map((group) => (
-      <article class="group spot" data-spotlight>
+      <article class="group">
         <div class:list={['sample', group.id]} aria-hidden="true">
           {group.id === 'web' && (
             <>
@@ -143,7 +143,7 @@ const rows = [
         <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <h3 class="font-display">{t(locale, `process.${id}.title`)}</h3>
         <p class="deliverable">
-          <span>{t(locale, 'process.deliverable')}</span>
+          <span class="sr-only">{t(locale, 'process.deliverable')}:</span>
           {t(locale, `process.${id}.deliverable`)}
         </p>
       </li>
@@ -242,13 +242,6 @@ const rows = [
     display: grid;
     grid-template-rows: auto auto 1fr auto;
     gap: 0.75rem;
-    padding: 0.75rem 0.75rem 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
-    background: var(--color-ink-raised);
-  }
-  .group > :not(.sample) {
-    margin-inline: 0.75rem;
   }
   .group h3 {
     margin-top: 0.75rem;
@@ -270,8 +263,8 @@ const rows = [
     overflow: hidden;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--color-ink);
+    border-radius: 1rem;
+    background: var(--color-ink-raised);
     font-size: 0.72rem;
   }
   /* Web: una tienda mínima. */
@@ -572,12 +565,6 @@ const rows = [
     color: var(--color-text);
     font-size: 0.88rem;
   }
-  .deliverable span {
-    color: var(--color-text-dim);
-    font: 600 0.66rem/1.3 var(--font-sans);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
   .stack {
     display: grid;
     gap: 2rem;
@@ -587,10 +574,7 @@ const rows = [
   .stack-title {
     margin: 0;
     color: var(--color-text-dim);
-    font: 600 0.72rem/1.4 var(--font-sans);
-    letter-spacing: 0.14em;
-    text-align: center;
-    text-transform: uppercase;
+    font: 500 0.95rem/1.4 var(--font-sans);
   }
   /* Carrusel a sangre: sale del ancho del contenedor y se desvanece en los bordes. */
   .marquee {

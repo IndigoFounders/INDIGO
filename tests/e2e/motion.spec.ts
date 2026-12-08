@@ -70,7 +70,7 @@ test('el texto seleccionado se invierte a blanco sobre negro', async ({ page }) 
 
 test('la selección se ve también sobre las superficies blancas', async ({ page }) => {
   await page.goto('/es/');
-  for (const selector of ['.on-accent p', '.path.primary .text']) {
+  for (const selector of ['.on-accent strong', '.path.primary .text']) {
     const bg = await page
       .locator(selector)
       .first()

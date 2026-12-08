@@ -1,25 +1,19 @@
 ---
-// Titular de sección «Monolito»: condensado, en mayúsculas y muy pesado. El signo final queda en
-// gris, una pausa visual; la etiqueta opcional va en versalitas espaciadas.
+// Titular de sección «Monolito»: condensado, en mayúsculas y muy pesado. Sin etiqueta encima ni
+// punto final: el titular habla solo.
 interface Props {
   id: string;
-  eyebrow?: string;
   title: string;
   tag?: 'h1' | 'h2';
   size?: 'xl' | 'lg';
   align?: 'start' | 'center';
 }
-const { id, eyebrow, title, tag: Tag = 'h2', size = 'lg', align = 'start' } = Astro.props;
-const last = title.slice(-1);
-const mark = '.?!'.includes(last);
-const body = mark ? title.slice(0, -1) : title;
+const { id, title, tag: Tag = 'h2', size = 'lg', align = 'start' } = Astro.props;
 ---
 
 <div class:list={['head', align]}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <Tag id={id} class:list={['font-display', 'title', size]}>
-    {body}
-    {mark && <span class="mark">{last}</span>}
+    {title}
   </Tag>
 </div>
 
@@ -31,15 +25,6 @@ const body = mark ? title.slice(0, -1) : title;
   .center {
     justify-items: center;
     text-align: center;
-  }
-  .eyebrow {
-    margin: 0;
-    color: inherit;
-    opacity: 0.6;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
   }
   .title {
     margin: 0;
@@ -53,8 +38,5 @@ const body = mark ? title.slice(0, -1) : title;
   }
   .xl {
     font-size: clamp(3.6rem, 11vw, 11.5rem);
-  }
-  .mark {
-    opacity: 0.35;
   }
 </style>

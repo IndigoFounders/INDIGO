@@ -34,14 +34,8 @@ const es = {
     subtitle: 'Estudio de software · Bolivia',
     scroll: 'Descubre más',
   },
-  stats: {
-    label: 'INDIGO en cifras',
-    disciplines: 'Disciplinas',
-    stages: 'Etapas con entregables',
-    team: 'Equipo, del diseño al soporte',
-  },
   services: {
-    title: 'Seis disciplinas bajo un mismo techo.',
+    title: 'Seis disciplinas bajo un mismo techo',
     includesLabel: 'Qué incluye',
     cta: 'Cotizar',
     web: {
@@ -89,7 +83,7 @@ const es = {
   },
   horizon: { line1: 'Del boceto', line2: 'a producción' },
   work: {
-    title: 'Ideas que ya se pueden ver.',
+    title: 'Ideas que ya se pueden ver',
     concept: 'Concepto',
     norte: {
       kind: 'Sitio de reservas de viajes',
@@ -99,7 +93,7 @@ const es = {
     cta: 'Pensemos en tu producto',
   },
   build: {
-    title: 'De la idea al lanzamiento.',
+    title: 'De la idea al lanzamiento',
     web: {
       title: 'Web',
       text: 'Para que te encuentren y te compren.',
@@ -125,7 +119,7 @@ const es = {
     },
   },
   process: {
-    title: 'Un proceso sin cajas negras.',
+    title: 'Un proceso sin cajas negras',
     label: 'Etapas del proceso',
     deliverable: 'Entregable',
     discovery: {
@@ -153,7 +147,7 @@ const es = {
     eyebrow: 'Con qué lo construimos',
   },
   why: {
-    title: 'Por qué nos eligen.',
+    title: 'Por qué nos eligen',
     custom: { title: 'A medida, no plantilla', text: 'Cada pantalla responde a tu negocio.' },
     visible: {
       title: 'Proceso visible',
@@ -166,8 +160,7 @@ const es = {
     },
   },
   standard: {
-    eyebrow: 'El estándar',
-    title: 'Un equipo. Un estándar.',
+    title: 'Un equipo, un estándar',
     label: 'Nuestros compromisos',
     tested: {
       title: 'Probado antes de entregar',
@@ -180,7 +173,7 @@ const es = {
     },
   },
   team: {
-    title: 'Cuatro fundadores con un mismo criterio.',
+    title: 'Cuatro fundadores con un mismo criterio',
     cz: {
       name: 'Camilo Zuleta',
       role: 'Dirección general',
@@ -199,7 +192,7 @@ const es = {
     },
   },
   purpose: {
-    title: 'Software que responde a una necesidad real.',
+    title: 'Software que responde a una necesidad real',
     mission: 'Misión',
     missionText: 'Software con criterio que resuelve necesidades reales.',
     vision: 'Visión',
@@ -208,7 +201,7 @@ const es = {
     routeLabel: 'Hacia dónde queremos crecer',
   },
   faq: {
-    title: 'Preguntas frecuentes.',
+    title: 'Preguntas frecuentes',
     cost: {
       q: '¿Cuánto cuesta un proyecto?',
       a: 'Depende del alcance: no es lo mismo una landing que un sistema con varios roles. Con la cotización te damos un estimado claro, por etapas y sin letra chica.',
@@ -278,14 +271,8 @@ const en: Dictionary = {
     subtitle: 'Software studio · Bolivia',
     scroll: 'Discover more',
   },
-  stats: {
-    label: 'INDIGO in numbers',
-    disciplines: 'Disciplines',
-    stages: 'Stages with deliverables',
-    team: 'Team, from design to support',
-  },
   services: {
-    title: 'Six disciplines under one roof.',
+    title: 'Six disciplines under one roof',
     includesLabel: "What's included",
     cta: 'Quote',
     web: {
@@ -333,7 +320,7 @@ const en: Dictionary = {
   },
   horizon: { line1: 'From sketch', line2: 'to production' },
   work: {
-    title: 'Ideas you can already see.',
+    title: 'Ideas you can already see',
     concept: 'Concept',
     norte: {
       kind: 'Travel booking site',
@@ -343,7 +330,7 @@ const en: Dictionary = {
     cta: "Let's think about your product",
   },
   build: {
-    title: 'From idea to launch.',
+    title: 'From idea to launch',
     web: {
       title: 'Web',
       text: 'So people find you and buy from you.',
@@ -369,7 +356,7 @@ const en: Dictionary = {
     },
   },
   process: {
-    title: 'A process with no black boxes.',
+    title: 'A process with no black boxes',
     label: 'Process stages',
     deliverable: 'Deliverable',
     discovery: {
@@ -397,7 +384,7 @@ const en: Dictionary = {
     eyebrow: 'What we build it with',
   },
   why: {
-    title: 'Why clients choose us.',
+    title: 'Why clients choose us',
     custom: { title: 'Custom, not a template', text: 'Every screen answers to your business.' },
     visible: {
       title: 'A visible process',
@@ -410,8 +397,7 @@ const en: Dictionary = {
     },
   },
   standard: {
-    eyebrow: 'The standard',
-    title: 'One team. One standard.',
+    title: 'One team, one standard',
     label: 'Our commitments',
     tested: {
       title: 'Tested before delivery',
@@ -424,7 +410,7 @@ const en: Dictionary = {
     },
   },
   team: {
-    title: 'Four founders with one way of thinking.',
+    title: 'Four founders with one way of thinking',
     cz: {
       name: 'Camilo Zuleta',
       role: 'Managing director',
@@ -443,7 +429,7 @@ const en: Dictionary = {
     },
   },
   purpose: {
-    title: 'Software that answers a real need.',
+    title: 'Software that answers a real need',
     mission: 'Mission',
     missionText: 'Software built with judgment that solves real needs.',
     vision: 'Vision',
@@ -452,7 +438,7 @@ const en: Dictionary = {
     routeLabel: 'Where we want to grow',
   },
   faq: {
-    title: 'Frequently asked questions.',
+    title: 'Frequently asked questions',
     cost: {
       q: 'How much does a project cost?',
       a: 'It depends on the scope: a landing page is not the same as a system with several roles. With your quote we give you a clear estimate, by stages and with no fine print.',

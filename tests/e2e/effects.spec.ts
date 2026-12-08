@@ -19,13 +19,6 @@ test('con movimiento reducido el campo de partículas queda quieto', async ({ br
   await context.close();
 });
 
-test('las cifras cuentan hasta su valor real al entrar en pantalla', async ({ page }) => {
-  await page.goto('/es/');
-  const stats = page.getByRole('definition').filter({ hasText: /^\d+$/ });
-  await stats.first().scrollIntoViewIfNeeded();
-  await expect(stats).toHaveText(['06', '05', '01']);
-});
-
 test('el stack es un carrusel de íconos reales que incluye los frameworks', async ({ page }) => {
   await page.goto('/es/');
   const list = page.getByRole('list', { name: 'Con qué lo construimos' });
@@ -87,10 +80,10 @@ test('los íconos del stack van en gris y toman su color bajo el puntero', async
   await expect.poll(filter).toBe('none');
 });
 
-test('las tarjetas del equipo siguen al cursor con un foco de luz', async ({ page, hasTouch }) => {
+test('los caminos del cierre siguen al cursor con un foco de luz', async ({ page, hasTouch }) => {
   test.skip(hasTouch, 'sin hover en pantallas táctiles');
   await page.goto('/es/');
-  for (const card of [page.locator('#equipo li').first()]) {
+  for (const card of [page.locator('[data-spotlight]').last()]) {
     await card.scrollIntoViewIfNeeded();
     const box = (await card.boundingBox())!;
     await page.mouse.move(box.x + 30, box.y + 20);
@@ -148,9 +141,9 @@ test('en «Por qué nos eligen» el logo armado gira en 3D hasta quedar de frent
   await page.goto('/es/');
   const logo = page.locator('.why .after');
   const progress = () => logo.evaluate((el) => Number(el.style.getPropertyValue('--p') || 'NaN'));
-  await page.getByRole('heading', { name: 'Ideas que ya se pueden ver.' }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: 'Ideas que ya se pueden ver' }).scrollIntoViewIfNeeded();
   const early = await progress();
-  await page.getByRole('heading', { name: 'Por qué nos eligen.' }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: 'Por qué nos eligen' }).scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 300);
   await expect.poll(progress).toBeGreaterThan(early);
   expect(early).toBeLessThan(1);

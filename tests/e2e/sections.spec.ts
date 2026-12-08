@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test';
 test('la home cuenta la historia completa, sección por sección', async ({ page }) => {
   await page.goto('/es/');
   for (const name of [
-    'Seis disciplinas bajo un mismo techo.',
-    'Ideas que ya se pueden ver.',
-    'De la idea al lanzamiento.',
-    'Un proceso sin cajas negras.',
-    'Por qué nos eligen.',
-    'Un equipo. Un estándar.',
-    'Cuatro fundadores con un mismo criterio.',
+    'Seis disciplinas bajo un mismo techo',
+    'Ideas que ya se pueden ver',
+    'De la idea al lanzamiento',
+    'Un proceso sin cajas negras',
+    'Por qué nos eligen',
+    'Un equipo, un estándar',
+    'Cuatro fundadores con un mismo criterio',
     '¿Empezamos?',
   ]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
@@ -18,7 +18,7 @@ test('la home cuenta la historia completa, sección por sección', async ({ page
 
 test('las disciplinas se abren para ver el detalle', async ({ page }) => {
   await page.goto('/es/');
-  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo' });
   const web = services.getByRole('group').filter({ hasText: 'Desarrollo web' });
   await expect(services.getByRole('group')).toHaveCount(6);
   await expect(web.getByText('Sitios y plataformas web rápidos')).toBeHidden();
@@ -42,7 +42,7 @@ test('el trabajo muestra un concepto genérico en una ventana de Safari, sin nom
     await expect(page.locator('body')).not.toContainText(/apex/i);
   }
   await page.goto('/es/');
-  const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver.' });
+  const work = page.getByRole('region', { name: 'Ideas que ya se pueden ver' });
   await expect(work.getByRole('article')).toHaveCount(1);
   const concept = work.getByRole('article');
   // Lo que no es de un cliente se marca «Concepto» y no enlaza a ningún sitio externo.
@@ -86,13 +86,9 @@ test('el menú lleva a cada sección', async ({ page }) => {
   }
 });
 
-test('las secciones sin etiqueta no muestran un punto naranja huérfano', async ({ page }) => {
+test('ningún titular de sección lleva etiqueta encima', async ({ page }) => {
   await page.goto('/es/');
-  for (const id of ['#servicios', '#trabajo', '#equipo']) {
-    await expect(page.locator(`${id} .head .eyebrow`), id).toHaveCount(0);
-  }
-  // La que sí la tiene la sigue mostrando.
-  await expect(page.locator('.standard .head .eyebrow')).toHaveCount(1);
+  await expect(page.locator('main .head .eyebrow')).toHaveCount(0);
 });
 
 test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) => {
@@ -103,7 +99,7 @@ test('la home ya no muestra maquetas de celular ni de panel', async ({ page }) =
 
 test('las disciplinas son una lista a todo el ancho, sin números de adorno', async ({ page }) => {
   await page.goto('/es/');
-  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' });
+  const services = page.getByRole('region', { name: 'Seis disciplinas bajo un mismo techo' });
   const groups = services.getByRole('group');
   const widths = await groups.evaluateAll((els) =>
     els.map((el) => el.getBoundingClientRect().width),
@@ -130,7 +126,7 @@ test('lo que construimos se agrupa en tres frentes, cada uno con una muestra de 
   page,
 }) => {
   await page.goto('/es/');
-  const region = page.getByRole('region', { name: 'De la idea al lanzamiento.' });
+  const region = page.getByRole('region', { name: 'De la idea al lanzamiento' });
   const groups = region.getByRole('article');
   await expect(groups).toHaveCount(3);
   for (const [i, name] of ['Web', 'Sistemas', 'Apps e IA'].entries()) {

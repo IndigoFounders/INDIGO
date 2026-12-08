@@ -31,7 +31,7 @@ test.describe('menú móvil', () => {
 test('cada disciplina explica qué incluye y lleva a cotizar', async ({ page }) => {
   await page.goto('/es/');
   const web = page
-    .getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' })
+    .getByRole('region', { name: 'Seis disciplinas bajo un mismo techo' })
     .getByRole('group')
     .filter({ hasText: 'Desarrollo web' });
   await web.getByText('Desarrollo web', { exact: true }).click();
@@ -44,7 +44,7 @@ test('cada disciplina explica qué incluye y lleva a cotizar', async ({ page }) 
 
 test('el propósito presenta misión y visión', async ({ page }) => {
   await page.goto('/es/');
-  const purpose = page.getByRole('region', { name: 'Software que responde a una necesidad real.' });
+  const purpose = page.getByRole('region', { name: 'Software que responde a una necesidad real' });
   await expect(purpose.getByRole('heading', { name: 'Misión' })).toBeVisible();
   await expect(purpose.getByRole('heading', { name: 'Visión' })).toBeVisible();
 });
@@ -59,7 +59,7 @@ test('cada etapa del proceso dice qué se entrega', async ({ page }) => {
 test('el estándar se explica con compromisos verificables', async ({ page }) => {
   await page.goto('/es/');
   const commitments = page
-    .getByRole('region', { name: 'Un equipo. Un estándar.' })
+    .getByRole('region', { name: 'Un equipo, un estándar' })
     .getByRole('list', { name: 'Nuestros compromisos' })
     .getByRole('listitem');
   await expect(commitments).toHaveCount(3);
@@ -68,14 +68,14 @@ test('el estándar se explica con compromisos verificables', async ({ page }) =>
 
 test('cada fundador muestra su nombre y su rol', async ({ page }) => {
   await page.goto('/es/');
-  const team = page.getByRole('region', { name: 'Cuatro fundadores con un mismo criterio.' });
+  const team = page.getByRole('region', { name: 'Cuatro fundadores con un mismo criterio' });
   await expect(team.getByText('Dirección tecnológica')).toBeVisible();
   await expect(team.getByRole('heading', { level: 3 })).toHaveCount(4);
 });
 
 test('las preguntas frecuentes se responden al abrirlas', async ({ page }) => {
   await page.goto('/en/');
-  const faq = page.getByRole('region', { name: 'Frequently asked questions.' });
+  const faq = page.getByRole('region', { name: 'Frequently asked questions' });
   await expect(faq.getByRole('group')).toHaveCount(5);
   const cost = faq.getByRole('group').filter({ hasText: 'How much does a project cost?' });
   await expect(cost.getByText('It depends on the scope')).toBeHidden();

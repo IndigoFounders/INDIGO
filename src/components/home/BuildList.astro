@@ -16,51 +16,47 @@ type SampleKey =
 const sample = (key: SampleKey) => t(locale, `build.sample.${key}`);
 const bars = [38, 52, 45, 70, 62, 88, 76];
 const steps = ['discovery', 'design', 'build', 'validate', 'deliver'] as const;
-// Dos filas del carrusel, en sentidos opuestos. Íconos reales (skill-icons, licencia MIT en
+// El stack en una grilla quieta. Íconos reales (skill-icons, licencia MIT en
 // public/tech/LICENSE.txt): [nombre, archivo].
-const rows = [
-  [
-    ['Astro', 'astro'],
-    ['Svelte', 'svelte'],
-    ['React', 'react'],
-    ['Next.js', 'nextjs'],
-    ['Vue', 'vue'],
-    ['Nuxt', 'nuxt'],
-    ['Angular', 'angular'],
-    ['Vite', 'vite'],
-    ['Tailwind CSS', 'tailwind'],
-    ['TypeScript', 'typescript'],
-    ['JavaScript', 'javascript'],
-    ['HTML', 'html'],
-    ['CSS', 'css'],
-    ['Three.js', 'threejs'],
-    ['Flutter', 'flutter'],
-    ['Figma', 'figma'],
-  ],
-  [
-    ['Node.js', 'nodejs'],
-    ['NestJS', 'nestjs'],
-    ['Express', 'express'],
-    ['FastAPI', 'fastapi'],
-    ['Python', 'python'],
-    ['Java', 'java'],
-    ['Kotlin', 'kotlin'],
-    ['GraphQL', 'graphql'],
-    ['PostgreSQL', 'postgresql'],
-    ['Supabase', 'supabase'],
-    ['MongoDB', 'mongodb'],
-    ['Prisma', 'prisma'],
-    ['Redis', 'redis'],
-    ['Firebase', 'firebase'],
-    ['TensorFlow', 'tensorflow'],
-    ['Docker', 'docker'],
-    ['GitHub Actions', 'github-actions'],
-    ['Jenkins', 'jenkins'],
-    ['Vercel', 'vercel'],
-    ['Jest', 'jest'],
-    ['Vitest', 'vitest'],
-    ['Git', 'git'],
-  ],
+const tools = [
+  ['Astro', 'astro'],
+  ['Svelte', 'svelte'],
+  ['React', 'react'],
+  ['Next.js', 'nextjs'],
+  ['Vue', 'vue'],
+  ['Nuxt', 'nuxt'],
+  ['Angular', 'angular'],
+  ['Vite', 'vite'],
+  ['Tailwind CSS', 'tailwind'],
+  ['TypeScript', 'typescript'],
+  ['JavaScript', 'javascript'],
+  ['HTML', 'html'],
+  ['CSS', 'css'],
+  ['Three.js', 'threejs'],
+  ['Flutter', 'flutter'],
+  ['Figma', 'figma'],
+  ['Node.js', 'nodejs'],
+  ['NestJS', 'nestjs'],
+  ['Express', 'express'],
+  ['FastAPI', 'fastapi'],
+  ['Python', 'python'],
+  ['Java', 'java'],
+  ['Kotlin', 'kotlin'],
+  ['GraphQL', 'graphql'],
+  ['PostgreSQL', 'postgresql'],
+  ['Supabase', 'supabase'],
+  ['MongoDB', 'mongodb'],
+  ['Prisma', 'prisma'],
+  ['Redis', 'redis'],
+  ['Firebase', 'firebase'],
+  ['TensorFlow', 'tensorflow'],
+  ['Docker', 'docker'],
+  ['GitHub Actions', 'github-actions'],
+  ['Jenkins', 'jenkins'],
+  ['Vercel', 'vercel'],
+  ['Jest', 'jest'],
+  ['Vitest', 'vitest'],
+  ['Git', 'git'],
 ] as const;
 ---
 
@@ -154,22 +150,14 @@ const rows = [
     <p class="stack-title" id="stack-title">
       {t(locale, 'stack.eyebrow')}
     </p>
-    <div class="marquee" role="list" aria-labelledby="stack-title">
-      {rows.map((tools) => (
-        <div class="row">
-          <div class="track">
-            {[0, 1].map((copy) =>
-              tools.map(([name, file]) => (
-                <div class="tool" role="listitem" aria-hidden={copy ? 'true' : undefined}>
-                  <img src={`/tech/${file}.svg`} alt="" width="56" height="56" decoding="async" />
-                  <span class="sr-only">{name}</span>
-                </div>
-              )),
-            )}
-          </div>
-        </div>
+    <ul class="tools" aria-labelledby="stack-title">
+      {tools.map(([name, file]) => (
+        <li class="tool">
+          <img src={`/tech/${file}.svg`} alt="" width="40" height="40" decoding="async" />
+          <span class="sr-only">{name}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -290,8 +278,6 @@ const rows = [
     display: block;
     margin-bottom: 0.75rem;
     font: 800 1rem/1 var(--font-display);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
   .tiles {
     display: grid;
@@ -325,7 +311,7 @@ const rows = [
     background: var(--color-text);
     color: var(--color-ink);
     font-size: 0.6rem;
-    font-weight: 700;
+    font-weight: 600;
   }
   /* Sistemas: barras de ventas y pedidos. */
   .systems small {
@@ -366,7 +352,7 @@ const rows = [
     color: var(--color-ink);
     font-size: 0.6rem;
     font-style: normal;
-    font-weight: 700;
+    font-weight: 600;
   }
   .rows em.soft {
     background: none;
@@ -488,7 +474,6 @@ const rows = [
   }
   .steps::after {
     background: var(--color-indigo-light);
-    box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-indigo-light) 60%, transparent);
     transform: scaleY(var(--p));
     transform-origin: top;
   }
@@ -497,11 +482,9 @@ const rows = [
     font: 900 clamp(3rem, 5vw, 4.5rem)/0.8 var(--font-display);
     transition: color 0.4s var(--ease-out);
   }
-  /* Etapa aún no alcanzada por la línea: apagada. Al encenderse, el nodo emite un halo. */
+  /* Etapa aún no alcanzada por la línea: apagada. Al encenderse, el nodo toma el índigo. */
   .node {
-    transition:
-      background-color 0.4s var(--ease-out),
-      box-shadow 0.6s var(--ease-out);
+    transition: background-color 0.4s var(--ease-out);
   }
   :global(.js-light) .steps li:not([data-lit='true']) .node {
     background: var(--color-text-faint);
@@ -511,11 +494,6 @@ const rows = [
   }
   .steps h3 {
     transition: color 0.4s var(--ease-out);
-  }
-  .steps li[data-lit='true'] .node {
-    box-shadow:
-      0 0 0 0.35rem color-mix(in srgb, var(--color-indigo-light) 22%, transparent),
-      0 0 1.4rem color-mix(in srgb, var(--color-indigo) 80%, transparent);
   }
   .steps li[data-lit='true'] .num {
     color: var(--color-indigo-light);
@@ -574,9 +552,7 @@ const rows = [
   }
   .deliverable span {
     color: var(--color-text-dim);
-    font: 600 0.66rem/1.3 var(--font-sans);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font: 500 0.8rem/1.3 var(--font-sans);
   }
   .stack {
     display: grid;
@@ -587,89 +563,54 @@ const rows = [
   .stack-title {
     margin: 0;
     color: var(--color-text-dim);
-    font: 600 0.72rem/1.4 var(--font-sans);
-    letter-spacing: 0.14em;
-    text-align: center;
-    text-transform: uppercase;
+    font: 500 0.875rem/1.4 var(--font-sans);
   }
-  /* Carrusel a sangre: sale del ancho del contenedor y se desvanece en los bordes. */
-  .marquee {
+  /* Grilla quieta: columnas iguales, en el escritorio dos filas exactas de 19. */
+  .tools {
     display: grid;
-    gap: clamp(1.25rem, 3vw, 2rem);
-    margin-inline: calc(var(--gutter) * -1);
-    mask: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+    gap: 1.5rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .row {
-    overflow: hidden;
-  }
-  /* Cada fila lleva sus herramientas dos veces: al correr la mitad, empieza de nuevo sin salto. */
-  .track {
-    display: flex;
-    width: max-content;
-    animation: slide 70s linear infinite;
-  }
-  .row:nth-child(2) .track {
-    animation-duration: 85s;
-    animation-direction: reverse;
-  }
-  @keyframes slide {
-    to {
-      translate: -50% 0;
+  @media (max-width: 639px) {
+    .tools {
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1rem 0.5rem;
+    }
+    .tools .tool img {
+      width: 2rem;
     }
   }
-  /* Bajo el puntero la fila se detiene, para poder mirar cada ícono. */
-  @media (hover: hover) and (pointer: fine) {
-    .row:hover .track {
-      animation-play-state: paused;
+  @media (min-width: 1100px) {
+    .tools {
+      grid-template-columns: repeat(19, 1fr);
     }
   }
   .tool {
     display: grid;
-    justify-items: center;
-    gap: 0.65rem;
-    width: clamp(6.5rem, 9vw, 8.5rem);
-    color: var(--color-text-dim);
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-align: center;
-    transition: color 0.3s var(--ease-out);
+    place-items: center;
   }
   .tool img {
-    width: clamp(2.75rem, 4vw, 3.5rem);
+    width: 2.5rem;
     height: auto;
     border-radius: 22%;
     filter: grayscale(1) contrast(1.1);
     opacity: 0.55;
     transition:
-      filter 0.3s var(--ease-out),
-      opacity 0.3s var(--ease-out),
-      scale 0.3s var(--ease-out);
+      filter 0.2s var(--ease-out),
+      opacity 0.2s var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    .tool:hover {
-      color: var(--color-text);
-    }
     .tool:hover img {
       filter: none;
       opacity: 1;
-      scale: 1.08;
     }
   }
-  /* Sin movimiento: las herramientas quedan quietas, centradas y sin la copia del bucle. */
   @media (prefers-reduced-motion: reduce) {
-    .marquee {
-      margin-inline: 0;
-      mask: none;
-    }
-    .track {
-      flex-wrap: wrap;
-      justify-content: center;
-      row-gap: 1.5rem;
-      width: auto;
-      animation: none;
-    }
-    .tool[aria-hidden='true'] {
-      display: none;
+    .tool img {
+      transition: none;
     }
   }
 </style>

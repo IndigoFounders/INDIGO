@@ -36,38 +36,42 @@ const people = [
   }
   .people {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  /* Sin fotos todavía: tarjeta baja con un monograma pequeño, el nombre y el rol. */
   li {
     display: grid;
-    gap: 0.4rem;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    background: radial-gradient(
-      120% 90% at 50% 120%,
-      var(--color-ink-line),
-      var(--color-ink-raised) 60%
-    );
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--color-ink-raised);
   }
   .avatar {
     display: grid;
-    justify-items: start;
-    margin-bottom: 3.5rem;
-    color: color-mix(in srgb, var(--color-text) 16%, transparent);
-    font-size: clamp(5rem, 8vw, 7rem);
-    font-weight: 900;
-    line-height: 0.8;
+    grid-row: span 2;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--color-text-dim);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
   }
   h3 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 800;
-    line-height: 0.95;
+    line-height: 1;
     text-transform: uppercase;
   }
   .intro {
@@ -80,9 +84,7 @@ const people = [
   .role {
     margin: 0;
     color: var(--color-text-dim);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 </style>

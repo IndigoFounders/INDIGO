@@ -1,8 +1,8 @@
 ---
-// «Por qué nos eligen», en claro: a la izquierda el logo en contorno y desarmado (la idea suelta),
-// a la derecha el logo armado (el software con criterio). Las razones, al centro.
+// «Por qué nos eligen», en claro: las razones a la izquierda y el logo armado que gira a la
+// derecha, en una sola composición asimétrica.
 import { t, type Locale } from '../../i18n';
-import { markPaths, markSvg } from '../../lib/brand';
+import { markSvg } from '../../lib/brand';
 import SectionTitle from './SectionTitle.astro';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -11,13 +11,6 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
 
 <section id="por-que" class="why on-paper" aria-labelledby="why-title">
   <div class="wrap inner">
-    <figure class="side before" aria-hidden="true">
-      <svg viewBox="-20 -30 210 420" fill="none">
-        <path d={markPaths.dot} transform="translate(14 -22)" />
-        <path d={markPaths.body} transform="translate(-6 12)" />
-      </svg>
-    </figure>
-
     <div class="center">
       <SectionTitle id="why-title" title={t(locale, 'why.title')} />
       <ol class="reasons">
@@ -74,17 +67,12 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
   }
   .center {
     display: grid;
-    justify-items: center;
-    gap: 3rem;
-    text-align: center;
-  }
-  .center :global(.head) {
-    justify-items: center;
+    gap: clamp(2.5rem, 5vw, 4rem);
   }
   .reasons {
     display: grid;
-    gap: 2rem;
-    max-width: 26rem;
+    gap: 2rem 2.5rem;
+    max-width: 40rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -92,6 +80,13 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
   .reasons li {
     display: grid;
     gap: 0.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  @media (min-width: 640px) {
+    .reasons {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   h3 {
     margin: 0;
@@ -112,11 +107,6 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
     width: 100%;
     max-height: 26rem;
   }
-  .before path {
-    stroke: var(--color-paper-dim);
-    stroke-width: 1.5;
-    stroke-dasharray: 6 6;
-  }
   .after {
     --p: 1;
     justify-items: end;
@@ -135,7 +125,7 @@ const reasons = ['custom', 'visible', 'grow', 'direct'] as const;
   }
   @media (min-width: 1024px) {
     .inner {
-      grid-template-columns: 1fr minmax(0, 30rem) 1fr;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       gap: 4rem;
     }
     .side {

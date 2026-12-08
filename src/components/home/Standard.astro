@@ -1,6 +1,6 @@
 ---
-// Bloque blanco a pantalla completa: el estándar, con portales de seguimiento inclinados al
-// ángulo de la marca.
+// Bloque blanco a pantalla completa: el estándar, con el portal de seguimiento que recibe cada
+// cliente como momento de la sección.
 import { localizedPath, t, type Locale } from '../../i18n';
 import Portal from './mock/Portal.astro';
 import Arrow from '../ui/Arrow.astro';
@@ -29,27 +29,8 @@ const { locale } = Astro.props as { locale: Locale };
         <Arrow class="nudge" />
       </a>
     </div>
-    <div class="wall" aria-hidden="true">
-      <div class="tiles">
-        <div class="tile dark">
-          <Portal />
-        </div>
-        <div class="tile">
-          <Portal />
-        </div>
-        <div class="tile dark">
-          <Portal />
-        </div>
-        <div class="tile">
-          <Portal />
-        </div>
-        <div class="tile dark">
-          <Portal />
-        </div>
-        <div class="tile">
-          <Portal />
-        </div>
-      </div>
+    <div class="stage">
+      <Portal locale={locale} />
     </div>
   </div>
 </section>
@@ -106,83 +87,35 @@ const { locale } = Astro.props as { locale: Locale };
     color: var(--color-text);
     font-weight: 500;
     text-decoration: none;
-    transition:
-      scale 0.16s var(--ease-out),
-      box-shadow 0.3s ease;
+    transition: scale 0.16s var(--ease-out);
   }
   .cta:active {
     scale: 0.97;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .cta:hover {
-      box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--color-ink) 70%, transparent);
-    }
-  }
-  .wall {
+  /* El portal sobre una lámina de papel inclinada al ángulo de la marca (1:2). */
+  .stage {
     position: relative;
-    height: 24rem;
-    margin-inline: calc(var(--gutter) * -1);
-    overflow: hidden;
-  }
-  .tiles {
-    position: absolute;
-    inset: -20% -40% -20% -10%;
-    display: grid;
-    grid-template-columns: repeat(3, 15rem);
-    gap: 1.25rem;
-    align-content: center;
-    transform: rotate(calc(var(--brand-angle) * -1)) skewX(12deg);
-  }
-  /* Momento de la sección: el muro se desliza por la diagonal de la marca (1:2) mientras la
-     sección cruza la pantalla. Solo donde el navegador tiene scroll-driven animations. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .wall {
-        view-timeline: --wall block;
-      }
-      .tiles {
-        animation: drift linear both;
-        animation-timeline: --wall;
-        animation-range: cover;
-      }
-    }
-  }
-  @keyframes drift {
-    from {
-      translate: 4rem 2rem;
-    }
-    to {
-      translate: -4rem -2rem;
-    }
-  }
-  .tile {
+    isolation: isolate;
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 5;
-    padding: 1rem;
-    border-radius: 1rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+  }
+  .stage::before {
+    position: absolute;
+    inset: 10% 6%;
+    z-index: -1;
+    border-radius: 1.5rem;
     background: var(--color-paper);
-    box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--color-paper-ink) 45%, transparent);
+    content: '';
+    transform: skewY(calc(var(--brand-angle) * -1));
   }
-  .tile > :global(*) {
-    width: 100%;
-  }
-  .tile.dark {
-    background: var(--color-ink);
-  }
-  .tile:nth-child(3n + 2) {
-    translate: 0 3rem;
+  .stage > :global(.portal) {
+    width: min(100%, 26rem);
   }
   @media (min-width: 1024px) {
-    .wall {
-      position: absolute;
-      inset: 0 0 0 42%;
-      height: auto;
-      margin: 0;
-      mask-image: linear-gradient(90deg, transparent, black 18%);
-    }
-    .tiles {
-      inset: -25% -30% -25% 0;
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

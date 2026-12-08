@@ -43,14 +43,14 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
 - **Home:** estructura de estudio premium en `src/components/home/`, con ritmo negro → claro →
   blanco: hero (titular gigante centrado «Construimos lo que imaginas» sobre una ola de puntos
   blancos en canvas 2D con un pulso de luz; al bajar se aleja a una pantalla pequeña entre «Hecho» y
-  «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), cifras y disciplinas, trabajo en claro (el concepto propio «Norte», agencia de viajes con fotos libres de Wikimedia Commons en `public/norte/` y sus créditos, dentro de una ventana de Safari; APEX aún no se muestra por acuerdo entre socios), «De la
-  idea al lanzamiento» (tres frentes —web, sistemas, apps e IA— en tarjetas con una muestra de interfaz en HTML), proceso, stack, «Por qué nos
-  eligen», bloque blanco, equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
+  «a medida» y sube un horizonte de luz, lógica en `lib/heroZoom.ts`), disciplinas, trabajo en claro (el concepto propio «Norte», agencia de viajes con fotos libres de Wikimedia Commons en `public/norte/` y sus créditos, dentro de una ventana de Safari; APEX aún no se muestra por acuerdo entre socios), «De la
+  idea al lanzamiento» (tres frentes —web, sistemas, apps e IA— en tarjetas con una muestra de interfaz en HTML), proceso, stack en grilla quieta, «Por qué nos
+  eligen», bloque blanco con el portal de seguimiento (`home/mock/Portal.astro`), equipo, preguntas frecuentes y cierre con los dos caminos (más «Propósito» tras las
   disciplinas). Barra flotante y redondeada de vidrio líquido claro (selector de idioma y botón de cotizar con esquinas suaves, sin vidrio) (refracción con borde de colores en Chromium vía `lib/glass.ts`; el texto se invierte sobre secciones claras), con
   píldora que sigue al cursor y selector ES/EN; pie con el nombre gigante
   recortado. Los enlaces de sección viven en `src/lib/navLinks.ts`. Detrás de las secciones oscuras, un campo de partículas 3D
   (`components/AmbientField.astro`, lógica en `lib/ambient.ts`) que la cámara atraviesa con el
-  scroll. Efectos: cifras que cuentan (`lib/countUp.ts`), etapas del proceso que se encienden cuando la línea, que sigue la lectura, llega a ellas,
+  scroll. Efectos: etapas del proceso que se encienden cuando la línea, que sigue la lectura, llega a ellas,
   logo que gira en 3D en «Por qué nos eligen», focos de luz `.spot` + `[data-spotlight]`
   (`scripts/spotlight.ts`) e íconos reales del stack en `public/tech/` (skill-icons, MIT). La lógica pura vive en
   `hero/particles.ts`, `hero/motion.ts` y `lib/scrollLight.ts`, con pruebas. Con `prefers-reduced-motion` nada se anima. Sin cifras ni

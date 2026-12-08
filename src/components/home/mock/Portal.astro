@@ -1,110 +1,147 @@
 ---
-// Mockup decorativo del portal de seguimiento: código, fases y avance.
+// Maqueta del portal de seguimiento: lo que ve un cliente con su código. Datos de ejemplo,
+// decorativa (aria-hidden); las etapas son las mismas del proceso.
+import { t, type Locale } from '../../../i18n';
+
+const { locale } = Astro.props as { locale: Locale };
+const stages = ['discovery', 'design', 'build', 'validate', 'deliver'] as const;
+const current = 2;
+const progress = 52;
+type Status = 'done' | 'now' | 'next';
+const status = (i: number): Status => (i < current ? 'done' : i === current ? 'now' : 'next');
 ---
 
 <div class="portal" aria-hidden="true">
-  <div class="code">
-    <span>IND-7Q4K-2M</span>
-    <b></b>
+  <header>
+    <span class="code">IND-7Q4K-2M</span>
+    <span class="project">{t(locale, 'standard.portal.project')}</span>
+  </header>
+
+  <div class="progress">
+    <div class="meter">
+      <span>{t(locale, 'standard.portal.progress')}</span>
+      <b class="tabular">{progress} %</b>
+    </div>
+    <div class="bar" style={`--v:${progress}%`}>
+      <i></i>
+    </div>
   </div>
-  <div class="bar">
-    <span></span>
-  </div>
+
   <ol>
-    <li class="done">
-      <i></i>
-      <span></span>
-    </li>
-    <li class="done">
-      <i></i>
-      <span></span>
-    </li>
-    <li class="now">
-      <i></i>
-      <span></span>
-    </li>
-    <li>
-      <i></i>
-      <span></span>
-    </li>
-    <li>
-      <i></i>
-      <span></span>
-    </li>
+    {stages.map((id, i) => (
+      <li class={status(i)}>
+        <i></i>
+        <span class="name">{t(locale, `process.${id}.title`)}</span>
+        <span class="state">{t(locale, `standard.portal.${status(i)}`)}</span>
+      </li>
+    ))}
   </ol>
+
+  <footer>
+    <span>{t(locale, 'standard.portal.latest')}</span>
+    <b>{t(locale, 'standard.portal.latestText')}</b>
+  </footer>
 </div>
 
 <style>
   .portal {
     display: grid;
-    gap: 1.1rem;
-    padding: 1.4rem;
-    border-radius: 0.9rem;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
     background: var(--color-ink);
     color: var(--color-text);
-    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-paper-ink) 55%, transparent);
+    box-shadow: 0 32px 64px -32px color-mix(in srgb, var(--color-paper-ink) 50%, transparent);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
   }
   .code {
+    font: 500 0.875rem/1 var(--font-mono);
+  }
+  .project,
+  .meter,
+  .state,
+  footer span {
+    color: var(--color-text-dim);
+  }
+  .project,
+  .meter,
+  footer {
+    font-size: 0.875rem;
+  }
+  .progress {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .meter {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font: 500 0.8rem/1 var(--font-mono);
-    letter-spacing: 0.12em;
   }
-  .code b {
-    width: 2.4rem;
-    height: 0.9rem;
-    border-radius: 99px;
-    background: var(--color-accent);
+  .meter b {
+    color: var(--color-text);
+    font-weight: 500;
   }
   .bar {
-    height: 0.35rem;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--color-text) 10%, transparent);
+    height: 0.25rem;
+    border-radius: 0.125rem;
+    background: color-mix(in srgb, var(--color-text) 12%, transparent);
   }
-  .bar span {
+  .bar i {
     display: block;
-    width: 52%;
+    width: var(--v);
     height: 100%;
     border-radius: inherit;
-    background: var(--color-accent);
+    background: var(--color-indigo-light);
   }
   ol {
     display: grid;
-    gap: 0.7rem;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--color-ink-line);
     list-style: none;
   }
   li {
     display: grid;
-    grid-template-columns: 0.75rem 1fr;
+    grid-template-columns: 0.5rem minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-ink-line);
+    font-size: 0.9375rem;
   }
   li i {
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 1.5px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-text) 35%, transparent);
     border-radius: 50%;
   }
-  li span {
-    height: 0.4rem;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--color-text) 12%, transparent);
-  }
-  li:nth-child(2) span {
-    width: 70%;
-  }
-  li:nth-child(4) span {
-    width: 55%;
+  .state {
+    font-size: 0.8125rem;
   }
   .done i {
     border-color: var(--color-text);
     background: var(--color-text);
   }
   .now i {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 20%, transparent);
+    border-color: var(--color-indigo-light);
+    background: var(--color-indigo-light);
+  }
+  .now .state {
+    color: var(--color-indigo-light);
+  }
+  .next .name {
+    color: var(--color-text-dim);
+  }
+  footer {
+    display: grid;
+    gap: 0.25rem;
+  }
+  footer b {
+    font-weight: 500;
   }
 </style>

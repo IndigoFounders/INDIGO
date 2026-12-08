@@ -34,12 +34,6 @@ const es = {
     subtitle: 'Estudio de software · Bolivia',
     scroll: 'Descubre más',
   },
-  stats: {
-    label: 'INDIGO en cifras',
-    disciplines: 'Disciplinas',
-    stages: 'Etapas con entregables',
-    team: 'Equipo, del diseño al soporte',
-  },
   services: {
     title: 'Seis disciplinas bajo un mismo techo.',
     includesLabel: 'Qué incluye',
@@ -102,15 +96,15 @@ const es = {
     title: 'De la idea al lanzamiento.',
     web: {
       title: 'Web',
-      text: 'Para que te encuentren y te compren.',
+      text: 'Para que te encuentren y te compren',
     },
     systems: {
       title: 'Sistemas',
-      text: 'Tu día a día en orden, con números claros.',
+      text: 'Tu día a día en orden, con números claros',
     },
     smart: {
       title: 'Apps e IA',
-      text: 'En el bolsillo de tus clientes.',
+      text: 'En el bolsillo de tus clientes',
     },
     sample: {
       shop: 'Tienda',
@@ -154,19 +148,28 @@ const es = {
   },
   why: {
     title: 'Por qué nos eligen.',
-    custom: { title: 'A medida, no plantilla', text: 'Cada pantalla responde a tu negocio.' },
+    custom: { title: 'A medida, no plantilla', text: 'Cada pantalla responde a tu negocio' },
     visible: {
       title: 'Proceso visible',
-      text: 'Sigues tu proyecto con un código.',
+      text: 'Sigues tu proyecto con un código',
     },
-    grow: { title: 'Hecho para crecer', text: 'Una base sólida para lo que viene.' },
+    grow: { title: 'Hecho para crecer', text: 'Una base sólida para lo que viene' },
     direct: {
       title: 'Trato directo',
-      text: 'Hablas con quien diseña y programa.',
+      text: 'Hablas con quien diseña y programa',
     },
   },
   standard: {
     eyebrow: 'El estándar',
+    portal: {
+      project: 'Tu proyecto',
+      progress: 'Avance',
+      done: 'Listo',
+      now: 'En curso',
+      next: 'Próxima',
+      latest: 'Último entregable',
+      latestText: 'Prototipo navegable v2',
+    },
     title: 'Un equipo. Un estándar.',
     label: 'Nuestros compromisos',
     tested: {
@@ -233,9 +236,9 @@ const es = {
   hub: {
     title: '¿Empezamos?',
     create: 'Crear un proyecto',
-    createText: 'Cuéntanos tu idea y prepara tu cotización en pocos pasos.',
+    createText: 'Cuéntanos tu idea y prepara tu cotización en pocos pasos',
     track: 'Seguir mi proyecto',
-    trackText: 'Ingresa tu código para ver el avance y los entregables.',
+    trackText: 'Ingresa tu código para ver el avance y los entregables',
   },
 } as const;
 
@@ -277,12 +280,6 @@ const en: Dictionary = {
     splitRight: 'to measure',
     subtitle: 'Software studio · Bolivia',
     scroll: 'Discover more',
-  },
-  stats: {
-    label: 'INDIGO in numbers',
-    disciplines: 'Disciplines',
-    stages: 'Stages with deliverables',
-    team: 'Team, from design to support',
   },
   services: {
     title: 'Six disciplines under one roof.',
@@ -346,15 +343,15 @@ const en: Dictionary = {
     title: 'From idea to launch.',
     web: {
       title: 'Web',
-      text: 'So people find you and buy from you.',
+      text: 'So people find you and buy from you',
     },
     systems: {
       title: 'Systems',
-      text: 'Your daily work in order, with clear numbers.',
+      text: 'Your daily work in order, with clear numbers',
     },
     smart: {
       title: 'Apps & AI',
-      text: 'In your customers’ pocket.',
+      text: 'In your customers’ pocket',
     },
     sample: {
       shop: 'Store',
@@ -398,19 +395,28 @@ const en: Dictionary = {
   },
   why: {
     title: 'Why clients choose us.',
-    custom: { title: 'Custom, not a template', text: 'Every screen answers to your business.' },
+    custom: { title: 'Custom, not a template', text: 'Every screen answers to your business' },
     visible: {
       title: 'A visible process',
-      text: 'Follow your project with a code.',
+      text: 'Follow your project with a code',
     },
-    grow: { title: 'Built to grow', text: 'A solid base for what comes next.' },
+    grow: { title: 'Built to grow', text: 'A solid base for what comes next' },
     direct: {
       title: 'Direct contact',
-      text: 'You talk to the people who build it.',
+      text: 'You talk to the people who build it',
     },
   },
   standard: {
     eyebrow: 'The standard',
+    portal: {
+      project: 'Your project',
+      progress: 'Progress',
+      done: 'Done',
+      now: 'In progress',
+      next: 'Next',
+      latest: 'Latest deliverable',
+      latestText: 'Clickable prototype v2',
+    },
     title: 'One team. One standard.',
     label: 'Our commitments',
     tested: {
@@ -477,9 +483,9 @@ const en: Dictionary = {
   hub: {
     title: 'Shall we start?',
     create: 'Start a project',
-    createText: 'Tell us your idea and get your quote ready in a few steps.',
+    createText: 'Tell us your idea and get your quote ready in a few steps',
     track: 'Track my project',
-    trackText: 'Enter your code to see progress and deliverables.',
+    trackText: 'Enter your code to see progress and deliverables',
   },
 };
 

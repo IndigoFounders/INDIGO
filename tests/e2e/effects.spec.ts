@@ -19,14 +19,7 @@ test('con movimiento reducido el campo de partículas queda quieto', async ({ br
   await context.close();
 });
 
-test('las cifras cuentan hasta su valor real al entrar en pantalla', async ({ page }) => {
-  await page.goto('/es/');
-  const stats = page.getByRole('definition').filter({ hasText: /^\d+$/ });
-  await stats.first().scrollIntoViewIfNeeded();
-  await expect(stats).toHaveText(['06', '05', '01']);
-});
-
-test('el stack es un carrusel de íconos reales que incluye los frameworks', async ({ page }) => {
+test('el stack es una grilla de íconos reales que incluye los frameworks', async ({ page }) => {
   await page.goto('/es/');
   const list = page.getByRole('list', { name: 'Con qué lo construimos' });
   for (const name of ['Svelte', 'Astro', 'Next.js', 'Vue', 'Supabase', 'Jenkins']) {
@@ -46,41 +39,17 @@ test('el stack es un carrusel de íconos reales que incluye los frameworks', asy
     .toBeGreaterThan(0);
 });
 
-test('las filas del carrusel se desplazan en sentidos opuestos', async ({ page }) => {
-  await page.goto('/es/');
-  const rows = page.locator('.marquee .track');
-  await expect(rows).toHaveCount(2);
-  const names = await rows.evaluateAll((els) =>
-    els.map((el) => getComputedStyle(el).animationName),
-  );
-  expect(names[0]).not.toBe('none');
-  expect(names[1]).not.toBe('none');
-  const dirs = await rows.evaluateAll((els) =>
-    els.map((el) => getComputedStyle(el).animationDirection),
-  );
-  expect(dirs[0]).not.toBe(dirs[1]);
-});
-
 test('los íconos del stack van en gris y toman su color bajo el puntero', async ({
   page,
   hasTouch,
 }) => {
   test.skip(hasTouch, 'sin hover en pantallas táctiles');
   await page.goto('/es/');
-  // La fila se detiene bajo el puntero; entonces se apunta a un ícono que esté a la vista.
-  const row = page.locator('.marquee .row').nth(1);
-  await row.scrollIntoViewIfNeeded();
-  await row.hover();
-  const copies = row.locator('.tool');
-  const width = page.viewportSize()!.width;
-  let item = copies.first();
-  for (const copy of await copies.all()) {
-    const box = await copy.boundingBox();
-    if (box && box.x > 200 && box.x + box.width < width - 200) {
-      item = copy;
-      break;
-    }
-  }
+  const item = page
+    .getByRole('list', { name: 'Con qué lo construimos' })
+    .getByRole('listitem')
+    .first();
+  await item.scrollIntoViewIfNeeded();
   const filter = () => item.locator('img').evaluate((el) => getComputedStyle(el).filter);
   expect(await filter()).toContain('grayscale(1)');
   await item.hover();

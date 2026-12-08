@@ -54,6 +54,11 @@ test('cotizar de punta a punta entrega un código de seguimiento', async ({ page
     'href',
     '/es/seguimiento',
   );
+
+  // Al ir al seguimiento, el código llega ya escrito.
+  const code = await page.getByTestId('tracking-code').textContent();
+  await page.getByRole('link', { name: 'Seguir mi proyecto' }).last().click();
+  await expect(page.getByRole('textbox', { name: 'Código de seguimiento' })).toHaveValue(code!);
 });
 
 test('no deja avanzar sin responder y dice por qué', async ({ page }) => {

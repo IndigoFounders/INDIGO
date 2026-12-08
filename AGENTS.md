@@ -67,6 +67,11 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   `HumanCheck`) y `server/quotes/config.ts`, que en desarrollo usa dobles en memoria y en producción
   exige las claves de `.env.example`. Cotización, proyecto y fases nacen juntos en la función
   `create_quote_with_project`.
+- **Seguimiento** (`/seguimiento`): isla `components/track/TrackPortal.svelte`, que envía el código
+  por POST a `/api/track` (nunca en la URL). Caso de uso en `server/tracking/lookupProject.ts`:
+  límite por IP con pausa corta y larga, normaliza el código y busca por su hash. Los archivos
+  privados salen con enlaces firmados de 10 minutos. En desarrollo, el código `IND-7Q4K-2M9X` abre
+  un proyecto de demostración.
 - **Dirección del sitio:** sin dominio propio; `lib/siteUrl.ts` toma la de Vercel o `SITE_URL`.
 - **Accesibilidad:** WCAG 2.2 AA; `prefers-reduced-motion` respetado en toda animación.
 - Español en código de dominio, comentarios y commits; identificadores en inglés.

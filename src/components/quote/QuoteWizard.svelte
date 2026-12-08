@@ -112,6 +112,8 @@
         code = body.code;
         status = 'done';
         localStorage.removeItem(STORAGE);
+        // El seguimiento lo trae ya escrito si la persona sigue en esta pestaña.
+        sessionStorage.setItem('indigo:last-code', code);
         await tick();
         heading?.focus();
         return;

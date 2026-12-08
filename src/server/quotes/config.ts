@@ -31,8 +31,12 @@ const logMailer: Mailer = {
   },
 };
 
-// Un solo almacén por proceso para que `astro dev` recuerde lo enviado mientras corre.
+// Un solo almacén por proceso para que `astro dev` recuerde lo enviado mientras corre (y el
+// seguimiento en desarrollo encuentre esos proyectos).
 let devStore: ReturnType<typeof createMemoryQuoteStore> | undefined;
+export const getDevQuoteStore = () => (devStore ??= createMemoryQuoteStore());
+
+export const devHashSecret = 'solo-desarrollo';
 
 export function quoteDepsFromEnv(
   env: Env,
@@ -64,12 +68,11 @@ export function quoteDepsFromEnv(
     };
   }
 
-  devStore ??= createMemoryQuoteStore();
-  const hash = createHasher(env.CODE_HASH_SECRET ?? 'solo-desarrollo');
+  const hash = createHasher(env.CODE_HASH_SECRET ?? devHashSecret);
   return {
     ok: true,
     deps: {
-      store: devStore,
+      store: getDevQuoteStore(),
       limiter: createMemoryRateLimiter(100),
       mailer: logMailer,
       humanCheck,

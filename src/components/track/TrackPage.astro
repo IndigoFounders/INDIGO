@@ -1,0 +1,55 @@
+---
+// Página de seguimiento: titular y, debajo, el ingreso del código o el proyecto.
+import { localizedPath, t, type Locale } from '../../i18n';
+import { dictionaries } from '../../i18n/dictionaries';
+import Base from '../../layouts/Base.astro';
+import TrackPortal from './TrackPortal.svelte';
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<Base locale={locale} path="/seguimiento" title={t(locale, 'track.title')} noindex>
+  <main class="track-page">
+    <div class="wrap inner">
+      <header class="intro">
+        <h1 class="font-display">{t(locale, 'track.title')}</h1>
+        <p>{t(locale, 'track.lead')}</p>
+      </header>
+      <TrackPortal
+        client:load
+        locale={locale}
+        text={dictionaries[locale].track}
+        quoteHref={localizedPath(locale, '/cotizar')}
+      />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .track-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    padding-block: clamp(7.5rem, 14vw, 10rem) clamp(5rem, 10vw, 8rem);
+  }
+  .inner {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    line-height: 0.88;
+  }
+  .intro p {
+    margin: 0;
+    max-width: 30rem;
+    color: var(--color-text-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+</style>

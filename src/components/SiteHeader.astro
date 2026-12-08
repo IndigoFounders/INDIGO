@@ -248,16 +248,17 @@ const links = sectionLinks;
   [data-refract='on'] .bar::before {
     backdrop-filter: url(#liquid-glass) saturate(1.5) brightness(1.08);
   }
-  /* Sobre fondo claro, el contenido de esa zona se invierte: texto y logo negros, botón negro. Se invierte
+  /* Sobre fondo claro, el contenido de esa zona se invierte: texto negro, botón negro. El «i» no se
+     invierte, para no volver verde su índigo; solo el nombre. Se invierte
      cada pieza y no la barra entera para no romper el vidrio ni el panel del menú móvil.
      El selector de idioma no se invierte: tiene su propia versión clara (LanguageSwitch.svelte). */
-  .brand,
+  .wordmark,
   .links,
   .cta,
   .menu :global(.toggle) {
     transition: filter 0.3s ease;
   }
-  [data-tone-l='light'] .brand,
+  [data-tone-l='light'] .wordmark,
   [data-tone-c='light'] .links,
   [data-tone-r='light'] .cta,
   [data-tone-r='light'] .menu :global(.toggle) {

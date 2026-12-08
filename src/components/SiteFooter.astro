@@ -70,7 +70,10 @@ const year = new Date().getFullYear();
     <p>
       © {year} INDIGO. {t(locale, 'footer.rights')}
     </p>
-    <p>{t(locale, 'footer.madeIn')}</p>
+    <p>
+      {t(locale, 'footer.madeIn')}
+      <a href={localizedPath(locale, '/privacidad')}>{t(locale, 'footer.privacy')}</a>
+    </p>
   </div>
 
   <div class="footer-wordmark" aria-hidden="true" data-shine>
@@ -190,6 +193,10 @@ const year = new Date().getFullYear();
   }
   .legal p {
     margin: 0;
+  }
+  .legal a {
+    margin-left: 1rem;
+    color: var(--color-text);
   }
   /* El nombre llena el ancho y el borde inferior del pie lo recorta. */
   .footer-wordmark {

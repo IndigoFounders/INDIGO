@@ -1,0 +1,94 @@
+---
+// Política de privacidad del cotizador: corta, en claro, una idea por bloque.
+import { t, type Locale } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const blocks = [
+  ['privacy.collectTitle', 'privacy.collect'],
+  ['privacy.useTitle', 'privacy.use'],
+  ['privacy.storeTitle', 'privacy.store'],
+  ['privacy.codeTitle', 'privacy.code'],
+  ['privacy.keepTitle', 'privacy.keep'],
+  ['privacy.rightsTitle', 'privacy.rights'],
+] as const;
+---
+
+<Base locale={locale} path="/privacidad" title={t(locale, 'privacy.title')}>
+  <main class="legal-page">
+    <div class="wrap inner">
+      <header>
+        <h1 class="font-display">{t(locale, 'privacy.title')}</h1>
+        <p class="lead">{t(locale, 'privacy.intro')}</p>
+        <p class="updated">{t(locale, 'privacy.updated')}</p>
+      </header>
+      <div class="blocks">
+        {blocks.map(([title, body]) => (
+          <section>
+            <h2>{t(locale, title)}</h2>
+            <p>{t(locale, body)}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .legal-page {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(8rem, 14vw, 11rem) clamp(4rem, 8vw, 6rem);
+  }
+  .inner {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5rem);
+    max-width: 60rem;
+  }
+  header {
+    display: grid;
+    gap: 1.25rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: 0.88;
+  }
+  .lead {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+  .updated {
+    margin: 0;
+    color: var(--color-text-dim);
+    font-size: 0.875rem;
+  }
+  .blocks {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  section {
+    display: grid;
+    gap: 0.75rem 3rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  section p {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--color-text-dim);
+    line-height: 1.65;
+  }
+  @media (min-width: 768px) {
+    section {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+</style>

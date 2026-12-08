@@ -61,5 +61,12 @@ Storage) · Resend · Vercel · Vitest + Testing Library · Playwright + axe · 
   público pasa por endpoints/Actions de Astro con `service_role`; el admin usa Supabase Auth y la
   tabla `admins`. Cambios de esquema solo como migración nueva en `supabase/migrations/`.
 - **Códigos de seguimiento:** se guarda solo su hash; intentos limitados.
+- **Cotizador** (`/cotizar`): isla `components/quote/QuoteWizard.svelte`, esquema zod compartido en
+  `lib/quote/schema.ts`, código en `lib/quote/trackingCode.ts`, caso de uso en
+  `server/quotes/submitQuote.ts` con sus puertos (`QuoteStore`, `Mailer`, `RateLimiter`,
+  `HumanCheck`) y `server/quotes/config.ts`, que en desarrollo usa dobles en memoria y en producción
+  exige las claves de `.env.example`. Cotización, proyecto y fases nacen juntos en la función
+  `create_quote_with_project`.
+- **Dirección del sitio:** sin dominio propio; `lib/siteUrl.ts` toma la de Vercel o `SITE_URL`.
 - **Accesibilidad:** WCAG 2.2 AA; `prefers-reduced-motion` respetado en toda animación.
 - Español en código de dominio, comentarios y commits; identificadores en inglés.

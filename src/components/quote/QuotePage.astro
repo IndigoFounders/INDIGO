@@ -1,0 +1,81 @@
+---
+// Página del cotizador: a la izquierda el titular y la promesa (el código), a la derecha los pasos.
+import { localizedPath, t, type Locale } from '../../i18n';
+import { dictionaries } from '../../i18n/dictionaries';
+import Base from '../../layouts/Base.astro';
+import QuoteWizard from './QuoteWizard.svelte';
+
+const { locale } = Astro.props as { locale: Locale };
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+
+<Base locale={locale} path="/cotizar" title={t(locale, 'quote.title')}>
+  <main class="quote-page">
+    <div class="wrap grid">
+      <header class="intro">
+        <h1 class="font-display">{t(locale, 'quote.title')}</h1>
+        <p>{t(locale, 'quote.lead')}</p>
+        <p class="note">{t(locale, 'quote.draft')}</p>
+      </header>
+      <div class="steps">
+        <QuoteWizard
+          client:load
+          locale={locale}
+          text={dictionaries[locale].quote}
+          privacyHref={localizedPath(locale, '/privacidad')}
+          trackHref={localizedPath(locale, '/seguimiento')}
+          homeHref={localizedPath(locale, '/')}
+          {...(siteKey ? { siteKey } : {})}
+        />
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .quote-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    padding-block: clamp(7.5rem, 14vw, 10rem) clamp(5rem, 10vw, 8rem);
+  }
+  .grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    line-height: 0.88;
+  }
+  .intro p {
+    margin: 0;
+    max-width: 26rem;
+    color: var(--color-text-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  .intro .note {
+    font-size: 0.875rem;
+  }
+  .steps {
+    min-width: 0;
+    max-width: 40rem;
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 7vw, 7rem);
+    }
+    .intro {
+      position: sticky;
+      top: 8rem;
+      align-self: start;
+    }
+  }
+</style>

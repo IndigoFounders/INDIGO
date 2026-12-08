@@ -1,0 +1,242 @@
+---
+// Caso de estudio de «Norte», el concepto propio que muestra la home. Es un concepto, no un
+// cliente: se dice arriba y abajo. Estructura: portada, la ventana del sitio, reto · idea · lo que
+// diseñamos, fotos con créditos y el camino a cotizar.
+import { localizedPath, t, type Locale } from '../../i18n';
+import Safari from '../home/mock/Safari.astro';
+import Arrow from '../ui/Arrow.astro';
+import Button from '../ui/Button.svelte';
+import Base from '../../layouts/Base.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const built = t(locale, 'caseStudy.norte.built').split(' · ');
+const photos = [
+  { src: 'valle', w: 2400, h: 1234, wide: true },
+  { src: 'lofoten', w: 1200, h: 786 },
+  { src: 'feroe', w: 1200, h: 520 },
+] as const;
+---
+
+<Base locale={locale} path="/trabajo/norte" title={t(locale, 'caseStudy.norte.title')}>
+  <main class="case">
+    <header class="wrap cover">
+      <a class="back" href={`${localizedPath(locale, '/')}#trabajo`}>
+        <span class="flip">
+          <Arrow />
+        </span>
+        {t(locale, 'caseStudy.back')}
+      </a>
+      <p class="meta">
+        <span class="badge">{t(locale, 'caseStudy.concept')}</span>
+        {t(locale, 'caseStudy.norte.kind')}
+      </p>
+      <h1 class="font-display">{t(locale, 'caseStudy.norte.title')}</h1>
+      <p class="lead">{t(locale, 'caseStudy.norte.lead')}</p>
+    </header>
+
+    <div class="wrap window">
+      <Safari />
+    </div>
+
+    <section class="story on-paper" aria-labelledby="challenge-title">
+      <div class="wrap rows">
+        <div class="row">
+          <h2 id="challenge-title">{t(locale, 'caseStudy.norte.challengeTitle')}</h2>
+          <p>{t(locale, 'caseStudy.norte.challenge')}</p>
+        </div>
+        <div class="row">
+          <h2>{t(locale, 'caseStudy.norte.ideaTitle')}</h2>
+          <p>{t(locale, 'caseStudy.norte.idea')}</p>
+        </div>
+        <div class="row">
+          <h2>{t(locale, 'caseStudy.norte.builtTitle')}</h2>
+          <ul>
+            {built.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap photos">
+        <h2 class="sr-only">{t(locale, 'caseStudy.norte.photos')}</h2>
+        {photos.map((photo) => (
+          <img
+            class:list={[{ wide: 'wide' in photo }]}
+            src={`/norte/${photo.src}.webp`}
+            alt={t(locale, `caseStudy.norte.photoAlts.${photo.src}`)}
+            width={photo.w}
+            height={photo.h}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+        <p class="credits">{t(locale, 'caseStudy.norte.credits')}</p>
+      </div>
+    </section>
+
+    <section class="wrap close" aria-label={t(locale, 'caseStudy.cta')}>
+      <p class="note">{t(locale, 'caseStudy.conceptNote')}</p>
+      <Button href={localizedPath(locale, '/cotizar')} size="lg">
+        {t(locale, 'caseStudy.cta')}
+      </Button>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .case {
+    position: relative;
+    z-index: 1;
+  }
+  .cover {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-block: clamp(7.5rem, 13vw, 10rem) clamp(2.5rem, 5vw, 4rem);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-text-dim);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--color-text);
+  }
+  .flip {
+    display: inline-flex;
+    rotate: 180deg;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--color-text-dim);
+  }
+  .badge {
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.3rem;
+    background: var(--color-text);
+    color: var(--color-ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.8rem, 13vw, 10rem);
+    line-height: 0.85;
+  }
+  .lead {
+    margin: 0;
+    max-width: 38rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+  }
+  .window {
+    max-width: calc(72rem + var(--gutter) * 2);
+    margin-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .story {
+    padding-block: clamp(5rem, 10vw, 8rem);
+  }
+  .rows {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    gap: 0.75rem 3rem;
+    padding-block: clamp(1.75rem, 4vw, 2.75rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .row h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .row p,
+  .row ul {
+    margin: 0;
+    max-width: 40rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .row ul {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0;
+    list-style: none;
+  }
+  .row li {
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .row li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.55rem;
+    height: 1px;
+    background: currentColor;
+  }
+  @media (min-width: 900px) {
+    .row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+  .photos img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    filter: grayscale(1) contrast(1.08);
+  }
+  .photos img.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 21 / 9;
+  }
+  .credits {
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0;
+    color: var(--color-paper-dim);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .close {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    padding-block: clamp(5rem, 10vw, 8rem) 0;
+  }
+  .note {
+    margin: 0;
+    max-width: 34rem;
+    color: var(--color-text-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

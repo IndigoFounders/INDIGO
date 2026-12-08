@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dictionaries } from './dictionaries';
-import { defaultLocale, locales, localizedPath, negotiateLocale, t } from './index';
+import { defaultLocale, fill, locales, localizedPath, negotiateLocale, t } from './index';
 
 const keysOf = (value: unknown, prefix = ''): string[] =>
   value && typeof value === 'object'
@@ -61,5 +61,15 @@ describe('negotiateLocale', () => {
     expect(negotiateLocale('fr-FR,de;q=0.8')).toBe('es');
     expect(negotiateLocale(null)).toBe('es');
     expect(negotiateLocale('')).toBe('es');
+  });
+});
+
+describe('fill', () => {
+  it('reemplaza las variables {nombre} del texto', () => {
+    expect(fill('Paso {n} de {total}', { n: 2, total: 6 })).toBe('Paso 2 de 6');
+  });
+
+  it('deja intactas las variables que no recibe', () => {
+    expect(fill('Hola {name}', {})).toBe('Hola {name}');
   });
 });

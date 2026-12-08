@@ -17,6 +17,7 @@ const tables = [
   'project_items',
   'team_members',
   'admins',
+  'rate_limit_hits',
 ] as const;
 
 const created: string[] = [];

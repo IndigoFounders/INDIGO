@@ -37,3 +37,5 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
     .sort((a, b) => b.q - a.q || a.index - b.index);
   return ranked.map((entry) => entry.lang).find(isLocale) ?? defaultLocale;
 }
+
+export { fill } from './fill';

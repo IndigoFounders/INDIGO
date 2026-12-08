@@ -2,14 +2,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Dirección «Monolito»: la interfaz es blanco y negro absoluto. Ningún token de color tiene tono.
+// Dirección «Monolito»: la interfaz es blanco y negro absoluto. El único tono es el índigo de la
+// marca (sus pruebas en indigo.test.ts); todo lo demás es gris.
 describe('paleta monocroma', () => {
-  it('todos los colores de global.css son grises (r = g = b)', () => {
+  it('fuera del índigo, todos los colores de global.css son grises (r = g = b)', () => {
     const css = readFileSync(join(import.meta.dirname, 'global.css'), 'utf8');
     // El rojo de error es semántico (formularios), no un acento de la interfaz.
     const tokens = css
       .split('\n')
-      .filter((line) => !line.includes('--color-danger'))
+      .filter((line) => !line.includes('--color-danger') && !line.includes('--color-indigo'))
       .join('\n');
     const hexes = [...tokens.matchAll(/#([0-9a-f]{6})\b/gi)].map((m) => m[1]!.toLowerCase());
     expect(hexes.length).toBeGreaterThan(4);

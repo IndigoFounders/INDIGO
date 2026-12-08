@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { accent, brand, brandAngleDeg, iconSvg, markSvg, palettes } from './brand';
+import { accent, brand, brandAngleDeg, iconSvg, indigo, markSvg, palettes } from './brand';
 
 const hexes = (svg: string) => [...svg.matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0].toLowerCase());
 const luminance = (hex: string) => {
@@ -35,6 +35,14 @@ describe('markSvg', () => {
     expect(svg.match(/<path /g)).toHaveLength(2);
     const palette = Object.values(brand);
     for (const hex of hexes(svg)) expect(palette).toContain(hex);
+  });
+
+  it('la cara iluminada queda blanca y la cara en sombra es índigo espectral', () => {
+    const svg = markSvg();
+    expect(svg).toContain(`stop-color="${brand.highlight}"`);
+    expect(brand.highlight).toBe('#ffffff');
+    expect(svg).toContain(`stop-color="${indigo.base}"`);
+    expect(svg).toContain(`stop-color="${indigo.deep}"`);
   });
 
   it('usa ids únicos por prefijo para poder repetir el logo en una página', () => {

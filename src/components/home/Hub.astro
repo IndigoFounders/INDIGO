@@ -14,7 +14,6 @@ const paths = [
 <section class="hub wrap" aria-labelledby="hub-title">
   <div class="intro">
     <SectionTitle id="hub-title" title={t(locale, 'hub.title')} size="xl" />
-    <p>{t(locale, 'hub.lede')}</p>
   </div>
   <div class="paths">
     {paths.map(([href, title, text, primary]) => (
@@ -124,6 +123,14 @@ const paths = [
   }
   .primary .text {
     color: var(--color-ink);
+  }
+  /* Seguir un proyecto: el segundo camino, en el índigo de la marca. */
+  .path:not(.primary) .surface {
+    border-color: transparent;
+    background: var(--color-indigo);
+  }
+  .path:not(.primary) .text {
+    color: color-mix(in srgb, var(--color-text) 85%, var(--color-indigo));
   }
   .go {
     position: absolute;

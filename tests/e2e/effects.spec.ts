@@ -87,16 +87,10 @@ test('los íconos del stack van en gris y toman su color bajo el puntero', async
   await expect.poll(filter).toBe('none');
 });
 
-test('las tarjetas del equipo y del propósito siguen al cursor con un foco de luz', async ({
-  page,
-  hasTouch,
-}) => {
+test('las tarjetas del equipo siguen al cursor con un foco de luz', async ({ page, hasTouch }) => {
   test.skip(hasTouch, 'sin hover en pantallas táctiles');
   await page.goto('/es/');
-  for (const card of [
-    page.locator('#equipo li').first(),
-    page.locator('#proposito article').first(),
-  ]) {
+  for (const card of [page.locator('#equipo li').first()]) {
     await card.scrollIntoViewIfNeeded();
     const box = (await card.boundingBox())!;
     await page.mouse.move(box.x + 30, box.y + 20);
@@ -110,6 +104,21 @@ test('las etapas del proceso se encienden a medida que la línea las alcanza', a
   await steps.first().scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 1200);
   await expect(steps.first()).toHaveAttribute('data-lit', 'true');
+});
+
+test('la línea del proceso y las etapas encendidas van en índigo', async ({ page }) => {
+  await page.goto('/es/');
+  const list = page.getByRole('list', { name: 'Etapas del proceso' });
+  const steps = list.getByRole('listitem');
+  await steps.first().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 1200);
+  await expect(steps.first()).toHaveAttribute('data-lit', 'true');
+  const indigoLight = 'rgb(134, 155, 255)';
+  const line = await list.evaluate((el) => getComputedStyle(el, '::after').backgroundColor);
+  expect(line).toBe(indigoLight);
+  const node = steps.first().locator('.node');
+  await expect(node).toHaveCSS('background-color', indigoLight);
+  await expect(steps.first().locator('.num')).toHaveCSS('color', indigoLight);
 });
 
 test('la línea del proceso empieza en la etapa 1 y no se adelanta a lo que se lee', async ({

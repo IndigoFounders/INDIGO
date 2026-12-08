@@ -14,7 +14,6 @@ const people = [
 <section id="equipo" class="team wrap" aria-labelledby="team-title">
   <div class="intro">
     <SectionTitle id="team-title" title={t(locale, 'team.title')} />
-    <p class="lede">{t(locale, 'team.lede')}</p>
   </div>
   <ul class="people">
     {people.map(([id, initials]) => (
@@ -24,7 +23,6 @@ const people = [
         </span>
         <h3>{t(locale, `team.${id}.name`)}</h3>
         <p class="role">{t(locale, `team.${id}.role`)}</p>
-        <p class="focus">{t(locale, `team.${id}.focus`)}</p>
       </li>
     ))}
   </ul>
@@ -79,12 +77,6 @@ const people = [
     align-items: end;
     gap: 2rem;
   }
-  .lede {
-    max-width: 22rem;
-    margin: 0;
-    color: var(--color-text-dim);
-    line-height: 1.55;
-  }
   .role {
     margin: 0;
     color: var(--color-text-dim);
@@ -92,13 +84,5 @@ const people = [
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-  }
-  .focus {
-    margin: 0.75rem 0 0;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--line);
-    color: var(--color-text-dim);
-    font-size: 0.9rem;
-    line-height: 1.5;
   }
 </style>

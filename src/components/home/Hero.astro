@@ -1,11 +1,15 @@
 ---
 // Hero «Monolito»: titular gigante condensado, centrado, sobre una ola de puntos que respira y
-// deja pasar cada pocos segundos una onda de luz. Sin color: el brillo lo ponen las partículas.
+// deja pasar cada pocos segundos una onda de luz índigo. La última palabra del titular y el botón de
+// seguimiento llevan el único color de la marca.
 import { localizedPath, t, type Locale } from '../../i18n';
 import Button from '../ui/Button.svelte';
 
 const { locale } = Astro.props as { locale: Locale };
 const title = t(locale, 'hero.title');
+// La última palabra («imaginas», «imagine») se enciende en índigo.
+const cut = title.lastIndexOf(' ');
+const [titleHead, titleLast] = [title.slice(0, cut + 1), title.slice(cut + 1)];
 ---
 
 <div class="hero-stage" data-zoom>
@@ -17,13 +21,14 @@ const title = t(locale, 'hero.title');
           {t(locale, 'hero.subtitle')}
         </p>
         <h1 id="hero-title" class="font-display" data-enter style="--d:240">
-          {title}
+          {titleHead}
+          <span class="lit">{titleLast}</span>
         </h1>
         <div class="ctas" data-enter style="--d:560">
           <Button href={localizedPath(locale, '/cotizar')} size="lg">
             {t(locale, 'nav.quote')}
           </Button>
-          <Button href={localizedPath(locale, '/seguimiento')} variant="ghost" size="lg">
+          <Button href={localizedPath(locale, '/seguimiento')} variant="indigo" size="lg">
             {t(locale, 'nav.track')}
           </Button>
         </div>
@@ -82,7 +87,7 @@ const title = t(locale, 'hero.title');
     addEventListener('resize', request);
     update();
   }
-  import { brand } from '../../lib/brand';
+  import { brand, indigo } from '../../lib/brand';
   import { damp, pulsePhase } from '../hero/motion';
   import { drawWave, hexToRgb, waveDots } from '../hero/particles';
 
@@ -92,6 +97,7 @@ const title = t(locale, 'hero.title');
   if (hero && sea && ctx) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const white = hexToRgb(brand.text);
+    const glow = hexToRgb(indigo.light);
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: false };
 
     const draw = (time: number) => {
@@ -105,12 +111,12 @@ const title = t(locale, 'hero.title');
       ctx.clearRect(0, 0, W, H);
       const local = pointer.on ? { x: pointer.x * dpr, y: pointer.y * dpr } : null;
       const pulse = reduced ? null : pulsePhase(time);
-      // Monocromo: la onda y el cursor no tiñen, iluminan (mismo blanco, más alfa y tamaño).
+      // La onda de luz y el cursor tiñen los puntos blancos de índigo luz.
       drawWave(
         ctx,
         waveDots({ width: W, height: H, time, pointer: local, dpr, pulse }),
         white,
-        white,
+        glow,
       );
     };
 
@@ -229,9 +235,12 @@ const title = t(locale, 'hero.title');
     background: linear-gradient(var(--color-ink) 60%, transparent);
     box-shadow:
       0 -1px 0 color-mix(in srgb, var(--color-text) 70%, transparent),
-      0 -10px 30px -6px color-mix(in srgb, var(--color-text) 28%, transparent),
-      0 -60px 120px -20px color-mix(in srgb, var(--color-text) 14%, transparent);
+      0 -10px 30px -6px color-mix(in srgb, var(--color-indigo-light) 45%, transparent),
+      0 -60px 120px -20px color-mix(in srgb, var(--color-indigo) 30%, transparent);
     pointer-events: none;
+  }
+  .lit {
+    color: var(--color-indigo-light);
   }
   .hero {
     position: relative;
@@ -249,6 +258,33 @@ const title = t(locale, 'hero.title');
     height: 62%;
     pointer-events: none;
     mask: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+  }
+  /* Resplandor índigo detrás de la ola: el color se ve aunque los puntos sean finos. */
+  .hero::before {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -2;
+    height: 70%;
+    background:
+      radial-gradient(
+        60% 45% at 50% 62%,
+        color-mix(in srgb, var(--color-indigo) 38%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        90% 30% at 50% 70%,
+        color-mix(in srgb, var(--color-indigo-light) 14%, transparent),
+        transparent 75%
+      );
+    content: '';
+    pointer-events: none;
+  }
+  /* En pantallas angostas la ola queda más arriba: el resplandor la sigue. */
+  @media (max-width: 700px) {
+    .hero::before {
+      inset: 30% 0 auto;
+      height: 45%;
+    }
   }
   .content {
     display: grid;

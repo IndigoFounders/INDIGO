@@ -9,6 +9,8 @@ export const brandAngleDeg = (Math.atan(1 / 2) * 180) / Math.PI;
 /** Paletas candidatas, de la más clara a la más oscura. La activa es `brandPaletteName`. */
 export const palettes = {
   mono: ['#ffffff', '#e6e6e6', '#bdbdbd', '#8a8a8a', '#3d3d3d', '#141414'],
+  /** Luz blanca del Monolito y la cara en sombra en índigo espectral (base → deep → casi negro). */
+  sombra: ['#ffffff', '#e6e6e6', '#bdbdbd', '#4000ff', '#2b009c', '#12003f'],
   signal: ['#ffb08a', '#ff7a45', '#ff5a1f', '#c23f0e', '#5a1c05', '#200a02'],
   mint: ['#b6ffe0', '#6ff7c1', '#3cf2a8', '#1fa874', '#0b4a33', '#04190f'],
   ice: ['#c9f4ff', '#8eebff', '#5ce1ff', '#2a9cc0', '#0e4357', '#04161d'],
@@ -16,7 +18,7 @@ export const palettes = {
 } as const;
 
 export type PaletteName = keyof typeof palettes;
-export const brandPaletteName: PaletteName = 'mono';
+export const brandPaletteName: PaletteName = 'sombra';
 
 const [highlight, light, base, mid, deep, shadow] = palettes[brandPaletteName];
 export const brand = {
@@ -29,6 +31,18 @@ export const brand = {
   deep,
   shadow,
 } as const;
+/**
+ * El único color de la marca: índigo espectral, el índigo que Newton puso en el arcoíris entre el
+ * azul y el violeta. Tres pasos porque ningún índigo oscuro se lee sobre negro: `light` para
+ * texto y brillo sobre lo oscuro, `base` sobre lo claro y en botones, `deep` para superficies.
+ * Deben coincidir con --color-indigo* en global.css.
+ */
+export const indigo = {
+  light: '#869bff',
+  base: '#4000ff',
+  deep: '#2b009c',
+} as const;
+
 /**
  * Acento de la interfaz (debe coincidir con --color-accent en global.css). En la dirección
  * «Monolito» no hay color: el acento es el blanco más claro de la paleta.

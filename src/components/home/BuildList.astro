@@ -10,7 +10,6 @@ const groups = (['web', 'systems', 'smart'] as const).map((id) => ({
   id,
   title: t(locale, `build.${id}.title`),
   text: t(locale, `build.${id}.text`),
-  items: t(locale, `build.${id}.items`).split(' · '),
 }));
 type SampleKey =
   'shop' | 'add' | 'sales' | 'order' | 'paid' | 'pending' | 'ask' | 'answer' | 'done';
@@ -68,7 +67,6 @@ const rows = [
 <section class="build wrap" aria-labelledby="build-title">
   <div class="intro">
     <SectionTitle id="build-title" title={t(locale, 'build.title')} size="xl" />
-    <p class="lede">{t(locale, 'build.lede')}</p>
   </div>
 
   <div class="groups">
@@ -129,11 +127,6 @@ const rows = [
         </div>
         <h3 class="font-display">{group.title}</h3>
         <p>{group.text}</p>
-        <ul>
-          {group.items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
       </article>
     ))}
   </div>
@@ -149,7 +142,6 @@ const rows = [
         <span class="node" aria-hidden="true"></span>
         <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <h3 class="font-display">{t(locale, `process.${id}.title`)}</h3>
-        <p>{t(locale, `process.${id}.text`)}</p>
         <p class="deliverable">
           <span>{t(locale, 'process.deliverable')}</span>
           {t(locale, `process.${id}.deliverable`)}
@@ -170,7 +162,7 @@ const rows = [
               tools.map(([name, file]) => (
                 <div class="tool" role="listitem" aria-hidden={copy ? 'true' : undefined}>
                   <img src={`/tech/${file}.svg`} alt="" width="56" height="56" decoding="async" />
-                  <span>{name}</span>
+                  <span class="sr-only">{name}</span>
                 </div>
               )),
             )}
@@ -235,12 +227,6 @@ const rows = [
     align-items: end;
     gap: 2rem;
   }
-  .lede {
-    max-width: 20rem;
-    margin: 0;
-    color: var(--color-text-dim);
-    line-height: 1.55;
-  }
   /* Tres frentes en tarjetas oscuras con foco de luz; arriba de cada una, una muestra de
      interfaz en HTML (no una imagen) que reacciona al pasar el cursor. */
   .groups {
@@ -276,17 +262,6 @@ const rows = [
     margin-block: 0;
     color: var(--color-text-dim);
     line-height: 1.55;
-  }
-  .group ul {
-    display: grid;
-    margin-block: 0.75rem 0;
-    padding: 0;
-    list-style: none;
-  }
-  .group li {
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--line);
-    font-size: 1rem;
   }
 
   .sample {
@@ -499,7 +474,7 @@ const rows = [
     width: 0.6rem;
     height: 0.6rem;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-indigo-light);
   }
   .steps::before,
   .steps::after {
@@ -512,7 +487,8 @@ const rows = [
     content: '';
   }
   .steps::after {
-    background: var(--color-accent);
+    background: var(--color-indigo-light);
+    box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-indigo-light) 60%, transparent);
     transform: scaleY(var(--p));
     transform-origin: top;
   }
@@ -538,11 +514,11 @@ const rows = [
   }
   .steps li[data-lit='true'] .node {
     box-shadow:
-      0 0 0 0.35rem color-mix(in srgb, var(--color-accent) 18%, transparent),
-      0 0 1.4rem color-mix(in srgb, var(--color-accent) 70%, transparent);
+      0 0 0 0.35rem color-mix(in srgb, var(--color-indigo-light) 22%, transparent),
+      0 0 1.4rem color-mix(in srgb, var(--color-indigo) 80%, transparent);
   }
   .steps li[data-lit='true'] .num {
-    color: var(--color-accent);
+    color: var(--color-indigo-light);
   }
   .steps h3 {
     margin: 0;

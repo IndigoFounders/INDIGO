@@ -34,7 +34,6 @@ test('cada disciplina explica qué incluye y lleva a cotizar', async ({ page }) 
     .getByRole('region', { name: 'Seis disciplinas bajo un mismo techo.' })
     .getByRole('group')
     .filter({ hasText: 'Desarrollo web' });
-  await expect(web.getByText('Sitios, tiendas y plataformas')).toBeVisible();
   await web.getByText('Desarrollo web', { exact: true }).click();
   await expect(web.getByRole('list', { name: 'Qué incluye' }).getByRole('listitem')).toHaveCount(4);
   await expect(web.getByRole('link', { name: 'Cotizar Desarrollo web' })).toHaveAttribute(
@@ -67,15 +66,11 @@ test('el estándar se explica con compromisos verificables', async ({ page }) =>
   await expect(commitments.first()).toContainText('Probado');
 });
 
-test('cada fundador muestra su enfoque', async ({ page }) => {
+test('cada fundador muestra su nombre y su rol', async ({ page }) => {
   await page.goto('/es/');
   const team = page.getByRole('region', { name: 'Cuatro fundadores con un mismo criterio.' });
-  await expect(
-    team.getByText('Arquitectura, infraestructura y supervisión técnica.'),
-  ).toBeVisible();
-  await expect(
-    team.getByText('Quienes lideran INDIGO y acompañan cada proyecto de principio a fin.'),
-  ).toBeVisible();
+  await expect(team.getByText('Dirección tecnológica')).toBeVisible();
+  await expect(team.getByRole('heading', { level: 3 })).toHaveCount(4);
 });
 
 test('las preguntas frecuentes se responden al abrirlas', async ({ page }) => {

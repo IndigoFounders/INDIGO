@@ -4,9 +4,10 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
- * Tokens de INDIGO, dirección «Monolito»: blanco y negro absoluto, sin tono. El brillo lo ponen
- * las partículas; la jerarquía, la escala de los titulares condensados. Componentes y páginas
- * usan estos tokens, nunca colores en hex. (Los nombres se mantienen: «accent» es el blanco.)
+ * Tokens de INDIGO, dirección «Monolito»: blanco y negro absoluto con un solo color, el índigo
+ * espectral. El brillo lo ponen las partículas; la jerarquía, la escala de los titulares
+ * condensados. Componentes y páginas usan estos tokens, nunca colores en hex. (Los nombres se
+ * mantienen: «accent» es el blanco.)
  */
 @theme {
   --color-ink: #000000;
@@ -26,6 +27,11 @@
   --color-paper-ink: #000000;
   --color-paper-dim: #555555;
   --color-danger: #ff4d6a;
+  /* Índigo espectral (src/lib/brand.ts): luz sobre negro, base sobre claro y en botones,
+     profundo para superficies teñidas. Se usa poco: marca lo que importa, no decora. */
+  --color-indigo-light: #869bff;
+  --color-indigo: #4000ff;
+  --color-indigo-deep: #2b009c;
 
   --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;

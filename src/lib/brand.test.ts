@@ -45,6 +45,10 @@ describe('markSvg', () => {
     expect(svg).toContain(`stop-color="${indigo.deep}"`);
   });
 
+  it('versión «Eléctrico»: la cara iluminada termina en índigo luz', () => {
+    expect(markSvg()).toContain(`stop-color="${indigo.light}"`);
+  });
+
   it('usa ids únicos por prefijo para poder repetir el logo en una página', () => {
     expect(markSvg({ idPrefix: 'a' })).toContain('id="a-dot"');
     expect(markSvg({ idPrefix: 'b' })).toContain('url(#b-dot)');

@@ -47,3 +47,31 @@ test('el equipo se presenta con nombre y rol, sin iniciales de relleno', async (
   await expect(people).toHaveCount(4);
   for (const text of await people.allInnerTexts()) expect(text).not.toMatch(/^[A-ZÁÉÍÓÚÑ]{2}\s/);
 });
+
+test('sobre secciones claras el logo de la barra conserva su índigo: solo el nombre se invierte', async ({
+  page,
+}) => {
+  await page.goto('/es/');
+  await page.evaluate(() => {
+    const top = document.querySelector('#por-que')!.getBoundingClientRect().top;
+    scrollBy(0, top + 80);
+  });
+  const header = page.locator('.site-header');
+  await expect(header).toHaveAttribute('data-tone-l', 'light');
+  const filters = () =>
+    header.evaluate((el) => {
+      const f = (sel: string) => {
+        let n: Element | null = el.querySelector(sel);
+        const out: string[] = [];
+        while (n && n !== el.parentElement) {
+          out.push(getComputedStyle(n).filter);
+          n = n.parentElement;
+        }
+        return out.filter((x) => x !== 'none');
+      };
+      return { mark: f('.mark svg'), word: f('.wordmark') };
+    });
+  // El filtro tiene transición: se espera a que se asiente.
+  await expect.poll(async () => (await filters()).word).toContain('invert(1)');
+  expect((await filters()).mark).toEqual([]);
+});

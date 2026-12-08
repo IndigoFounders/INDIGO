@@ -11,6 +11,8 @@ export const palettes = {
   mono: ['#ffffff', '#e6e6e6', '#bdbdbd', '#8a8a8a', '#3d3d3d', '#141414'],
   /** Luz blanca del Monolito y la cara en sombra en índigo espectral (base → deep → casi negro). */
   sombra: ['#ffffff', '#e6e6e6', '#bdbdbd', '#4000ff', '#2b009c', '#12003f'],
+  /** «Eléctrico»: además de la sombra, la cara iluminada baja del blanco al índigo luz. */
+  electrico: ['#ffffff', '#c9d2ff', '#869bff', '#4000ff', '#2b009c', '#12003f'],
   signal: ['#ffb08a', '#ff7a45', '#ff5a1f', '#c23f0e', '#5a1c05', '#200a02'],
   mint: ['#b6ffe0', '#6ff7c1', '#3cf2a8', '#1fa874', '#0b4a33', '#04190f'],
   ice: ['#c9f4ff', '#8eebff', '#5ce1ff', '#2a9cc0', '#0e4357', '#04161d'],
@@ -18,7 +20,7 @@ export const palettes = {
 } as const;
 
 export type PaletteName = keyof typeof palettes;
-export const brandPaletteName: PaletteName = 'sombra';
+export const brandPaletteName: PaletteName = 'electrico';
 
 const [highlight, light, base, mid, deep, shadow] = palettes[brandPaletteName];
 export const brand = {
